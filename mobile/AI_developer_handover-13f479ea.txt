@@ -1,0 +1,114 @@
+MedMind Flutter app - integration points for the AI / video developer
+=====================================================================
+One page. Every path below is inside the Flutter project (medmind_flutter).
+Nothing in the app holds an AI key or a LiveKit secret: the app only asks our
+backend for a room token, and only sends text to the assistant service.
+
+Configuration (one file)
+------------------------
+lib/core/config/app_config.dart  ->  class AppConfig
+  AGENT_BASE_URL   AppConfig.agentBaseUrl   (--dart-define=AGENT_BASE_URL=https://...)
+                   Empty = assistant "not available". Nothing is invented.
+  LIVEKIT_URL      AppConfig.livekitUrlFallback (--dart-define=LIVEKIT_URL=wss://...)
+                   Only a fallback: the real URL should come from the token
+                   response below.
+  TENANT_KEY       AppConfig.tenantKey (X-Tenant-ID header on tenant routes).
+
+
+1) Assistant chat
+-----------------
+File:    lib/features/assistant/data/assistant_gateway.dart
+Class:   HttpAssistantGateway (selected by assistantGateway())
+Paths:   conversationsPath = '/api/v1/assistant/conversations'
+         messagePath       = '/api/v1/assistant/messages'
+Base URL: AppConfig.agentBaseUrl (the whole service, not our main API)
+
+  a. POST {AGENT_BASE_URL}/api/v1/assistant/conversations
+     body: {"channel": "patient_app"}
+     needs back: {"id": "<conversation id>"}   (or "conversation_id")
+
+  b. GET {AGENT_BASE_URL}/api/v1/assistant/conversations/{id}/messages
+     needs back: a JSON list, or {"items": [ message, ... ]}   (may be empty)
+
+  c. POST {AGENT_BASE_URL}/api/v1/assistant/messages
+     body: {"conversation_id": "<id>", "text": "<what the patient typed>"}
+     needs back: {"reply": { message }}   (a bare message object also works)
+
+Message shape the app reads (lib/features/assistant/data/assistant_models.dart,
+ChatMessage.fromJson):
+  id (string), role ("assistant" | "user"), text (or "message"),
+  created_at (ISO-8601), intent (string, optional),
+  actions: [ {kind, label, payload} ]  (optional),
+  emergency: true|false (optional)
+
+Action kinds the app implements (lib/features/assistant/UI/screens/assistant_screen.dart,
+_onAction):
+  "link"     payload {"route": "appointments" | "records" | "find_care"}
+  "slots"    payload {"slots": ["Wed 30 Dec - 10:15", ...]}   (plain strings)
+  "book"     payload {"summary": "..."}    shows a confirm sheet, no booking call
+  "escalate" payload {"topic": "..."}      opens the hand-off form (280 chars)
+
+Assumed today: no auth header is sent to this service (own Dio client, only
+Accept: application/json). If it needs a key or a token, say which header and
+where it comes from, and we add it in that one class.
+Timeouts: 15 s connect, 30 s receive.
+
+
+2) Video visit (LiveKit)
+------------------------
+File:  lib/features/teleconsult/data/teleconsult_repository.dart
+Const: static const _p = '/api/v1/teleconsult/sessions'   (our main API, not the AI service)
+
+  POST /api/v1/teleconsult/sessions/{appointment_id}/token    (no body)
+  needs back: {"livekit_url": "wss://...", "room_name": "...",
+               "token": "<short-lived JWT>", "role": "patient"|"doctor",
+               "identity": "...", "expires_at": "ISO-8601"}
+  If livekit_url is empty the app uses AppConfig.livekitUrlFallback.
+  If token or room_name is missing the app refuses to open a room and says
+  video is not enabled - it never fakes a call.
+
+  GET  /api/v1/teleconsult/sessions?mode=online      -> list or {"items": [...]}
+       item: appointment_id, counterpart, date, start, branch_ar, branch_en,
+             reason_ar, reason_en, consent, past, ended
+  GET  /api/v1/teleconsult/sessions/{id}/consent     -> {"consent": "pending"|"accepted"|"declined"}
+  POST /api/v1/teleconsult/sessions/{id}/consent     {"consent": "accepted"|"declined"}
+       (the patient sets it; the doctor only reads it)
+  POST /api/v1/teleconsult/sessions/{id}/end         {"duration_seconds": 412}
+
+Error mapping already in place: 404/501/503 -> "video not enabled",
+409 -> "the visit is not confirmed yet".
+
+
+3) AI clinical notes
+--------------------
+File:  lib/features/ai_reports/data/ai_report_repository.dart
+Const: const _p = '/api/v1/ai-reports'   (our main API; marked TODO in the file)
+
+  GET  /api/v1/ai-reports?status=draft&mine=true  -> list or {"items": [...]}
+  GET  /api/v1/ai-reports/{id}
+  PUT  /api/v1/ai-reports/{id}/soap    {"soap": {"subjective","objective",
+                                        "assessment","plan"}, "version": 3}
+       needs back: the updated report (version must come back incremented)
+  POST /api/v1/ai-reports/{id}/approve {"checklist": {"subjective": true,
+                                        "objective": true, "assessment": true,
+                                        "plan": true, "attested": true},
+                                        "note": "..." | null}
+  POST /api/v1/ai-reports/{id}/reject  {"reason": "..."}   (min 10 chars in the UI)
+
+Report shape the app reads (lib/features/ai_reports/data/ai_report_models.dart):
+  id, encounter_id, patient_id, patient_name, status ("draft"|"approved"|"rejected"),
+  soap {subjective, objective, assessment, plan}, confidence (0..1),
+  model_version, warnings [strings], history [strings], rejection_reason,
+  signed_at, version (int, for the conflict check on save).
+404/501/503 -> "AI notes not enabled" state.
+
+
+4) Where the demo build differs (nothing to wire)
+-------------------------------------------------
+Built with --dart-define=DEMO_LOGIN=true, the app signs in without any backend
+and runs on its own demo data. In that build only:
+  - AuthRepository.login / StaffAuthRepository.login return a demo session.
+  - assistantGateway() returns DemoAssistantGateway (a local keyword script in
+    the same file) instead of HttpAssistantGateway.
+With the flag off, or as soon as AGENT_BASE_URL is set, the real gateway and the
+honest "not available" states are exactly as they are now.

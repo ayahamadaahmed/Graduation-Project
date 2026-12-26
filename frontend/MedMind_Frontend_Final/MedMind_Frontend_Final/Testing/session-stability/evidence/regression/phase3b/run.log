@@ -1,0 +1,22 @@
+PASS  H1 · homepage guest search shows only the public sample directory and books through sign-in
+PASS  H2 · homepage journey is interactive and the page switches to Arabic RTL
+PASS  H3 · homepage makes no unsupported claims and hard-codes no emergency number
+PASS  H4 · auth refinement is visual only: labels, sign-in and registration unchanged
+PASS  N1 · in-app notifications: role-scoped, read/unread, persisted read state, no duplicates, no delivery claims
+PASS  N2 · every staff role has a scoped notification centre (or a clear empty state) without clinical values
+PASS  N3 · patient phone navigation has a central Ask tab and keeps account access; staff keep Me
+PASS  B1 · booking takes on morning / afternoon / evening light from the selected slot; selection rules unchanged
+PASS  B2 · reduced motion: the day-part light only cross-fades briefly and the sun/moon does not travel
+PASS  A1 · assistant history: create, restore, persist, delete, clear (with confirmation) and reset
+PASS  A2 · conversations are stored under the signed-in patient only and never show another patient’s history
+PASS  A3 · the home “Ask MedMind” card hands a starter question to the assistant once
+PASS  A4 · emergency wording shows guidance, never enters the front-desk queue and hard-codes no number
+PASS  S1 · splash: phones only, skippable, short for returning users, still under reduced motion, never on the web
+PASS  T1 · patient consultation: before / during / after, simulated failure states, leaving never completes the visit
+PASS  T2 · doctor sees consent read-only and can leave without completing (completion stays its own control)
+PASS  T3 · on phones the call is a full-screen dialog over the navigation
+PASS  Q1 · keyboard: homepage search reachable; notification centre opens and returns focus
+PASS  Q2 · reduced motion stops decorative animation (homepage floats, embers)
+PASS  Q3 · 12 screens × 6 widths × EN/AR: no horizontal overflow, correct direction, no crash
+
+=== 20 passed, 0 failed; console errors: 0 total, 0 unexpected ===

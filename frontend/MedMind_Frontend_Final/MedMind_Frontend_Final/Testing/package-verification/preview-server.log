@@ -1,0 +1,6 @@
+
+> medmind-frontend@4.0.0 preview
+> vite preview --port 5192 --strictPort
+
+  ➜  Local:   http://localhost:5192/
+  ➜  Network: use --host to expose

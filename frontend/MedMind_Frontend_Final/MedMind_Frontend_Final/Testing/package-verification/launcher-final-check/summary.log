@@ -1,0 +1,11 @@
+### original
+=== 20 passed, 0 failed; console errors: 0 ===
+documented: (20, 0) -> as documented  (original visual-QA smoke test (delivery copy))
+### e2e_final
+=== 118 passed, 3 failed (196 s) ===
+documented: (121, 0) -> DIFFERS  (final-phase scenarios A-L)
+explained: 3 date-sensitive readiness check(s) report "attention": the visit is due within one day, which the app flags by design; on a Friday these pass (README section 3.2)
+### repro
+no defect reproduced
+documented: None -> as documented  (cross-tab reproduction S1-S3; passes when no scenario reports DEFECT)
+=== ALL AS DOCUMENTED: False

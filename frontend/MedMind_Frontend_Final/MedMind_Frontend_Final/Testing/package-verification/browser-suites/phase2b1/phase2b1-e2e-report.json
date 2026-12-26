@@ -1,0 +1,212 @@
+{
+ "base": "http://localhost:5191",
+ "passed": 20,
+ "failed": 0,
+ "results": [
+  {
+   "name": "0 · P-20 (original e2e path): picker lands on a free day; a slot enables Continue; Continue opens Review (replaces the removed \"Step 9\")",
+   "ok": true,
+   "detail": {
+    "time": "09:30"
+   }
+  },
+  {
+   "name": "1 · patient dashboard shows the next appointment from the shared demo state",
+   "ok": true,
+   "detail": {
+    "next": "APT-20472",
+    "who": "Dr. Salma Hassan"
+   }
+  },
+  {
+   "name": "2 · Find care: type filter, search and URL-kept filters survive opening a provider and going Back",
+   "ok": true,
+   "detail": {
+    "total": 22,
+    "labs": 2,
+    "nile_labs": 1
+   }
+  },
+  {
+   "name": "3 · no-results state explains why and offers per-filter removal and Clear all",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "4 · provider context carries into booking (provider step skipped, provider named)",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "5 · doctor context carries into booking (provider and doctor pre-filled, named in each step)",
+   "ok": true,
+   "detail": {
+    "doctor": "Dr. Salma Hassan"
+   }
+  },
+  {
+   "name": "6 · lab booking is test-first: no doctor step, branch-level slots, saved with no doctor",
+   "ok": true,
+   "detail": {
+    "id": "APT-20501",
+    "test": "CBC & Hematology",
+    "branch": "Dokki Central Lab"
+   }
+  },
+  {
+   "name": "7 · changing the doctor clears the chosen time; switching to a lab drops the doctor step",
+   "ok": true,
+   "detail": {
+    "provider": "pr1"
+   }
+  },
+  {
+   "name": "8 · taken, past and no-slot days/times cannot be selected",
+   "ok": true,
+   "detail": {
+    "held": {
+     "date": "2026-12-27",
+     "time": "09:30"
+    },
+    "held_on_landing_day": true,
+    "landing": "Sun 27 Dec · 12 free slots",
+    "disabled_days": 2
+   }
+  },
+  {
+   "name": "9 · changing the date clears the selected time",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "10/11/14 · review shows every choice; triple submit saves ONE Pending request; result is not presented as confirmed",
+   "ok": true,
+   "detail": {
+    "id": "APT-20502",
+    "date": "2026-12-27",
+    "time": "10:00"
+   }
+  },
+  {
+   "name": "12/14 · the request appears under Requests (not Upcoming), in details with history, and on the dashboard",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "13 · pr1 reception sees and confirms the pr1 request (pr4 lab request not visible); patient sees it Confirmed",
+   "ok": true,
+   "detail": {
+    "confirmed": "APT-20502",
+    "by": "Reception 01 (Dalia Nabil)"
+   }
+  },
+  {
+   "name": "15 · withdraw/cancel needs a reason and updates Requests, Cancelled and the dashboard",
+   "ok": true,
+   "detail": {
+    "withdrawn": "APT-20501"
+   }
+  },
+  {
+   "name": "16 · reschedule rejects the same slot, accepts a free one and returns the visit to Pending",
+   "ok": true,
+   "detail": {
+    "from": "10:00",
+    "to": "09:30"
+   }
+  },
+  {
+   "name": "17 · dashboard, appointment tabs and assistant reply agree on the same appointments",
+   "ok": true,
+   "detail": {
+    "upcoming": 2,
+    "requests": 1,
+    "assistant": "Your next requested appointment (pending — the front desk has not confirmed it yet): 27 Dec 2026 at 09:30 with Dr. Salma Hassan (In-person). You have 3 upcoming"
+   }
+  },
+  {
+   "name": "18 · Phase 2A escalation still works and its status is now discoverable on the dashboard",
+   "ok": true,
+   "detail": {
+    "ref": "ESC-01003"
+   }
+  },
+  {
+   "name": "19 · all six portals open for their demo roles",
+   "ok": true,
+   "detail": {
+    "patient": "Marwan",
+    "doctor": "Next clinic day",
+    "reception": "Front desk",
+    "provider": "Overview",
+    "lab": "Lab",
+    "admin": "Overview"
+   }
+  },
+  {
+   "name": "20/21 · patient journey at 390 px in English and Arabic: no overflow, RTL, Western numerals",
+   "ok": true,
+   "detail": {
+    "en": {
+     "patient-dashboard": 0,
+     "find-care": 0,
+     "provider-lab": 0,
+     "book-time": 0,
+     "appointments-requests": 0
+    },
+    "ar": {
+     "patient-dashboard": 0,
+     "find-care": 0,
+     "provider-lab": 0,
+     "book-time": 0,
+     "appointments-requests": 0
+    }
+   }
+  },
+  {
+   "name": "20/21 · patient journey at 1440 px in Arabic: no overflow, RTL",
+   "ok": true,
+   "detail": {
+    "patient-dashboard": 0,
+    "find-care": 0,
+    "provider-lab": 0,
+    "book-time": 0,
+    "appointments-requests": 0
+   }
+  }
+ ],
+ "console_errors_total": 0,
+ "console_errors_unexpected": [],
+ "screenshots": [
+  "patient-dashboard__en__1440.png",
+  "find-care__filtered__en__1440.png",
+  "find-care__no-results__en__1440.png",
+  "book__doctor-step__en__1440.png",
+  "provider-lab-tests__en__1440.png",
+  "book__lab-result__en__1440.png",
+  "book__time-step__en__1440.png",
+  "book__review__en__1440.png",
+  "book__result__en__1440.png",
+  "appointments__request-details__en__1440.png",
+  "appointments__requests__en__1440.png",
+  "reception__pending-request__en__1440.png",
+  "appointments__withdraw-dialog__en__1440.png",
+  "appointments__reschedule__en__1440.png",
+  "patient-dashboard__waiting__en__1440.png",
+  "patient-dashboard__en__390.png",
+  "find-care__en__390.png",
+  "provider-lab__en__390.png",
+  "book-time__en__390.png",
+  "appointments-requests__en__390.png",
+  "patient-dashboard__ar__390.png",
+  "find-care__ar__390.png",
+  "provider-lab__ar__390.png",
+  "book-time__ar__390.png",
+  "appointments-requests__ar__390.png",
+  "patient-dashboard__ar__1440.png",
+  "find-care__ar__1440.png",
+  "provider-lab__ar__1440.png",
+  "book-time__ar__1440.png",
+  "appointments-requests__ar__1440.png"
+ ]
+}

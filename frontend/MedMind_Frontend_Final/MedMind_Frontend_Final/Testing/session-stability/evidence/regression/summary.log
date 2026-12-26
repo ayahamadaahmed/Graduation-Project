@@ -1,0 +1,28 @@
+### phase2a
+exit=0
+=== 16 passed, 0 failed; console errors: 16 total, 0 unexpected ===
+### phase2b1
+exit=0
+=== 20 passed, 0 failed; console errors: 0 total, 0 unexpected ===
+### phase2b2
+exit=0
+=== 21 passed, 1 failed; console errors: 0 total, 0 unexpected ===
+### phase2bfinal
+exit=0
+=== 30 passed, 1 failed; console errors: 0 total, 0 unexpected ===
+### phase3b
+exit=0
+=== 20 passed, 0 failed; console errors: 0 total, 0 unexpected ===
+### phase4
+exit=0
+=== 17 passed, 0 failed; console errors: 0 total, 0 unexpected ===
+### original
+exit=0
+=== 20 passed, 0 failed; console errors: 0 ===
+### e2e_final
+exit=0
+=== 121 passed, 0 failed (190 s) ===
+### visual_qa
+exit=0
+=== 558 passed, 0 failed ===
+=== ALL DONE

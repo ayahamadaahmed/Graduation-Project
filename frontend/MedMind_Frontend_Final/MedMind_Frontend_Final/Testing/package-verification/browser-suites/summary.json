@@ -1,0 +1,189 @@
+{
+ "base": "http://localhost:5191",
+ "finished": "2026-12-26T00:45:12",
+ "python": "3.13.3",
+ "all_as_documented": false,
+ "suites": [
+  {
+   "suite": "phase2a",
+   "script": "docs/product-experience-implementation/phase-2a/evidence/phase2a_e2e.py",
+   "summary": "=== 16 passed, 0 failed; console errors: 16 total, 0 unexpected ===",
+   "passed_failed": [
+    16,
+    0
+   ],
+   "documented": [
+    16,
+    0
+   ],
+   "matches_documented": true,
+   "seconds": 84,
+   "exit_code": 0,
+   "note": ""
+  },
+  {
+   "suite": "phase2b1",
+   "script": "docs/product-experience-implementation/phase-2b1/evidence/phase2b1_e2e.py",
+   "summary": "=== 20 passed, 0 failed; console errors: 0 total, 0 unexpected ===",
+   "passed_failed": [
+    20,
+    0
+   ],
+   "documented": [
+    20,
+    0
+   ],
+   "matches_documented": true,
+   "seconds": 78,
+   "exit_code": 0,
+   "note": ""
+  },
+  {
+   "suite": "phase2b2",
+   "script": "docs/product-experience-implementation/phase-2b2/evidence/phase2b2_e2e.py",
+   "summary": "=== 21 passed, 1 failed; console errors: 0 total, 0 unexpected ===",
+   "passed_failed": [
+    21,
+    1
+   ],
+   "documented": [
+    21,
+    1
+   ],
+   "matches_documented": true,
+   "seconds": 101,
+   "exit_code": 0,
+   "note": "check 7/21 fails by design: it forges a doctor identity in browser storage, which the session rules refuse; the same rule passes through a real sign-in in e2e_final scenario K"
+  },
+  {
+   "suite": "phase2bfinal",
+   "script": "docs/product-experience-implementation/phase-2b-final/evidence/phase2bfinal_e2e.py",
+   "summary": "=== 30 passed, 1 failed; console errors: 0 total, 0 unexpected ===",
+   "passed_failed": [
+    30,
+    1
+   ],
+   "documented": [
+    30,
+    1
+   ],
+   "matches_documented": true,
+   "seconds": 268,
+   "exit_code": 0,
+   "note": "check B2 fails by design (same reason as phase2b2 7/21); covered by e2e_final scenario K"
+  },
+  {
+   "suite": "phase3b",
+   "script": "docs/product-experience-implementation/phase-3b/evidence/phase3b_e2e.py",
+   "summary": "=== 20 passed, 0 failed; console errors: 0 total, 0 unexpected ===",
+   "passed_failed": [
+    20,
+    0
+   ],
+   "documented": [
+    20,
+    0
+   ],
+   "matches_documented": true,
+   "seconds": 239,
+   "exit_code": 0,
+   "note": ""
+  },
+  {
+   "suite": "phase4",
+   "script": "docs/product-experience-implementation/phase-4/evidence/phase4_e2e.py",
+   "summary": "=== 17 passed, 0 failed; console errors: 0 total, 0 unexpected ===",
+   "passed_failed": [
+    17,
+    0
+   ],
+   "documented": [
+    17,
+    0
+   ],
+   "matches_documented": true,
+   "seconds": 201,
+   "exit_code": 0,
+   "note": ""
+  },
+  {
+   "suite": "original",
+   "script": "artifacts/visual-qa/tools/e2e.py",
+   "summary": "=== 20 passed, 0 failed; console errors: 0 ===",
+   "passed_failed": [
+    20,
+    0
+   ],
+   "documented": [
+    20,
+    0
+   ],
+   "matches_documented": true,
+   "seconds": 15,
+   "exit_code": 0,
+   "note": "original visual-QA smoke test (delivery copy)"
+  },
+  {
+   "suite": "e2e_final",
+   "script": "docs/product-experience-implementation/final-phase/evidence/e2e_final.py",
+   "summary": "=== 118 passed, 3 failed (193 s) ===",
+   "passed_failed": [
+    118,
+    3
+   ],
+   "documented": [
+    121,
+    0
+   ],
+   "matches_documented": false,
+   "seconds": 193,
+   "exit_code": 0,
+   "note": "final-phase scenarios A-L"
+  },
+  {
+   "suite": "visual_qa",
+   "script": "docs/product-experience-implementation/final-phase/evidence/visual_qa.py",
+   "summary": "=== 558 passed, 0 failed ===",
+   "passed_failed": [
+    558,
+    0
+   ],
+   "documented": [
+    558,
+    0
+   ],
+   "matches_documented": true,
+   "seconds": 423,
+   "exit_code": 0,
+   "note": "EN/AR, 7 widths 360-1440 px"
+  },
+  {
+   "suite": "extra",
+   "script": "artifacts/final-acceptance-testing/scripts/acceptance_extra_final.py",
+   "summary": "=== 17 passed, 0 failed of 17",
+   "passed_failed": [
+    17,
+    0
+   ],
+   "documented": [
+    17,
+    0
+   ],
+   "matches_documented": true,
+   "seconds": 226,
+   "exit_code": 0,
+   "note": "supplementary acceptance checks X1-X17"
+  },
+  {
+   "suite": "repro",
+   "script": "docs/product-experience-implementation/final-phase/session-patch/evidence/repro_cross_tab.py",
+   "summary": "no defect reproduced",
+   "passed_failed": null,
+   "documented": null,
+   "matches_documented": true,
+   "seconds": 18,
+   "exit_code": 0,
+   "note": "cross-tab reproduction S1-S3; passes when no scenario reports DEFECT"
+  }
+ ]
+}

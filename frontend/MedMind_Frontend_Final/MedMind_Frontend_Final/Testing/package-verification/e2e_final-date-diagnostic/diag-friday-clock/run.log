@@ -1,0 +1,122 @@
+PASS [G] a fresh browser (sample data present) is not treated as signed in (D-2)
+PASS [G] guest on a protected page is sent to sign in with a notice  {"url": "/login"}
+PASS [G] sign-in form starts empty (no pre-filled demo credentials)
+PASS [G] wrong password is refused (D-3)  {"message": "We couldn't sign you in\nThe e-mail or password is incorrect. Check both and try again, or choose a demo account."}
+PASS [G] unknown account is refused with the same message (no account discovery)
+PASS [G] correct sign-in returns to the requested page
+PASS [G] direct navigation right after sign-in keeps the session
+PASS [G] reload keeps the session
+PASS [G] remember me on: a new tab is signed in
+PASS [G] patient cannot open the doctor workspace
+PASS [G] after sign-out the patient pages need sign-in again
+PASS [G] after sign-out a new tab is signed out too
+PASS [G] remember me off: a new tab starts signed out
+PASS [G] remember me off: the original tab stays signed in across reload
+PASS [G] registration refuses a password under 10 characters
+PASS [G] valid registration creates and signs in the demo patient
+PASS [G] registered account: wrong password refused
+PASS [G] registered account: its own password signs in
+PASS [G] patient credentials do not open the platform console  {"url": "/login?portal=admin"}
+PASS [G] G: no page or console errors  {"errors": []}
+PASS [E] visit X confirmed before the settings change  {"ref": "APT-20501"}
+PASS [E] a required advance payment is not offered for in-person visits
+PASS [E] provider admin saves: no payment, every step off  {"steps": 4}
+PASS [E] review shows the new policy for the new request  {"policy": "none"}
+PASS [E] visit Y confirmed after the settings change  {"ref": "APT-20502"}
+PASS [E] no requirements -> "Ready · nothing to prepare"
+PASS [E] nothing to pay for visit Y
+PASS [E] visit X (confirmed earlier) keeps its preparation steps
+PASS [E] E: no page or console errors  {"errors": []}
+PASS [K] control: the doctor's own patients are listed (Marwan, Patient A)
+PASS [K] another doctor's confirmed visit at the same provider (APT-20471, d3) is not on this doctor's schedule or patient list
+PASS [K] chart of P-1003 (no visit with this doctor) is refused by direct URL
+PASS [K] report R-5 of P-1003 is refused by direct URL
+PASS [K] chart of P-1004 (no visit with this doctor) is refused by direct URL
+PASS [K] report LR-102 of P-1004 is refused by direct URL
+PASS [K] control: the chart of a patient with a confirmed visit with this doctor opens
+PASS [K] K: no page or console errors  {"errors": []}
+PASS [L] remember me on: a second tab of the same browser opens signed in  {"tab2": "MM / Marwan Mohamed / Patient"}
+PASS [L] reloading both tabs keeps the valid session
+PASS [L] a record saved in tab 1 (assistant conversation) appears in the open tab 2  {"before": 0, "after": 1}
+PASS [L] signing out in tab 1 signs out the open tab 2 without a reload  {"tab2": "/login"}
+PASS [L] an unrelated change saved by tab 2 after the sign-out does not bring the session back  {"tab1": "/login"}
+PASS [L] after sign-out, reloads and direct navigation to protected routes go to sign-in in both tabs  {"urls": {"/patient": "/login", "/patient/appointments": "/login", "/patient/record": "/login", "/doctor": "/login", "/reception": "/login", "/lab": "/login", "/provider": "/login"}}
+PASS [L] signing in as another demo account: both tabs show the same single identity  {"tab1": "SH / Dr. Salma Hassan / Doctor", "tab2": "SH / Dr. Salma Hassan / Doctor"}
+PASS [L] the earlier patient identity is gone: tab 2 cannot open the patient workspace
+PASS [L] signing out in tab 2 signs out the open tab 1 without a reload
+PASS [L] records saved before the sign-outs are intact after signing in again  {"conversations": 1}
+PASS [L] remember me off: a new tab starts as a guest  {"tab2": "/login"}
+PASS [L] remember me off: the guest tab's saves do not sign the first tab out; its reload keeps the session
+PASS [L] remember me off: after sign-out, neither tab is signed in after reload
+PASS [L] L: no page or console errors  {"errors": []}
+PASS [A] in-person request: pay at the facility; "Not confirmed yet"  {"ref": "APT-20501", "time": "09:30"}
+PASS [B] online request: required advance payment shown before submitting  {"ref": "APT-20502"}
+PASS [D] second online request created  {"ref": "APT-20503"}
+PASS [C] lab request: price confirmed by the lab, no online payment  {"ref": "APT-20504", "test": "CBC & Hematology"}
+PASS [A] preparation opens only after the desk confirms
+PASS [A] clinic front desk confirms APT-20501
+PASS [B] clinic front desk confirms APT-20502
+PASS [D] clinic front desk confirms APT-20503
+PASS [J] clinic front desk (pr1) does not see the lab booking (pr4)
+PASS [C] lab front desk confirms the lab request
+PASS [J] lab front desk (pr4) does not see the clinic booking (pr1)
+PASS [A] A starts "required" (mandatory instructions)  {"state": "required"}
+PASS [A] pay at the facility: no online payment button
+PASS [A] acknowledging without ticking the box is refused
+PASS [A] instructions acknowledged -> ready  {"state": "ready"}
+PASS [B] joining is blocked until the required payment is done
+PASS [B] details and form done; required payment still open (partial)  {"state": "partial"}
+PASS [F] upload dialog says the document is shared for this appointment only
+PASS [F] document shared for the visit is listed on the prepare page
+PASS [B] simulated payment succeeded and is labelled as a simulation  {"ref": "n) \u00b7 reference\nSIM-APT-20502-1"}
+PASS [B] readiness: ready after the payment  {"state": "ready"}
+PASS [B] join enabled after the payment
+PASS [B] recording consent shown as given
+PASS [I] demo controls still open 3.5 s after opening while the call timer runs (D-1)
+PASS [I] "Connection lost" shows the reconnect overlay
+PASS [I] Reconnect restores the call; controls stay open
+PASS [I] controls still open after a chat message and its simulated reply
+PASS [B] patient leaves the call (the patient does not complete the visit)
+PASS [D] declined simulated payment: step failed, readiness "attention"  {"state": "attention"}
+PASS [D] retry is offered
+PASS [D] attempt history: one declined, exactly one succeeded (double click did not pay twice)  {"attempts": ["2026-12-25 12:00DeclinedEGP 350", "2026-12-25 12:00SucceededEGP 350SIM-APT-20503-2"]}
+PASS [D] readiness: ready after the retry  {"state": "ready"}
+PASS [H] reschedule requested; the visit goes back to Pending  {"new_time": "12:30"}
+PASS [H] details: the advance payment stays with the booking
+PASS [C] lab: price confirmed by the lab, nothing to pay online
+PASS [C] lab: mandatory instructions first  {"state": "required"}
+PASS [C] lab: instructions acknowledged -> ready  {"state": "ready"}
+PASS [J] patient cannot open another patient's preparation page
+PASS [F] front desk sees only that one document was shared
+PASS [J] front desk does not see the form answers
+PASS [B] front desk sees the payment summary  {"summary": "Visit preparation | Ready for the visit | Confirm your contact details | \u00b7 Done \u00b7 Required | Short pre-visit form | \u00b7 Done \u00b7 Required | Read the visit instructions | \u00b7 To do "}
+PASS [A] desk checks the patient in on the clinic day (Sun 27 Dec)  {"badge": "Checked In"}
+PASS [H] front desk confirms the new time
+PASS [B] doctor sees the patient's pre-visit answers
+PASS [J] doctor sees no payment information
+PASS [F] doctor sees the document shared for this visit
+PASS [F] treating doctor opens the shared document
+PASS [B] doctor sees consent given, read-only  {"status": "Patient consent:\ngiven \u00b7 only the patient can change it."}
+PASS [J] doctor room shows no payment details
+PASS [B] doctor ends the online consultation
+PASS [A] desk completes the in-person visit  {"badge": "Completed"}
+PASS [F] provider admin sees the shared document as metadata only  {"rid": "R-6"}
+PASS [J] provider admin cannot open another organisation's patient
+PASS [C] lab desk sees the preparation as ready  {"state": "ready"}
+PASS [C] lab desk checks the patient in  {"badge": "Checked In"}
+PASS [C] specimen recorded; booking awaits results
+PASS [C] the author cannot approve their own result (four-eyes)  {"review": "LR-103"}
+PASS [C] a second lab staff member approves and releases the result
+PASS [C] the released lab result reaches the patient  {"before": 0, "after": 1}
+PASS [A] patient sees APT-20501 as Completed
+PASS [B] patient sees APT-20502 as Completed
+PASS [H] after re-confirmation: still ready, payment kept, nothing to pay again  {"state": "ready"}
+PASS [H] no new payment attempt after the reschedule  {"attempts": 2}
+PASS [H] patient cancels the paid visit
+PASS [H] closed: payment kept in history, no automatic refund
+PASS [H] cancellation added no payment attempt  {"attempts": 2}
+PASS [H] details: no-automatic-refund note
+PASS [J] platform admin pages show no payment references or patient documents  {"pages": []}
+PASS [J] platform admin cannot open a patient's preparation page
+PASS [MAIN] MAIN: no page or console errors  {"errors": []}
+=== 121 passed, 0 failed (197 s) ===

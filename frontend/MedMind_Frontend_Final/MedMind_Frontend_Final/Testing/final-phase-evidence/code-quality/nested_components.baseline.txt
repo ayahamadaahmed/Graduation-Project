@@ -1,0 +1,7 @@
+NESTED  src\components\chat\AIChatInterface.jsx:272  EscCard  (inside AIChatInterface)
+NESTED  src\pages\admin\AdminPages.jsx:69  Stat  (inside AdminOv)
+NESTED  src\pages\teleconsult\TeleconsultPages.jsx:308  SimControls  (inside TeleconsultRoom)
+helper  src\components\patient\PatientProfile.jsx:93  R  (inside PatientProfile)  · called as a function
+helper  src\components\patient\UploadReportModal.jsx:27  L  (inside UploadReportModal)  · called as a function
+helper  src\pages\admin\AdminPages.jsx:159  F  (inside AdminProviderNew)  · called as a function
+82 files checked · 3 component(s) declared inside another component and rendered as an element · 3 render helper(s)

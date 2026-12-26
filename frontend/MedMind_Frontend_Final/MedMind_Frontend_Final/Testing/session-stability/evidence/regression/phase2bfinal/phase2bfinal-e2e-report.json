@@ -1,0 +1,367 @@
+{
+ "base": "http://localhost:5182",
+ "sections": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E"
+ ],
+ "run": {
+  "today": "2026-12-25",
+  "deskDay": "2026-12-27",
+  "LAB": {
+   "id": "APT-20501",
+   "kind": "lab",
+   "patientId": "P-1002",
+   "patientName": "Marwan Mohamed",
+   "patientPhone": "+20 100 000 0002",
+   "providerId": "pr4",
+   "branch": "Dokki Central Lab",
+   "doctorId": null,
+   "specialty": null,
+   "serviceName": "CBC & Hematology",
+   "visit": "In-person",
+   "date": "2026-12-27",
+   "time": "07:00",
+   "symptoms": "",
+   "status": "Pending",
+   "source": "patient-app",
+   "requestedAt": "2026-12-25T20:17:53.655Z",
+   "encounter": "#ENC-1101",
+   "teleconsultRoom": null,
+   "history": [
+    {
+     "status": "Pending",
+     "at": "2026-12-25T20:17:53.655Z",
+     "by": "Patient",
+     "note": "Requested in the patient app"
+    }
+   ]
+  },
+  "RID": "LR-103",
+  "UP": "R-6"
+ },
+ "passed": 30,
+ "failed": 1,
+ "results": [
+  {
+   "name": "A1 · patient books a lab test: Pending, linked to patient, lab, branch, test, time — no doctor",
+   "ok": true,
+   "detail": {
+    "id": "APT-20501",
+    "test": "CBC & Hematology",
+    "date": "2026-12-27",
+    "time": "07:00",
+    "onDeskDay": true
+   }
+  },
+  {
+   "name": "A2 · the request reaches only its lab: clinic desk cannot see it, lab staff cannot confirm, lab front desk confirms",
+   "ok": true,
+   "detail": "clinic desk: hidden · lab staff: no confirm · lab desk: confirmed"
+  },
+  {
+   "name": "A3 · the confirmation shows in the patient’s appointment history",
+   "ok": true,
+   "detail": "Confirmed in patient appointments"
+  },
+  {
+   "name": "A4 · the lab front desk checks the patient in (no walk-in tile on a lab desk)",
+   "ok": true,
+   "detail": "checked in"
+  },
+  {
+   "name": "A5 · lab staff collect the specimen: barcode and type required, duplicates refused, appointment status untouched",
+   "ok": true,
+   "detail": {
+    "status": "Collected",
+    "barcode": "E2E-7001",
+    "type": "blood-edta",
+    "collectedAt": "2026-12-25T20:18:02.287Z",
+    "collectedBy": "Lab Staff 02 (Ahmed Rashed)",
+    "history": [
+     {
+      "status": "Collected",
+      "at": "2026-12-25T20:18:02.287Z",
+      "by": "Lab Staff 02 (Ahmed Rashed)",
+      "byId": "stf-lab-01",
+      "role": "lab",
+      "note": "Blood (EDTA tube) · barcode E2E-7001"
+     }
+    ]
+   }
+  },
+  {
+   "name": "A6 · results start empty, are validated, and the draft is linked to patient, booking, encounter and specimen",
+   "ok": true,
+   "detail": {
+    "report": "LR-103"
+   }
+  },
+  {
+   "name": "A7 · submit for review: values lock, the author cannot approve, the patient sees nothing",
+   "ok": true,
+   "detail": "Under Review; author cannot approve; hidden from the patient"
+  },
+  {
+   "name": "A8 · a different reviewer approves (still hidden from the patient), then releases (patient sees it)",
+   "ok": true,
+   "detail": {
+    "history": [
+     "Draft",
+     "Draft",
+     "Under Review",
+     "Reviewed",
+     "Released"
+    ]
+   }
+  },
+  {
+   "name": "A9 · four-eyes rule: a reviewer cannot approve a result they entered or submitted",
+   "ok": true,
+   "detail": "LR-102: refused for its own submitter"
+  },
+  {
+   "name": "A10 · lab staff see only their lab: other labs’ bookings, AI notes and other uploads are refused by direct URL",
+   "ok": true,
+   "detail": {
+    "R-3": true,
+    "REP-AI-801": true,
+    "R-4": true
+   }
+  },
+  {
+   "name": "A11 · lab dashboard figures are derived from the shared state (appointment, specimen and report states apart)",
+   "ok": true,
+   "detail": {
+    "tile-expected": 1,
+    "tile-arrived": 1,
+    "tile-progress": 1,
+    "tile-review": 2,
+    "tile-reviewed": 0,
+    "tile-released": 3
+   }
+  },
+  {
+   "name": "B1 · AI note: approval signs it, a separate doctor release makes it visible to the patient",
+   "ok": true,
+   "detail": "draft hidden → approved hidden → released visible"
+  },
+  {
+   "name": "B2 · direct URLs: a doctor without a care relationship cannot open the AI note or the lab result",
+   "ok": false,
+   "detail": "Locator.inner_text: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"main\")\n"
+  },
+  {
+   "name": "B3 · doctor note: hidden from the patient until the doctor releases it; locked afterwards",
+   "ok": true,
+   "detail": "N-1"
+  },
+  {
+   "name": "B4 · patient upload: validated, saved once as the patient’s own unverified document, addressed to one lab",
+   "ok": true,
+   "detail": "R-6"
+  },
+  {
+   "name": "B5 · the upload reaches the addressed lab and the treating doctor; provider admins get metadata only",
+   "ok": true,
+   "detail": {
+    "labSees": true,
+    "doctorSees": true,
+    "otherProviderAdmin": "refused",
+    "ownOrgNote": "metadata only"
+   }
+  },
+  {
+   "name": "B6 · the assistant quotes released results only (no uploads, no drafts)",
+   "ok": true,
+   "detail": "Here is what your released report \"Complete Blood Count (CBC)\" (24 Dec 2026) states:\n• Hemoglobin: 14.2 g/dL (range printed on the report: 13.0 - 17.5)\n• White "
+  },
+  {
+   "name": "C1 · lab admin invites staff: own lab roles only, e-mail validated, preview only, escalation refused by the operation",
+   "ok": true,
+   "detail": {
+    "id": "U-13",
+    "escalation": "refused + audited"
+   }
+  },
+  {
+   "name": "C2 · reviewer add-on: removing it stops approvals at once; re-assigning restores them",
+   "ok": true,
+   "detail": "removed → cannot approve → re-assigned → can approve"
+  },
+  {
+   "name": "C3 · suspending a lab staff account needs a reason, pauses the open session and refuses sign-in; reactivation restores it",
+   "ok": true,
+   "detail": "suspended (reason) → session paused, sign-in refused → reactivated → signs in"
+  },
+  {
+   "name": "C4 · a lab test taken off the menu disappears from patient booking; existing bookings stay as booked",
+   "ok": true,
+   "detail": {
+    "test": "Hormonal Profiles",
+    "existingKept": 2
+   }
+  },
+  {
+   "name": "C5 · branches: in-use branch cannot be deactivated, duplicates refused; a new branch reaches patients and an inactive one leaves",
+   "ok": true,
+   "detail": {
+    "inUse": "This branch is in use: 3 upcoming booking(s) and 0 doctor(s). Move or cancel them first.",
+    "added": "Nasr City E2E",
+    "deactivated": true
+   }
+  },
+  {
+   "name": "C6 · doctor profile status: refused while bookings exist; after the desk cancels, deactivation hides the doctor from patients",
+   "ok": true,
+   "detail": "refused with booking → desk cancels → deactivated, hidden → reactivated, listed"
+  },
+  {
+   "name": "C7 · provider admin: patient view is administrative only, reports are own-organisation metadata, figures come from state",
+   "ok": true,
+   "detail": {
+    "figures": {
+     "today": 0,
+     "pendingRequests": 0,
+     "checkedInToday": 0,
+     "upcomingConfirmed": 1,
+     "staffActive": 4,
+     "staffInvited": 0,
+     "staffSuspended": 0,
+     "doctorsActive": 2,
+     "doctorsInactive": 0,
+     "branchesActive": 2,
+     "reportsInProgress": 1
+    }
+   }
+  },
+  {
+   "name": "D1 · platform admin role changes: reason required, never Platform Admin / patient / doctor / own; open session paused",
+   "ok": true,
+   "detail": "refused: own, doctor, patient, platform admin (tampered) · allowed with reason · session paused · sign-in uses new role · restored"
+  },
+  {
+   "name": "D2 · suspending a user needs a reason, shows it, pauses the session and refuses sign-in; reactivation restores access",
+   "ok": true,
+   "detail": "suspended with reason → session paused, sign-in refused → reactivated"
+  },
+  {
+   "name": "D3 · suspending a provider: impact shown, staff paused and refused, hidden from patients, bookings kept; activation restores",
+   "ok": true,
+   "detail": {
+    "upcomingKept": 4
+   }
+  },
+  {
+   "name": "D4 · platform admin pages show no clinical content; chart routes are refused; the permission matrix is read-only",
+   "ok": true,
+   "detail": {
+    "pagesChecked": 7,
+    "matrixRows": 20
+   }
+  },
+  {
+   "name": "E1 · all six portals and the three lab staff accounts open their workspace",
+   "ok": true,
+   "detail": {
+    "patient": "Marwan",
+    "doctor": "Next clinic day",
+    "reception": "Front desk",
+    "lab": "Lab",
+    "provider": "Overview",
+    "admin": "Overview",
+    "labdesk@demo.med": "Front desk",
+    "labreview@demo.med": "Lab",
+    "labadmin@demo.med": "Overview"
+   }
+  },
+  {
+   "name": "E2 · direct routes: every portal refuses other roles; unreleased results refuse direct links",
+   "ok": true,
+   "detail": "12 cross-portal routes refused; unreleased result refused"
+  },
+  {
+   "name": "E3 · changed screens at 1440 and 390 px in English and Arabic: no horizontal overflow, correct direction",
+   "ok": true,
+   "detail": "52 captures, no horizontal overflow, dir correct"
+  }
+ ],
+ "console_errors_total": 0,
+ "console_errors_unexpected": [],
+ "screenshots": [
+  "lab-desk-requests__confirmed__en__1440.png",
+  "lab-desk-board__checked-in__en__1440.png",
+  "lab-bookings__collected__en__1440.png",
+  "lab-review__under-review__en__1440.png",
+  "lab-review__reviewed-not-released__en__1440.png",
+  "patient-report__released-lab-result__en__1440.png",
+  "lab-dashboard__en__1440.png",
+  "doctor-ai-draft__released__en__1440.png",
+  "patient-record__released-note__en__1440.png",
+  "patient-reports__upload-saved__en__1440.png",
+  "provider-report__metadata-only__en__1440.png",
+  "provider-staff__invited__en__1440.png",
+  "session-blocked__account-suspended__en__1440.png",
+  "patient-book__test-switched-off__en__1440.png",
+  "provider-branches__deactivated__en__1440.png",
+  "provider-dashboard__figures__en__1440.png",
+  "session-blocked__role-changed__en__1440.png",
+  "admin-users__suspended__en__1440.png",
+  "admin-provider__suspended__en__1440.png",
+  "admin-roles__matrix__en__1440.png",
+  "lab-dashboard__en__1440.png",
+  "lab-review__en__1440.png",
+  "lab-bookings__en__1440.png",
+  "patient-reports__en__1440.png",
+  "patient-record__en__1440.png",
+  "provider-dashboard__en__1440.png",
+  "provider-staff__en__1440.png",
+  "provider-branches__en__1440.png",
+  "provider-patient__en__1440.png",
+  "admin-overview__en__1440.png",
+  "admin-users__en__1440.png",
+  "admin-roles__en__1440.png",
+  "admin-provider__en__1440.png",
+  "lab-dashboard__ar__1440.png",
+  "lab-review__ar__1440.png",
+  "lab-bookings__ar__1440.png",
+  "patient-reports__ar__1440.png",
+  "patient-record__ar__1440.png",
+  "provider-dashboard__ar__1440.png",
+  "provider-staff__ar__1440.png",
+  "provider-branches__ar__1440.png",
+  "provider-patient__ar__1440.png",
+  "admin-overview__ar__1440.png",
+  "admin-users__ar__1440.png",
+  "admin-roles__ar__1440.png",
+  "admin-provider__ar__1440.png",
+  "lab-dashboard__en__390.png",
+  "lab-review__en__390.png",
+  "lab-bookings__en__390.png",
+  "patient-reports__en__390.png",
+  "patient-record__en__390.png",
+  "provider-dashboard__en__390.png",
+  "provider-staff__en__390.png",
+  "provider-branches__en__390.png",
+  "provider-patient__en__390.png",
+  "admin-overview__en__390.png",
+  "admin-users__en__390.png",
+  "admin-roles__en__390.png",
+  "admin-provider__en__390.png",
+  "lab-dashboard__ar__390.png",
+  "lab-review__ar__390.png",
+  "lab-bookings__ar__390.png",
+  "patient-reports__ar__390.png",
+  "patient-record__ar__390.png",
+  "provider-dashboard__ar__390.png",
+  "provider-staff__ar__390.png",
+  "provider-branches__ar__390.png",
+  "provider-patient__ar__390.png",
+  "admin-overview__ar__390.png",
+  "admin-users__ar__390.png",
+  "admin-roles__ar__390.png",
+  "admin-provider__ar__390.png"
+ ]
+}

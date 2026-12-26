@@ -1,0 +1,28 @@
+{
+ "budget": {
+  "public": 26,
+  "patient": 46,
+  "reception": 26,
+  "prepare": 44,
+  "doctor": 33,
+  "lab": 32,
+  "provider": 21,
+  "admin": 17,
+  "verify": 11,
+  "phone": 9
+ },
+ "version": "session-stability patch (frozen 2026-12-25 20:13 UTC)",
+ "intro_title": "MedMind — product walkthrough",
+ "intro_sub": "Frozen frontend after the session-stability patch, on localhost · six roles and the public website",
+ "intro_small": "Sample data only · assistant, video visits, payments and notifications are simulated · no backend connected",
+ "summary_lines": [
+  "Request → desk confirms → patient prepares → check-in → doctor note → desk completes → patient sees it",
+  "Online visit: advance payment declined → retried (simulation) → ready → consent → doctor ends it",
+  "Lab: desk check-in (preparation never blocks) → specimen → four-eyes review → release",
+  "Wrong password refused · demo controls stay open (D-1) · role boundaries refused",
+  "English and Arabic (RTL), desktop and a 375-px phone",
+  "Two tabs: signing out in one signs out the other (session patch; tested, not shown)"
+ ],
+ "details": "artifacts/final-acceptance-testing/session-patch/FINAL_ACCEPTANCE_TEST_REPORT.md",
+ "fail_notes": {}
+}

@@ -1,0 +1,12 @@
+--- artifacts/visual-qa/tools/e2e.py (before)
++++ artifacts/visual-qa/tools/e2e.py (final phase)
+@@ -47,6 +47,9 @@
+         page.get_by_role('button', name='Sign in', exact=True).click()
+         expect(page.get_by_text('Enter a valid e-mail address')).to_be_visible()
+         page.get_by_label('E-mail').fill('nobody@demo.med')
++        # Final phase (documented setup correction): the form no longer starts pre-filled with the demo password,
++        # so a password is typed here; an unknown account must still produce the same ST-09 banner.
++        page.locator('input[autocomplete="current-password"]').fill('not-the-demo-password')
+         page.get_by_role('button', name='Sign in', exact=True).click()
+         expect(page.get_by_text("We couldn't sign you in")).to_be_visible()
+     step('Sign-in validates e-mail and shows the ST-09-error banner', login_validation, page)

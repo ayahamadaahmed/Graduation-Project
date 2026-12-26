@@ -1,0 +1,9 @@
+
+> medmind-frontend@4.0.0 dev
+> vite --port 5191 --strictPort
+
+
+  VITE v5.4.21  ready in 766 ms
+
+  ➜  Local:   http://localhost:5191/
+  ➜  Network: use --host to expose

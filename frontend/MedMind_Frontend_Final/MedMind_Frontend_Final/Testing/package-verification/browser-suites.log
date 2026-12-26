@@ -1,0 +1,14 @@
+MedMind browser tests against http://localhost:5191; results -> <verification-dir>\pkgv1-results\browser-suites
+### phase2a ... === 16 passed, 0 failed; console errors: 16 total, 0 unexpected === [84 s] -> as documented
+### phase2b1 ... === 20 passed, 0 failed; console errors: 0 total, 0 unexpected === [78 s] -> as documented
+### phase2b2 ... === 21 passed, 1 failed; console errors: 0 total, 0 unexpected === [101 s] -> as documented
+### phase2bfinal ... === 30 passed, 1 failed; console errors: 0 total, 0 unexpected === [268 s] -> as documented
+### phase3b ... === 20 passed, 0 failed; console errors: 0 total, 0 unexpected === [239 s] -> as documented
+### phase4 ... === 17 passed, 0 failed; console errors: 0 total, 0 unexpected === [201 s] -> as documented
+### original ... === 20 passed, 0 failed; console errors: 0 === [15 s] -> as documented
+### e2e_final ... === 118 passed, 3 failed (193 s) === [193 s] -> DIFFERS FROM DOCUMENTED RESULT
+### visual_qa ... === 558 passed, 0 failed === [423 s] -> as documented
+### extra ... === 17 passed, 0 failed of 17 [226 s] -> as documented
+### repro ... no defect reproduced [18 s] -> as documented
+=== all selected suites as documented: False
+launcher exit=1

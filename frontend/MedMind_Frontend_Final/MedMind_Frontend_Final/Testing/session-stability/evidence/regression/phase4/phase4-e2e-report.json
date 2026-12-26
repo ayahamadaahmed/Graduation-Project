@@ -1,0 +1,762 @@
+{
+ "base": "http://localhost:5182",
+ "sections": [
+  "A",
+  "D",
+  "L",
+  "N",
+  "O",
+  "Q",
+  "R",
+  "S",
+  "T"
+ ],
+ "run": {
+  "sweep": [
+   {
+    "screen": "home",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "assistant",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "video-visits",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "book",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "reports",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "reception",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "escalations",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "lab",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "provider",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "admin",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "login",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "home",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "assistant",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "video-visits",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "book",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "reports",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "reception",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "escalations",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "lab",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "provider",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "admin",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "login",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "home",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "assistant",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "video-visits",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "book",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "reports",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "reception",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "escalations",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "lab",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "provider",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "admin",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "login",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "home",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "assistant",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "video-visits",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "book",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "reports",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "reception",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "escalations",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "lab",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "provider",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "admin",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "login",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "home",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "assistant",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "video-visits",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "book",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "reports",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "reception",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "escalations",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "lab",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "provider",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "admin",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "login",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "home",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "assistant",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "video-visits",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "book",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "reports",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "reception",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "escalations",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "lab",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "provider",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "admin",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "login",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "home",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "assistant",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "video-visits",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "book",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "reports",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "reception",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "escalations",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "lab",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "provider",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "admin",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "login",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0
+   },
+   {
+    "screen": "home",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "assistant",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "video-visits",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "book",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "reports",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "reception",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "escalations",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "lab",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "provider",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "admin",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0
+   },
+   {
+    "screen": "login",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0
+   }
+  ]
+ },
+ "passed": 17,
+ "failed": 0,
+ "results": [
+  {
+   "name": "A1 · phone assistant: full-height chat, composer above the tab bar and above an emulated keyboard, starters → chips",
+   "ok": true,
+   "detail": {
+    "composer": {
+     "x": 115,
+     "y": 701,
+     "w": 200,
+     "h": 46,
+     "b": 747,
+     "r": 315
+    },
+    "tabbar_top": 769,
+    "keyboard_composer": {
+     "x": 115,
+     "y": 415,
+     "w": 200,
+     "h": 46,
+     "b": 461,
+     "r": 315
+    }
+   }
+  },
+  {
+   "name": "A2 · tablet assistant: context cards in a sheet (focus in, Escape out), history button with a count",
+   "ok": true,
+   "detail": "sheet opens with focus, Escape closes; history button names its count"
+  },
+  {
+   "name": "T1 · recording consent is tri-state (not provided / declined / given), patient-only, mirrored for the doctor",
+   "ok": true,
+   "detail": {
+    "appointment": "APT-20472",
+    "states": "pending → declined → given"
+   }
+  },
+  {
+   "name": "T2 · lost connection: the message is the top layer, the video tiles are hidden, Reconnect has focus",
+   "ok": true,
+   "detail": "message on top, tiles hidden, Reconnect focused"
+  },
+  {
+   "name": "T3 · phone video visits: stacked session cards with full-width actions, past consultations as readable cards",
+   "ok": true,
+   "detail": {
+    "en": 1,
+    "ar": 1
+   }
+  },
+  {
+   "name": "N1 · notification centre: opaque settled panel on top of the page, closes when focus leaves it",
+   "ok": true,
+   "detail": {
+    "background": "rgb(255, 254, 251)"
+   }
+  },
+  {
+   "name": "S1 · search counts: \"Showing X of N\", \"Show more\" reaches every match, booking stays behind sign-in",
+   "ok": true,
+   "detail": {
+    "total": 10,
+    "first_page": 4
+   }
+  },
+  {
+   "name": "S2 · search fields: doctor names, services, specialty + place, Arabic with normalised spelling; match shown",
+   "ok": true,
+   "detail": {
+    "doctor": "Matches:\nDr. Salma Hassan",
+    "ar_match": "يطابق:\nأمراض القلب والأوعية الدموية\nد. أحمد خالد"
+   }
+  },
+  {
+   "name": "R1 · login: the password visibility button never overlaps the typed password (Arabic and English)",
+   "ok": true,
+   "detail": {
+    "ar": {
+     "text_area": [
+      76,
+      352
+     ],
+     "button": [
+      28,
+      72
+     ]
+    },
+    "en": {
+     "text_area": [
+      38,
+      314
+     ],
+     "button": [
+      318,
+      362
+     ]
+    }
+   }
+  },
+  {
+   "name": "R2 · Arabic: patient record and reports, reception escalations, role names and dates are translated",
+   "ok": true,
+   "detail": "reports, record, escalations, role label and dates in Arabic"
+  },
+  {
+   "name": "O1 · modal overlays cover the viewport even after scrolling (no transformed ancestor traps them)",
+   "ok": true,
+   "detail": {
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 900
+   }
+  },
+  {
+   "name": "D1 · reception: one compact strip of acting counters, escalations next to it, no repeated tiles",
+   "ok": true,
+   "detail": "compact strip, counters filter the board"
+  },
+  {
+   "name": "D2 · laboratory: specimens → results pipeline, review queue on the home page, correct plurals",
+   "ok": true,
+   "detail": "pipeline + review queue, plurals correct"
+  },
+  {
+   "name": "D3 · provider admin: status counts add up to the period total in every window; chart points align with days",
+   "ok": true,
+   "detail": {
+    "Today": 0,
+    "Next 7 days": 3,
+    "Last 30 days": 1,
+    "All": 4
+   }
+  },
+  {
+   "name": "D4 · platform admin: compact network strip, audit trail as main content, review items open filtered views",
+   "ok": true,
+   "detail": "strip, audit trail, review → filtered audit log"
+  },
+  {
+   "name": "L1 · every portal route loads its page chunk and renders (no stuck loading state, no crash)",
+   "ok": true,
+   "detail": "16 lazily loaded routes rendered"
+  },
+  {
+   "name": "Q1 · 11 changed screens × 4 widths × EN/AR: no horizontal overflow, correct direction, no crash",
+   "ok": true,
+   "detail": "88 renders at 1440/768/390/360 in EN and AR, no overflow, direction correct"
+  }
+ ],
+ "console_errors_total": 0,
+ "console_errors_unexpected": [],
+ "screenshots": [
+  "assistant__idle__390.png",
+  "assistant__keyboard__390x480.png",
+  "assistant__care-sheet__768.png",
+  "consent__declined__en__1440.png",
+  "consult__lost__en__1440.png",
+  "video-visits__en__390.png",
+  "video-visits__ar__390.png",
+  "notifications__settled__en__1440.png",
+  "home-search__ar__1440.png",
+  "login-password__ar__390.png",
+  "login-password__en__390.png",
+  "overlay__walk-in__1440.png",
+  "dashboard__reception__1440.png",
+  "dashboard__lab__1440.png",
+  "dashboard__provider__1440.png",
+  "dashboard__admin__1440.png",
+  "sweep__home__en__1440.png",
+  "sweep__assistant__en__1440.png",
+  "sweep__video-visits__en__1440.png",
+  "sweep__book__en__1440.png",
+  "sweep__reports__en__1440.png",
+  "sweep__reception__en__1440.png",
+  "sweep__escalations__en__1440.png",
+  "sweep__lab__en__1440.png",
+  "sweep__provider__en__1440.png",
+  "sweep__admin__en__1440.png",
+  "sweep__login__en__1440.png",
+  "sweep__home__ar__1440.png",
+  "sweep__assistant__ar__1440.png",
+  "sweep__video-visits__ar__1440.png",
+  "sweep__book__ar__1440.png",
+  "sweep__reports__ar__1440.png",
+  "sweep__reception__ar__1440.png",
+  "sweep__escalations__ar__1440.png",
+  "sweep__lab__ar__1440.png",
+  "sweep__provider__ar__1440.png",
+  "sweep__admin__ar__1440.png",
+  "sweep__login__ar__1440.png",
+  "sweep__home__en__390.png",
+  "sweep__assistant__en__390.png",
+  "sweep__video-visits__en__390.png",
+  "sweep__book__en__390.png",
+  "sweep__reports__en__390.png",
+  "sweep__reception__en__390.png",
+  "sweep__escalations__en__390.png",
+  "sweep__lab__en__390.png",
+  "sweep__provider__en__390.png",
+  "sweep__admin__en__390.png",
+  "sweep__login__en__390.png",
+  "sweep__home__ar__390.png",
+  "sweep__assistant__ar__390.png",
+  "sweep__video-visits__ar__390.png",
+  "sweep__book__ar__390.png",
+  "sweep__reports__ar__390.png",
+  "sweep__reception__ar__390.png",
+  "sweep__escalations__ar__390.png",
+  "sweep__lab__ar__390.png",
+  "sweep__provider__ar__390.png",
+  "sweep__admin__ar__390.png",
+  "sweep__login__ar__390.png"
+ ]
+}

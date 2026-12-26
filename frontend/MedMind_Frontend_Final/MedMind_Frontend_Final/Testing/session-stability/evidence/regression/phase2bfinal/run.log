@@ -1,0 +1,34 @@
+PASS  A1 · patient books a lab test: Pending, linked to patient, lab, branch, test, time — no doctor
+PASS  A2 · the request reaches only its lab: clinic desk cannot see it, lab staff cannot confirm, lab front desk confirms
+PASS  A3 · the confirmation shows in the patient’s appointment history
+PASS  A4 · the lab front desk checks the patient in (no walk-in tile on a lab desk)
+PASS  A5 · lab staff collect the specimen: barcode and type required, duplicates refused, appointment status untouched
+PASS  A6 · results start empty, are validated, and the draft is linked to patient, booking, encounter and specimen
+PASS  A7 · submit for review: values lock, the author cannot approve, the patient sees nothing
+PASS  A8 · a different reviewer approves (still hidden from the patient), then releases (patient sees it)
+PASS  A9 · four-eyes rule: a reviewer cannot approve a result they entered or submitted
+PASS  A10 · lab staff see only their lab: other labs’ bookings, AI notes and other uploads are refused by direct URL
+PASS  A11 · lab dashboard figures are derived from the shared state (appointment, specimen and report states apart)
+PASS  B1 · AI note: approval signs it, a separate doctor release makes it visible to the patient
+FAIL  B2 · direct URLs: a doctor without a care relationship cannot open the AI note or the lab result 
+       'Locator.inner_text: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator("main")\n'
+PASS  B3 · doctor note: hidden from the patient until the doctor releases it; locked afterwards
+PASS  B4 · patient upload: validated, saved once as the patient’s own unverified document, addressed to one lab
+PASS  B5 · the upload reaches the addressed lab and the treating doctor; provider admins get metadata only
+PASS  B6 · the assistant quotes released results only (no uploads, no drafts)
+PASS  C1 · lab admin invites staff: own lab roles only, e-mail validated, preview only, escalation refused by the operation
+PASS  C2 · reviewer add-on: removing it stops approvals at once; re-assigning restores them
+PASS  C3 · suspending a lab staff account needs a reason, pauses the open session and refuses sign-in; reactivation restores it
+PASS  C4 · a lab test taken off the menu disappears from patient booking; existing bookings stay as booked
+PASS  C5 · branches: in-use branch cannot be deactivated, duplicates refused; a new branch reaches patients and an inactive one leaves
+PASS  C6 · doctor profile status: refused while bookings exist; after the desk cancels, deactivation hides the doctor from patients
+PASS  C7 · provider admin: patient view is administrative only, reports are own-organisation metadata, figures come from state
+PASS  D1 · platform admin role changes: reason required, never Platform Admin / patient / doctor / own; open session paused
+PASS  D2 · suspending a user needs a reason, shows it, pauses the session and refuses sign-in; reactivation restores access
+PASS  D3 · suspending a provider: impact shown, staff paused and refused, hidden from patients, bookings kept; activation restores
+PASS  D4 · platform admin pages show no clinical content; chart routes are refused; the permission matrix is read-only
+PASS  E1 · all six portals and the three lab staff accounts open their workspace
+PASS  E2 · direct routes: every portal refuses other roles; unreleased results refuse direct links
+PASS  E3 · changed screens at 1440 and 390 px in English and Arabic: no horizontal overflow, correct direction
+
+=== 30 passed, 1 failed; console errors: 0 total, 0 unexpected ===

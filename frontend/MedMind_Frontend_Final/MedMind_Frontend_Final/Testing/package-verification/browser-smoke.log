@@ -1,0 +1,16 @@
+PASS P1 Homepage loads with styles and self-hosted fonts - title "MedMind"; fonts loaded ['Alexandria', 'IBM Plex Mono', 'IBM Plex Sans', 'Noto Sans Arabic']; --forest-700 #1F4D42; 5 style sheets
+PASS P2 Guest opening a protected page is sent to sign-in - /login
+PASS P3 Patient sign-in with a demo card returns to the requested page; reload keeps the session - demo card filled the form; signed in as Marwan and returned to the requested page /patient/appointments; reload keeps the session
+PASS P4 Patient books an in-person visit (request submitted, listed) - request APT-20501 (Sun 27 Dec · 13 free slots 09:30) sent as "Not confirmed yet"; listed under My appointments → Requests as Pending
+PASS P5 Assistant answers a question (simulated) - simulated reply: "Your next requested appointment (pending — the front desk has not confirmed it yet): 27 De"
+PASS P6 Arabic: right-to-left layout and Arabic font - dir=rtl, fonts ['Alexandria', 'IBM Plex Mono', 'IBM Plex Sans', 'Noto Sans Arabic']; switched back to English
+PASS P7 Sign-out - sign-out returns to /login; /patient then requires sign-in
+PASS S1 Front desk dashboard - /reception dashboard "Front desk"; the patient request APT-20501 is waiting in Requests
+PASS S2 Doctor dashboard - /doctor dashboard "Next clinic day"
+PASS S3 Laboratory dashboard - /lab dashboard "Lab"
+PASS S4 Provider admin dashboard - /provider dashboard "Overview"
+PASS S5 Platform admin dashboard - /admin dashboard "Overview"
+PASS M1 Phone viewport (390 px) - 390 x 844: no horizontal overflow on the homepage or the patient home
+PASS B1 Production build (vite preview): render, fonts, deep link, sign-in - production build renders; fonts ['Alexandria', 'IBM Plex Mono', 'IBM Plex Sans', 'Noto Sans Arabic']; deep link /patient/appointments → sign-in; doctor sign-in works
+PASS N1 1181 responses; failed 0; HTTP>=400 0; console errors 0; page errors 0; woff2 fonts served [('alexandria-arabic.woff2', 200), ('alexandria-latin-9GNYQ01K.woff2', 304), ('alexandria-latin.woff2', 304), ('ibm-plex-mono-latin-400-B6RhGwqP.woff2', 304), ('ibm-plex-mono-latin-400.woff2', 304), ('ibm-plex-mono-latin-500-DCk7SIos.woff2', 304), ('ibm-plex-mono-latin-500.woff2', 304), ('ibm-plex-sans-latin-IvpUvPa2.woff2', 304), ('ibm-plex-sans-latin.woff2', 304), ('noto-sans-arabic-arabic-BhzieyvS.woff2', 304), ('noto-sans-arabic-arabic.woff2', 304)]
+=== 15 passed, 0 failed of 15

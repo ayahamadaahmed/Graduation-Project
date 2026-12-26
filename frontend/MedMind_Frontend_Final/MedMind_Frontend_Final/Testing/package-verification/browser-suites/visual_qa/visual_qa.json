@@ -1,0 +1,3453 @@
+{
+ "ref": "APT-20501",
+ "results": [
+  {
+   "ok": true,
+   "check": "setup: online booking created and confirmed through the UI",
+   "ref": "APT-20501"
+  },
+  {
+   "ok": true,
+   "check": "[en] patient: document direction"
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] patient-dash: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] patient-appts: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] patient-prepare: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] patient-book: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] patient-room: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] patient-notifs: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] patient-assistant: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] patient-dash: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] patient-appts: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] patient-prepare: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] patient-book: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] patient-room: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] patient-notifs: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] patient-assistant: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] patient-dash: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] patient-appts: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] patient-prepare: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] patient-book: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] patient-room: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] patient-notifs: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] patient-assistant: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] patient-dash: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] patient-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] patient-appts: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] patient-appts: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] patient-prepare: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] patient-prepare: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] patient-book: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] patient-book: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] patient-room: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] patient-room: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] patient-notifs: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] patient-notifs: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] patient-assistant: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] patient-assistant: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] patient-dash: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] patient-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] patient-appts: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] patient-appts: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] patient-prepare: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] patient-prepare: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] patient-book: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] patient-book: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] patient-room: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] patient-room: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] patient-notifs: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] patient-notifs: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] patient-assistant: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] patient-assistant: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] patient-dash: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] patient-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] patient-appts: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] patient-appts: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] patient-prepare: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] patient-prepare: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] patient-book: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] patient-book: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] patient-room: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] patient-room: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] patient-notifs: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] patient-notifs: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] patient-assistant: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] patient-assistant: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] patient-dash: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] patient-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] patient-appts: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] patient-appts: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] patient-prepare: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] patient-prepare: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] patient-book: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] patient-book: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] patient-room: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] patient-room: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] patient-notifs: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] patient-notifs: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] patient-assistant: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] patient-assistant: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en] reception: document direction"
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] desk-requests: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] desk-details: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] desk-requests: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] desk-details: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] desk-requests: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] desk-details: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] desk-requests: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] desk-requests: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] desk-details: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] desk-details: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] desk-requests: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] desk-requests: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] desk-details: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] desk-details: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] desk-requests: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] desk-requests: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] desk-details: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] desk-details: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] desk-requests: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] desk-requests: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] desk-details: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] desk-details: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en] doctor: document direction"
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] doctor-dash: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] doctor-chart: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] doctor-ai-report: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] doctor-analytics: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] doctor-dash: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] doctor-chart: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] doctor-ai-report: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] doctor-analytics: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] doctor-dash: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] doctor-chart: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] doctor-ai-report: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] doctor-analytics: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] doctor-dash: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] doctor-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] doctor-chart: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] doctor-chart: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] doctor-ai-report: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] doctor-ai-report: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] doctor-analytics: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] doctor-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] doctor-dash: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] doctor-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] doctor-chart: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] doctor-chart: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] doctor-ai-report: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] doctor-ai-report: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] doctor-analytics: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] doctor-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] doctor-dash: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] doctor-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] doctor-chart: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] doctor-chart: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] doctor-ai-report: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] doctor-ai-report: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] doctor-analytics: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] doctor-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] doctor-dash: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] doctor-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] doctor-chart: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] doctor-chart: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] doctor-ai-report: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] doctor-ai-report: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] doctor-analytics: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] doctor-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en] lab: document direction"
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] lab-dash: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] lab-bookings: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] lab-dash: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] lab-bookings: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] lab-dash: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] lab-bookings: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] lab-dash: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] lab-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] lab-bookings: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] lab-bookings: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] lab-dash: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] lab-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] lab-bookings: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] lab-bookings: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] lab-dash: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] lab-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] lab-bookings: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] lab-bookings: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] lab-dash: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] lab-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] lab-bookings: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] lab-bookings: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en] provider: document direction"
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] provider-dash: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] provider-prep-settings: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] provider-doctors: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] provider-appts: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] provider-analytics: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] provider-dash: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] provider-prep-settings: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] provider-doctors: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] provider-appts: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] provider-analytics: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] provider-dash: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] provider-prep-settings: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] provider-doctors: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] provider-appts: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] provider-analytics: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] provider-dash: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] provider-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] provider-prep-settings: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] provider-prep-settings: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] provider-doctors: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] provider-doctors: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] provider-appts: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] provider-appts: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] provider-analytics: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] provider-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] provider-dash: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] provider-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] provider-prep-settings: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] provider-prep-settings: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] provider-doctors: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] provider-doctors: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] provider-appts: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] provider-appts: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] provider-analytics: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] provider-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] provider-dash: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] provider-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] provider-prep-settings: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] provider-prep-settings: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] provider-doctors: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] provider-doctors: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] provider-appts: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] provider-appts: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] provider-analytics: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] provider-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] provider-dash: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] provider-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] provider-prep-settings: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] provider-prep-settings: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] provider-doctors: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] provider-doctors: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] provider-appts: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] provider-appts: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] provider-analytics: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] provider-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en] admin: document direction"
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] admin-dash: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] admin-users: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] admin-providers: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1440] admin-analytics: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] admin-dash: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] admin-users: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] admin-providers: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1280] admin-analytics: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] admin-dash: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] admin-users: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] admin-providers: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 1024] admin-analytics: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] admin-dash: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] admin-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] admin-users: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] admin-users: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] admin-providers: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] admin-providers: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] admin-analytics: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 768] admin-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] admin-dash: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] admin-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] admin-users: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] admin-users: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] admin-providers: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] admin-providers: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] admin-analytics: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 390] admin-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] admin-dash: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] admin-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] admin-users: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] admin-users: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] admin-providers: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] admin-providers: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] admin-analytics: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 375] admin-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] admin-dash: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] admin-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] admin-users: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] admin-users: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] admin-providers: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] admin-providers: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] admin-analytics: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en 360] admin-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar] patient: document direction"
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] patient-dash: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] patient-appts: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] patient-prepare: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] patient-book: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] patient-room: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] patient-notifs: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] patient-assistant: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] patient-dash: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] patient-appts: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] patient-prepare: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] patient-book: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] patient-room: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] patient-notifs: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] patient-assistant: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] patient-dash: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] patient-appts: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] patient-prepare: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] patient-book: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] patient-room: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] patient-notifs: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] patient-assistant: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] patient-dash: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] patient-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] patient-appts: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] patient-appts: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] patient-prepare: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] patient-prepare: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] patient-book: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] patient-book: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] patient-room: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] patient-room: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] patient-notifs: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] patient-notifs: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] patient-assistant: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] patient-assistant: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] patient-dash: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] patient-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] patient-appts: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] patient-appts: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] patient-prepare: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] patient-prepare: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] patient-book: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] patient-book: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] patient-room: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] patient-room: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] patient-notifs: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] patient-notifs: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] patient-assistant: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] patient-assistant: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] patient-dash: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] patient-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] patient-appts: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] patient-appts: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] patient-prepare: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] patient-prepare: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] patient-book: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] patient-book: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] patient-room: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] patient-room: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] patient-notifs: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] patient-notifs: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] patient-assistant: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] patient-assistant: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] patient-dash: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] patient-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] patient-appts: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] patient-appts: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] patient-prepare: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] patient-prepare: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] patient-book: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] patient-book: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] patient-room: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] patient-room: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] patient-notifs: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] patient-notifs: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] patient-assistant: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] patient-assistant: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar] reception: document direction"
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] desk-requests: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] desk-details: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] desk-requests: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] desk-details: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] desk-requests: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] desk-details: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] desk-requests: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] desk-requests: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] desk-details: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] desk-details: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] desk-requests: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] desk-requests: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] desk-details: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] desk-details: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] desk-requests: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] desk-requests: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] desk-details: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] desk-details: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] desk-requests: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] desk-requests: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] desk-details: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] desk-details: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar] doctor: document direction"
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] doctor-dash: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] doctor-chart: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] doctor-ai-report: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] doctor-analytics: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] doctor-dash: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] doctor-chart: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] doctor-ai-report: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] doctor-analytics: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] doctor-dash: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] doctor-chart: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] doctor-ai-report: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] doctor-analytics: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] doctor-dash: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] doctor-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] doctor-chart: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] doctor-chart: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] doctor-ai-report: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] doctor-ai-report: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] doctor-analytics: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] doctor-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] doctor-dash: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] doctor-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] doctor-chart: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] doctor-chart: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] doctor-ai-report: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] doctor-ai-report: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] doctor-analytics: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] doctor-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] doctor-dash: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] doctor-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] doctor-chart: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] doctor-chart: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] doctor-ai-report: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] doctor-ai-report: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] doctor-analytics: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] doctor-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] doctor-dash: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] doctor-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] doctor-chart: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] doctor-chart: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] doctor-ai-report: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] doctor-ai-report: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] doctor-analytics: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] doctor-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar] lab: document direction"
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] lab-dash: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] lab-bookings: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] lab-dash: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] lab-bookings: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] lab-dash: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] lab-bookings: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] lab-dash: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] lab-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] lab-bookings: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] lab-bookings: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] lab-dash: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] lab-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] lab-bookings: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] lab-bookings: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] lab-dash: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] lab-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] lab-bookings: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] lab-bookings: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] lab-dash: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] lab-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] lab-bookings: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] lab-bookings: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar] provider: document direction"
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] provider-dash: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] provider-prep-settings: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] provider-doctors: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] provider-appts: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] provider-analytics: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] provider-dash: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] provider-prep-settings: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] provider-doctors: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] provider-appts: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] provider-analytics: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] provider-dash: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] provider-prep-settings: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] provider-doctors: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] provider-appts: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] provider-analytics: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] provider-dash: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] provider-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] provider-prep-settings: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] provider-prep-settings: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] provider-doctors: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] provider-doctors: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] provider-appts: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] provider-appts: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] provider-analytics: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] provider-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] provider-dash: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] provider-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] provider-prep-settings: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] provider-prep-settings: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] provider-doctors: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] provider-doctors: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] provider-appts: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] provider-appts: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] provider-analytics: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] provider-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] provider-dash: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] provider-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] provider-prep-settings: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] provider-prep-settings: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] provider-doctors: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] provider-doctors: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] provider-appts: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] provider-appts: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] provider-analytics: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] provider-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] provider-dash: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] provider-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] provider-prep-settings: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] provider-prep-settings: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] provider-doctors: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] provider-doctors: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] provider-appts: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] provider-appts: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] provider-analytics: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] provider-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar] admin: document direction"
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] admin-dash: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] admin-users: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] admin-providers: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1440] admin-analytics: no horizontal overflow",
+   "doc": 1440,
+   "W": 1440,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] admin-dash: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] admin-users: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] admin-providers: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1280] admin-analytics: no horizontal overflow",
+   "doc": 1280,
+   "W": 1280,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] admin-dash: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] admin-users: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] admin-providers: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 1024] admin-analytics: no horizontal overflow",
+   "doc": 1024,
+   "W": 1024,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] admin-dash: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] admin-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] admin-users: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] admin-users: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] admin-providers: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] admin-providers: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] admin-analytics: no horizontal overflow",
+   "doc": 768,
+   "W": 768,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 768] admin-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] admin-dash: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] admin-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] admin-users: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] admin-users: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] admin-providers: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] admin-providers: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] admin-analytics: no horizontal overflow",
+   "doc": 390,
+   "W": 390,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 390] admin-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] admin-dash: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] admin-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] admin-users: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] admin-users: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] admin-providers: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] admin-providers: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] admin-analytics: no horizontal overflow",
+   "doc": 375,
+   "W": 375,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 375] admin-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] admin-dash: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] admin-dash: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] admin-users: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] admin-users: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] admin-providers: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] admin-providers: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] admin-analytics: no horizontal overflow",
+   "doc": 360,
+   "W": 360,
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar 360] admin-analytics: actions not covered by fixed chrome",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[en] payment simulation: focus moves into the dialog"
+  },
+  {
+   "ok": true,
+   "check": "[en] payment simulation: Escape closes the dialog"
+  },
+  {
+   "ok": true,
+   "check": "[en] payment simulation: focus returns to the trigger",
+   "active": "prep-pay"
+  },
+  {
+   "ok": true,
+   "check": "[en] prepare page: every focused control shows a visible focus indicator",
+   "seen": 14,
+   "missing": []
+  },
+  {
+   "ok": true,
+   "check": "[en] prepare page: text spacing (1.4.12) causes no overflow",
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en] prepare page: 200 % zoom equivalent has no overflow",
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[en] prepare page: 200 % zoom equivalent keeps actions reachable",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "[ar] payment simulation: focus moves into the dialog"
+  },
+  {
+   "ok": true,
+   "check": "[ar] payment simulation: Escape closes the dialog"
+  },
+  {
+   "ok": true,
+   "check": "[ar] payment simulation: focus returns to the trigger",
+   "active": "prep-pay"
+  },
+  {
+   "ok": true,
+   "check": "[ar] prepare page: every focused control shows a visible focus indicator",
+   "seen": 14,
+   "missing": []
+  },
+  {
+   "ok": true,
+   "check": "[ar] prepare page: text spacing (1.4.12) causes no overflow",
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar] prepare page: 200 % zoom equivalent has no overflow",
+   "offenders": []
+  },
+  {
+   "ok": true,
+   "check": "[ar] prepare page: 200 % zoom equivalent keeps actions reachable",
+   "covered": []
+  },
+  {
+   "ok": true,
+   "check": "reduced motion: no infinite animations on the home page",
+   "running": 0
+  },
+  {
+   "ok": true,
+   "check": "no page errors during the QA run",
+   "errors": []
+  },
+  {
+   "ok": true,
+   "check": "no console errors during the QA run",
+   "errors": []
+  }
+ ]
+}

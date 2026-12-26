@@ -1,0 +1,6 @@
+38 span.tag ls=0.22px | نموذج أولي · خارج الإصدار الأو / اليوم / بيانات نموذجية | /admin /admin/analytics /admin/audit /admin/providers /admin/users /doctor /doctor/ai-reports /doctor/ai-reports/REP-AI-801 /doctor/analytics /doctor/patients /
+25 bdi. ls=normal | 5:00 م / 9:30 ص / 25 ديسمبر 2026 / 09 ديسمبر 2026 | /doctor /doctor/patients /provider /provider/appointments /provider/doctors /provider/reports /reception/escalations
+5 bdi.mono.tn ls=normal | 25 ديسمبر 2026 / 27 ديسمبر 2026 | /lab/bookings /reception/requests?view=confirmed
+4 bdi.mono ls=normal | 4:30 م / 10:30 ص | /doctor/teleconsult /patient/teleconsult /patient/teleconsult/room/APT-20472
+3 span.tag.dep ls=0.22px | D-10 · مؤجّل / GP §3.3.3 · تجريبي / خارج الإصدار الأول | /doctor/ai-reports /provider/preparation /reception/escalations
+5 signatures

@@ -1,0 +1,33 @@
+public     live  153.2  removed   97.8  idle   4.5  holds  16.0  steps   34.5  between   1.8  -> video   44.6  skip ['A2', 'A4', 'A5', 'A6', 'A7']
+patient    live  283.6  removed  176.0  idle   5.3  holds  30.0  steps   89.8  between   0.0  -> video   98.7  skip ['B1', 'B2', 'B4b', 'B5', 'B6', 'B7', 'B8', 'B10', 'B13']
+reception  live  116.9  removed   62.7  idle   1.8  holds  17.0  steps   44.1  between   0.0  -> video   51.8  skip ['C1', 'C3', 'C5', 'C7']
+prepare    live  148.2  removed   22.4  idle   7.4  holds  40.1  steps   78.3  between   0.0  -> video   99.1  skip []
+doctor     live  155.0  removed   57.5  idle   1.6  holds  32.7  steps   69.0  between   0.0  -> video   85.2  skip ['D2', 'D6', 'D7']
+lab        live  150.5  removed   34.1  idle   8.3  holds  27.9  steps   80.2  between   0.0  -> video   89.5  skip []
+provider   live   72.5  removed   41.2  idle   2.0  holds  14.0  steps   15.4  between   0.0  -> video   26.9  skip ['F2', 'F3']
+admin      live   83.7  removed   36.8  idle   2.2  holds  20.4  steps   24.3  between   0.0  -> video   39.7  skip ['G2']
+verify     live   37.6  removed   14.0  idle   1.1  holds   7.7  steps   14.8  between   0.0  -> video   20.8  skip ['H3']
+phone      live   19.9  removed    0.0  idle   0.1  holds  10.2  steps    9.5  between   0.0  -> video   19.1  skip []
+TOTAL 589.9 s = 9:49
+  0:04  Public website
+  0:49  Patient
+  2:27  Front desk (Receptionist)
+  3:19  Visit preparation & arrival
+  4:58  Doctor
+  6:23  Laboratory
+  7:53  Provider admin
+  8:20  Platform admin
+  9:00  Cross-role verification
+  9:20  Phone · Arabic
+  9:39  Summary
+chapter public frames so far 1227
+chapter patient frames so far 3695
+chapter reception frames so far 4990
+chapter prepare frames so far 7468
+chapter doctor frames so far 9598
+chapter lab frames so far 11836
+chapter provider frames so far 12509
+chapter admin frames so far 13501
+chapter verify frames so far 14021
+chapter phone frames so far 14497
+frames written 14747 = 589.9 s -> C:\Users\ahmed elsadany\AppData\Local\Temp\claude\s\667539040844\scratchpad\video-v2\MedMind_Final_Workflow_Demo.mp4

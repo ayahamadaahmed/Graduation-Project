@@ -1,0 +1,50 @@
+{
+ "_comment": "Video edit for the session-patch walkthrough. Every step listed in skip was executed and verified in the live run (results.json) but is not shown, to keep the video under 10 minutes at the brief's pacing. step_speed 1.3 keeps the recorded pointer glide (0.6 s -> 0.46 s), pre-click pause (0.65 s -> 0.5 s), after-click pause (1.3 s -> 1.0 s) and typing (85 -> 65 ms per character) inside the brief's ranges; hold_speed 1.1 keeps result pauses at 2.0-4.5 s; idle_max_s 1.3 (the recorded after-click pause) shortens only longer waits in which the screen does not change.",
+ "skip": [
+  "A2",
+  "A4",
+  "A5",
+  "A6",
+  "A7",
+  "B1",
+  "B2",
+  "B4b",
+  "B5",
+  "B6",
+  "B7",
+  "B8",
+  "B10",
+  "B13",
+  "C1",
+  "C3",
+  "C5",
+  "C7",
+  "D2",
+  "D6",
+  "D7",
+  "F2",
+  "F3",
+  "G2",
+  "H3"
+ ],
+ "step_speed": 1.3,
+ "hold_speed": 1.1,
+ "trans_speed": 1.6,
+ "idle_max_s": 1.3,
+ "cap_max_s": 7.0,
+ "card_s": 2.4,
+ "intro_s": 4.5,
+ "outro_s": 10.0,
+ "subs": {
+  "public": "Homepage · search · sign-in (a wrong password is refused)",
+  "patient": "Booking request · upload a report · assistant · escalation to the front desk",
+  "reception": "Confirm requests by reference · preparation summary · escalation",
+  "provider": "Overview · visit preparation and payment settings"
+ },
+ "signin_tail_s": 0.7,
+ "caption_fix": {
+  "Doctor: the checked-in patient (APT-20501) leads the worklist": "Doctor: checked-in patients lead the worklist — Marwan Mohamed (APT-20501, 17:30) is checked in, pre-visit steps ready",
+  "Patient: APT-20501 is now Completed, with its full history": "Patient: both visits are now Completed — APT-20501 (in-person, completed by the front desk) and APT-20502 (online, ended by the doctor)"
+ },
+ "_caption_fix_reason": "D1: the recorded caption said APT-20501 leads the worklist; on screen the first checked-in patient is the sample patient Amina El-Sayed (09:00) and APT-20501 is second; check D1 verifies that checked-in patients come first. H1: the recorded caption said 'with its full history'; check H1 verifies that both visits are Completed under Past and shows no history."
+}

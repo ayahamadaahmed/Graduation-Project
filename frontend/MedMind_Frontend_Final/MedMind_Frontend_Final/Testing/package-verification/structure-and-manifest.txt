@@ -1,0 +1,33 @@
+# Clean-package verification: structure and manifest (candidate ZIP extracted into a new, empty folder)
+date: 2026-12-25T22:14:52Z
+candidate zip sha256: 517f22bb6ad415f1c440f3ab6825325a6455b947587402b423996f9a007b47f1  size: 83578386 bytes
+
+## top level of the extracted ZIP
+MedMind_Frontend_Final
+Documentation
+MedMind_Final_Workflow_Demo.mp4
+START_HERE.md
+Testing
+medmind-frontend
+
+## medmind-frontend: files present (excluding node_modules and dist created by npm ci / npm run build)
+122
+
+## sha256sum -c FROZEN_MANIFEST.sha256 (run inside medmind-frontend)
+OK 122
+result: all 122 listed files match
+
+## file set equals the manifest (no extra or missing source files)
+result: identical file sets (122)
+
+## manifest file is the approved one
+sha256 FROZEN_MANIFEST.sha256: b822332cd898fb8921ac90376eda3fc45eb52662c93d2d332f83c0b4d657c61d
+
+## video
+sha256 MedMind_Final_Workflow_Demo.mp4: c8215d08cdea44aa4164b66c83f25d9c621034c2de2e555cd356658fbe3d6614 (approved: c8215d08cdea44aa4164b66c83f25d9c621034c2de2e555cd356658fbe3d6614)
+
+## absolute / machine-specific paths in the frontend source and build (expect none)
+none found
+
+## node_modules / package.json in parent folders of the extracted copy (module resolution could otherwise escape the package)
+none found

@@ -1,0 +1,146 @@
+=== MedMind core verification ===
+
+PASS  Provider catalogue has at least 20 facilities
+PASS  All six ownership sectors are represented
+PASS  Facilities cover Cairo, Giza and Alexandria
+PASS  Ten clinical specialties are defined
+PASS  Every doctor belongs to a real facility
+PASS  Six demo accounts cover all six roles
+PASS  Each demo account carries the ids its portal needs
+PASS  A patient session resolves to that patient
+PASS  A doctor session resolves to that doctor and their tenant
+PASS  A newly registered patient resolves to their own record
+PASS  A session with no user is a guest, never the demo patient (D-2)
+PASS  No source file imports the old hardcoded patient or doctor id
+PASS  TODAY is the real local date
+PASS  No source file hardcodes the old frozen date
+PASS  Booking dates start today and run for 14 days
+PASS  Active seed appointments are today or later and use slots the doctor offers
+PASS  Seed appointments raise no availability conflicts
+PASS  The seed has appointments on the current clinic day
+PASS  Slot maths excludes booked times and breaks
+PASS  Seed report dates are in the past and recent
+PASS  apiClient exposes the verbs and helpers the services use
+PASS  Every service import resolves against apiClient exports
+PASS  apiClient maps snake_case to camelCase and back
+PASS  Token helpers are safe without browser storage
+PASS  ApiError carries status and the API detail body
+PASS  Appointment service reads seeded appointments in demo mode
+PASS  Patient service reads the seeded record in demo mode
+PASS  App.jsx declares no duplicate routes
+PASS  Every sidebar link points at a declared route
+PASS  global.css defines every handoff colour token with the approved value
+PASS  Approved type families and radius/elevation tokens are wired
+PASS  Appointment statuses map to the backend-enum chip tones
+PASS  Every portal nav item has an Arabic label and a known icon
+PASS  KPI numbers are not animated (doc 16 §4: no count-up)
+PASS  No ratings or reviews are shown to patients (DEC-15)
+PASS  Patient booking never claims a confirmed provider booking (GAP-01)
+PASS  Out-of-V1 demo features carry a scope note
+PASS  Lab values render through the shared ink-only result table
+PASS  P-31 analyte cards stay ink-only and derive nothing beyond the printed range
+PASS  Pages do not hardcode another organisation name
+PASS  Pages do not nest a second .main layout wrapper
+PASS  2A · assistant chat imports every shared component and helper it uses (crash fix)
+PASS  2A · assistant copy makes no model, network, accreditation or stage-count claims
+PASS  2A · intents: emergency wins over everything, escalation, report, booking, discovery, fallback
+PASS  2A · report read-back uses the record values and never labels them normal
+PASS  2A · a missing value is reported as missing, never invented
+PASS  2A · emergency reply: safety guidance, no number, no escalation, no triage claim
+PASS  2A · unsupported requests get a fallback that offers the front desk (once)
+PASS  2A · every reply action is a known route or the escalate action
+PASS  2A · escalation lifecycle: Open → Assigned → Resolved only, resolution needs a note
+PASS  2A · duplicate escalations are prevented per patient and provider
+PASS  2A · escalations stay scoped to the provider queue and the patient
+PASS  2A · clinician approval is explicit: nothing pre-filled, checklist required, decisions final
+PASS  2A · patients only see clinician-approved AI notes (release workflow unchanged)
+PASS  2A · error boundary exists, hides internals and wraps app and portal screens
+PASS  2A · changed screens make no unverified compliance, live or recording claims
+PASS  2B.1 · 14-day range, Saturday-first weeks and slot groups derived from the slots
+PASS  2B.1 · slots: booked times are not free, past times are hidden, out-of-range dates have none
+PASS  2B.1 · laboratory booking is test-first, branch-level and needs no doctor
+PASS  2B.1 · a request is saved as Pending (never Confirmed) with a stable reference and history
+PASS  2B.1 · duplicate, taken, past and clashing requests are refused
+PASS  2B.1 · patient views: requests are separate from confirmed visits; cancelled is never upcoming
+PASS  2B.1 · cancel needs a reason; cancelled / past bookings cannot be changed by the patient
+PASS  2B.1 · reschedule validates the new slot and goes back to the front desk as Pending
+PASS  2B.1 · seed and pending requests raise no conflicts; nextFree finds a real free slot
+PASS  2B.1 · assistant appointment reply matches the shared view (pending, lab, cancelled)
+PASS  2B.1 · booking screens: front-desk handoff, no payment / verification steps, no confirmed claim
+PASS  2B.2 · transition table: who may move which status (front desk confirms, checks in; doctor completes own video visit)
+PASS  2B.2 · invalid confirmations and changes are rejected (cancelled, already confirmed, another provider, unknown)
+PASS  2B.2 · check-in: confirmed, in-person, doctor visit, on the desk day only
+PASS  2B.2 · completion follows the demo workflow: desk completes a checked-in visit; doctor only their own video visit
+PASS  2B.2 · staff cancel needs a coded reason (F-11) and keeps the note internal
+PASS  2B.2 · staff reschedule validates the replacement slot with the 2B.1 rules and keeps the status (F-12)
+PASS  2B.2 · walk-ins: unregistered patients get their own WI- id (never the demo patient), own-provider doctors only
+PASS  2B.2 · front-desk queue: pending requests on any date, scoped to the provider, searchable by reference
+PASS  2B.2 · front desk sees administrative fields only (no visit notes or clinical data)
+PASS  2B.2 · doctor worklist: own provider only; pending apart and not visits; cancelled and lab requests excluded
+PASS  2B.2 · chart context and notes keep the patient and encounter: mismatches and pending requests are refused
+PASS  2B.2 · screens use the checked operations (no raw status writes from the desk, doctor or video room)
+PASS  2B.2 · navigation: request queue reachable from the front-desk nav; six portals unchanged
+PASS  2B-F · lab demo accounts: extra staff sign-ins at the lab, kept out of the six-portal list
+PASS  2B-F · a patient lab booking reaches only its own lab (no doctor assigned)
+PASS  2B-F · lab bookings: the lab front desk confirms and checks in; lab staff and clinic desks cannot
+PASS  2B-F · specimen collection (L-05): arrival, barcode and type required; own lab staff only
+PASS  2B-F · result entry (L-06): values validated, never generated; linked to patient, test, booking and encounter
+PASS  2B-F · four-eyes review and release (L-07): Reviewed is not Released; the author never reviews or releases
+PASS  2B-F · lab dashboard figures are counted from shared state and scoped to one lab
+PASS  2B-F · patient uploads addressed to a lab: inspected, never released or verified
+PASS  2B-F · Reviewed ≠ Released: a lab result reaches the patient only after a reviewer releases it
+PASS  2B-F · every patient screen reads the same rule (dashboard, reports, detail, record, assistant, teleconsult)
+PASS  2B-F · direct links: unreleased drafts and other patients’ reports are rejected
+PASS  2B-F · patient uploads keep their provenance and reach only the addressed provider and treating doctors
+PASS  2B-F · doctors read records only with a care relationship; never unreleased results
+PASS  2B-F · clinical drafts stay apart from finalised records; release is a separate, own-doctor step
+PASS  2B-F · provider admin invitations: own organisation, invitable roles only, no escalation, preview only
+PASS  2B-F · account status: reasons required, own organisation only, never own account or the last platform admin
+PASS  2B-F · role changes: platform admin only, with a reason; never Platform Admin, patient or doctor accounts
+PASS  2B-F · reviewer add-on: lab provider admin only, lab staff only; without it results cannot be approved
+PASS  2B-F · branches, services and doctor status: validated, own organisation, never silently invalidating bookings
+PASS  2B-F · admin dashboard figures are counted from shared state
+PASS  2B-F · shared-state operations refuse unauthorised callers (not only hidden buttons)
+PASS  2B-F · permission matrix: least privilege, every cell names its enforcing rule
+PASS  3B · day parts use the booking boundaries and the sky arc stays in its box
+PASS  3B · notifications are role-scoped, never about the patient’s own action, and carry no clinical values
+PASS  3B · assistant history is owned by one patient, capped, and cleared by reset
+PASS  3B · splash, homepage and consultation keep their rules
+PASS  P4 · directory search: counts every match, searches doctors and services, Arabic-normalised
+PASS  P4 · dates and 12-hour times follow the interface language
+PASS  P4 · route-level code splitting keeps every route and permission wrapper
+PASS  P4 · consultation consent is tri-state and only the patient changes it
+PASS  P4 · dashboards stay on real figures (no invented metrics, plurals, totals add up)
+PASS  P4 · refinement styles: overlays not trapped, RTL password padding, assistant workspace, safe areas
+PASS  FINAL · guest start: a fresh browser has no session; a legacy auto-signed-in snapshot keeps its data but not its session
+PASS  FINAL · session restore: re-resolved by e-mail, password stripped, ids from the account, unknown → guest
+PASS  FINAL · credentials: demo password required, wrong password and unknown account refused alike, no length bypass (D-3)
+PASS  FINAL · registration: new account can sign in again; duplicate e-mails refused; only a digest is stored
+PASS  FINAL · sign-in landing and immediate session write (no race with the next screen)
+FAIL  FINAL · "remember me" off: a second tab starts as a guest without signing the first tab out; sign-out is never undone
+      a guest tab's ordinary save erased a remembered session (expected "marwan@demo.med", got undefined)
+FAIL  SESSION PATCH · a stale tab cannot resurrect a signed-out session or overwrite a newer one; its records are still saved
+      a stale tab wrote the signed-out session back (expected null, got {"roleKey":"patient","role":"Patient","name":"Marwan Mohamed","email":"marwan@demo.med","patientId":"P-1002","staffId":null,"orgId":null,"avatar":"MM","description":"Registered Patient with EHR & Active Teleconsultations"})
+FAIL  SESSION PATCH · first save, daily re-seed and a tab from an earlier day
+      a tab from an earlier day overwrote a later day's snapshot (expected "2026-12-26", got "2026-12-25")
+FAIL  SESSION PATCH · open tabs follow each other; the session is written only by the session operations
+      no cross-tab storage listener
+PASS  FINAL · payment policy: per provider and visit type; fees from the directory only; lab price unknown
+PASS  FINAL · provider settings: own organisation only, no required advance outside online, lab prices never payable
+PASS  FINAL · preparation is set at confirmation, idempotently; seeded and pending visits get none
+PASS  FINAL · preparation tasks: own visit only, open status only, validated, acknowledgement once
+PASS  FINAL · document step: linked to appointment, step, patient and provider; never reviewed; doctor may open, reception may not
+PASS  FINAL · simulated payment: success, failure then retry, no duplicate, own confirmed visit only, unknown price never payable
+PASS  FINAL · cancel and reschedule keep preparation and payments; no refund, no second payment
+PASS  FINAL · readiness: none, required, partial, ready, attention; gating blocks joining only the online call
+PASS  FINAL · notifications: preparation, readiness, reminder and payment items with stable ids; details links; no duplicates
+PASS  FINAL · UI wiring: D-1 component identity; joining checked against readiness; payment simulation labelled, no card fields
+PASS  FINAL · a11y: checkboxes and radios keep a visible keyboard focus outline despite the global input:focus reset
+PASS  FINAL · Arabic: text in the mono face (tags, codes, dates) uses the self-hosted Arabic font, not a monospaced system fallback
+
+=== 4 check(s) failed, 129 passed ===
+ - FINAL · "remember me" off: a second tab starts as a guest without signing the first tab out; sign-out is never undone: a guest tab's ordinary save erased a remembered session (expected "marwan@demo.med", got undefined)
+ - SESSION PATCH · a stale tab cannot resurrect a signed-out session or overwrite a newer one; its records are still saved: a stale tab wrote the signed-out session back (expected null, got {"roleKey":"patient","role":"Patient","name":"Marwan Mohamed","email":"marwan@demo.med","patientId":"P-1002","staffId":null,"orgId":null,"avatar":"MM","description":"Registered Patient with EHR & Active Teleconsultations"})
+ - SESSION PATCH · first save, daily re-seed and a tab from an earlier day: a tab from an earlier day overwrote a later day's snapshot (expected "2026-12-26", got "2026-12-25")
+ - SESSION PATCH · open tabs follow each other; the session is written only by the session operations: no cross-tab storage listener
+exit=1

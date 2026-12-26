@@ -1,0 +1,278 @@
+{
+ "config": {
+  "_comment": "Video edit for the session-patch walkthrough. Every step listed in skip was executed and verified in the live run (results.json) but is not shown, to keep the video under 10 minutes at the brief's pacing. step_speed 1.3 keeps the recorded pointer glide (0.6 s -> 0.46 s), pre-click pause (0.65 s -> 0.5 s), after-click pause (1.3 s -> 1.0 s) and typing (85 -> 65 ms per character) inside the brief's ranges; hold_speed 1.1 keeps result pauses at 2.0-4.5 s; idle_max_s 1.3 (the recorded after-click pause) shortens only longer waits in which the screen does not change.",
+  "skip": [
+   "A2",
+   "A4",
+   "A5",
+   "A6",
+   "A7",
+   "B1",
+   "B2",
+   "B4b",
+   "B5",
+   "B6",
+   "B7",
+   "B8",
+   "B10",
+   "B13",
+   "C1",
+   "C3",
+   "C5",
+   "C7",
+   "D2",
+   "D6",
+   "D7",
+   "F2",
+   "F3",
+   "G2",
+   "H3"
+  ],
+  "step_speed": 1.3,
+  "hold_speed": 1.1,
+  "trans_speed": 1.6,
+  "idle_max_s": 1.3,
+  "cap_max_s": 7.0,
+  "card_s": 2.4,
+  "intro_s": 4.5,
+  "outro_s": 10.0,
+  "subs": {
+   "public": "Homepage · search · sign-in (a wrong password is refused)",
+   "patient": "Booking request · upload a report · assistant · escalation to the front desk",
+   "reception": "Confirm requests by reference · preparation summary · escalation",
+   "provider": "Overview · visit preparation and payment settings"
+  },
+  "signin_tail_s": 0.7,
+  "caption_fix": {
+   "Doctor: the checked-in patient (APT-20501) leads the worklist": "Doctor: checked-in patients lead the worklist — Marwan Mohamed (APT-20501, 17:30) is checked in, pre-visit steps ready",
+   "Patient: APT-20501 is now Completed, with its full history": "Patient: both visits are now Completed — APT-20501 (in-person, completed by the front desk) and APT-20502 (online, ended by the doctor)"
+  },
+  "_caption_fix_reason": "D1: the recorded caption said APT-20501 leads the worklist; on screen the first checked-in patient is the sample patient Amina El-Sayed (09:00) and APT-20501 is second; check D1 verifies that checked-in patients come first. H1: the recorded caption said 'with its full history'; check H1 verifies that both visits are Completed under Past and shows no history."
+ },
+ "chapters": [
+  {
+   "chapter": "Public website",
+   "key": "public",
+   "live_s": 153.2,
+   "removed_s": 97.8,
+   "idle_removed_s": 4.5,
+   "hold_s": 16.0,
+   "step_s": 34.5,
+   "between_s": 1.8,
+   "step_speed": 1.3,
+   "trans_speed": 1.6,
+   "shown_steps": [
+    "A1",
+    "A3",
+    "A8"
+   ],
+   "skipped_steps": [
+    "A2",
+    "A4",
+    "A5",
+    "A6",
+    "A7"
+   ],
+   "video_s": 44.6
+  },
+  {
+   "chapter": "Patient",
+   "key": "patient",
+   "live_s": 283.6,
+   "removed_s": 176.0,
+   "idle_removed_s": 5.3,
+   "hold_s": 30.0,
+   "step_s": 89.8,
+   "between_s": 0,
+   "step_speed": 1.3,
+   "trans_speed": 1.6,
+   "shown_steps": [
+    "B3",
+    "B4",
+    "B9",
+    "B11",
+    "B12"
+   ],
+   "skipped_steps": [
+    "B1",
+    "B2",
+    "B4b",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B10",
+    "B13"
+   ],
+   "video_s": 98.7
+  },
+  {
+   "chapter": "Front desk (Receptionist)",
+   "key": "reception",
+   "live_s": 116.9,
+   "removed_s": 62.7,
+   "idle_removed_s": 1.8,
+   "hold_s": 17.0,
+   "step_s": 44.1,
+   "between_s": 0,
+   "step_speed": 1.3,
+   "trans_speed": 1.6,
+   "shown_steps": [
+    "C2",
+    "C2b",
+    "C6"
+   ],
+   "skipped_steps": [
+    "C1",
+    "C3",
+    "C5",
+    "C7"
+   ],
+   "video_s": 51.8
+  },
+  {
+   "chapter": "Visit preparation & arrival",
+   "key": "prepare",
+   "live_s": 148.2,
+   "removed_s": 22.4,
+   "idle_removed_s": 7.4,
+   "hold_s": 40.1,
+   "step_s": 78.3,
+   "between_s": 0,
+   "step_speed": 1.3,
+   "trans_speed": 1.6,
+   "shown_steps": [
+    "P1",
+    "P2",
+    "B14",
+    "C4"
+   ],
+   "skipped_steps": [],
+   "video_s": 99.1
+  },
+  {
+   "chapter": "Doctor",
+   "key": "doctor",
+   "live_s": 155.0,
+   "removed_s": 57.5,
+   "idle_removed_s": 1.6,
+   "hold_s": 32.7,
+   "step_s": 69.0,
+   "between_s": 0,
+   "step_speed": 1.3,
+   "trans_speed": 1.6,
+   "shown_steps": [
+    "D1",
+    "D3",
+    "D4",
+    "D5"
+   ],
+   "skipped_steps": [
+    "D2",
+    "D6",
+    "D7"
+   ],
+   "video_s": 85.2
+  },
+  {
+   "chapter": "Laboratory",
+   "key": "lab",
+   "live_s": 150.5,
+   "removed_s": 34.1,
+   "idle_removed_s": 8.3,
+   "hold_s": 27.9,
+   "step_s": 80.2,
+   "between_s": 0,
+   "step_speed": 1.3,
+   "trans_speed": 1.6,
+   "shown_steps": [
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "skipped_steps": [],
+   "video_s": 89.5
+  },
+  {
+   "chapter": "Provider admin",
+   "key": "provider",
+   "live_s": 72.5,
+   "removed_s": 41.2,
+   "idle_removed_s": 2.0,
+   "hold_s": 14.0,
+   "step_s": 15.4,
+   "between_s": 0,
+   "step_speed": 1.3,
+   "trans_speed": 1.6,
+   "shown_steps": [
+    "F1",
+    "F4"
+   ],
+   "skipped_steps": [
+    "F2",
+    "F3"
+   ],
+   "video_s": 26.9
+  },
+  {
+   "chapter": "Platform admin",
+   "key": "admin",
+   "live_s": 83.7,
+   "removed_s": 36.8,
+   "idle_removed_s": 2.2,
+   "hold_s": 20.4,
+   "step_s": 24.3,
+   "between_s": 0,
+   "step_speed": 1.3,
+   "trans_speed": 1.6,
+   "shown_steps": [
+    "G1",
+    "G3"
+   ],
+   "skipped_steps": [
+    "G2"
+   ],
+   "video_s": 39.7
+  },
+  {
+   "chapter": "Cross-role verification",
+   "key": "verify",
+   "live_s": 37.6,
+   "removed_s": 14.0,
+   "idle_removed_s": 1.1,
+   "hold_s": 7.7,
+   "step_s": 14.8,
+   "between_s": 0,
+   "step_speed": 1.3,
+   "trans_speed": 1.6,
+   "shown_steps": [
+    "H1",
+    "H2",
+    "H4"
+   ],
+   "skipped_steps": [
+    "H3"
+   ],
+   "video_s": 20.8
+  },
+  {
+   "chapter": "Phone · Arabic",
+   "key": "phone",
+   "live_s": 19.9,
+   "removed_s": 0,
+   "idle_removed_s": 0.1,
+   "hold_s": 10.2,
+   "step_s": 9.5,
+   "between_s": 0,
+   "step_speed": 1.3,
+   "trans_speed": 1.6,
+   "shown_steps": [
+    "I1"
+   ],
+   "skipped_steps": [],
+   "video_s": 19.1
+  }
+ ],
+ "total_s": 589.9
+}

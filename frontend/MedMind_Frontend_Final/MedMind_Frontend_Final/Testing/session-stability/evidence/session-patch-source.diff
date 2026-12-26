@@ -1,0 +1,240 @@
+--- frozen-20261225T175559Z/src/services/demoStore.js
++++ session-patch/src/services/demoStore.js
+@@ -8,7 +8,13 @@
+ //   - the session inside it is migrated by services/session.js (legacy auto-signed-in sessions are dropped,
+ //     every other stored session is re-resolved against the known accounts);
+ //   - sign-in and sign-out write the session at once (saveSessionNow), so a reload or a new tab opened right
+-//     after signing in never sees the previous session.
++//     after signing in never sees the previous session;
++//   - the stored session is authoritative: only saveSessionNow changes it. saveDemoState writes records and keeps
++//     whatever session is stored, so a tab holding an older session in memory (another tab has since signed out,
++//     or signed in) can never write that session back (session-stability patch, cross-tab);
++//   - a tab started on an earlier day never overwrites a later day's snapshot.
++//   Open tabs follow each other through the browser's "storage" event (DemoContext re-reads the snapshot with
++//   loadDemoState, the same rules as a reload).
+ 
+ import { AUTH_REV, migrateStoredSession } from './session.js'
+ 
+@@ -56,30 +62,39 @@
+   }
+ }
+ 
+-/**
+- * The "remember me off" session another tab currently holds in storage, or null. Read at save time (not cached),
+- * so a sign-out in that tab is never written back.
+- */
+-function otherTabSession(ls) {
++/** The stored snapshot, parsed, or null (missing or unreadable). Read at save time, never cached. */
++function readStored(ls) {
+   try {
+     const raw = ls.getItem(STORAGE_KEY)
+-    const parsed = raw ? JSON.parse(raw) : null
+-    return parsed && parsed.user && parsed.user.ephemeral ? { user: parsed.user, token: parsed.token || null } : null
++    return raw ? JSON.parse(raw) : null
+   } catch (e) { return null }
+ }
+ 
+ /**
+- * Writes the whole state. On a quota error, retries without embedded file previews.
+- * tabSession: whether this tab holds its own "remember me off" session (tabSessionAlive()). A tab that is a guest
+- * only because the stored session belongs to another tab keeps that session in storage instead of overwriting it
+- * with "signed out" (otherwise opening a second tab would sign the first one out on its next reload).
++ * Writes the records of the demo state. On a quota error, retries without embedded file previews.
++ *
++ * The session (user, token, authRev) is NOT taken from `s` when a snapshot of the same seed is stored: the stored
++ * session is kept as it is. Sessions change only through saveSessionNow (sign-in, registration, sign-out, profile),
++ * which writes them synchronously first. This is what stops a tab with an outdated session in memory from undoing
++ * another tab's sign-out, or from erasing another tab's newer sign-in, when it saves an unrelated change. It also
++ * covers "remember me" off: a tab that is a guest only because the stored session belongs to another tab keeps
++ * that session in storage.
++ *
++ * - No snapshot stored yet (first visit, or after a demo reset): `s` is written as it is.
++ * - Stored snapshot from a LATER seed day: nothing is written (this tab was opened on an earlier day and holds
++ *   outdated sample data; the next reload re-seeds it). Returns true: there is nothing to save.
++ * - Stored snapshot from an earlier day or another seed revision: replaced by `s` (the existing daily re-seed).
++ * The second option `tabSession` of earlier builds is accepted and ignored: the rule above covers it.
+  */
+-export function saveDemoState(s, { storage, tabSession = false } = {}) {
++export function saveDemoState(s, { storage } = {}) {
+   const ls = store(storage)
+   if (!ls) return false
+-  if (!s.user && !tabSession) {
+-    const held = otherTabSession(ls)
+-    if (held) s = { ...s, ...held }
++  const stored = readStored(ls)
++  if (stored && typeof stored.seedDate === 'string' && typeof s.seedDate === 'string') {
++    if (stored.seedDate > s.seedDate) return true
++    if (stored.seedDate === s.seedDate && stored.seedRev === s.seedRev) {
++      s = { ...s, user: stored.user || null, token: stored.user ? stored.token || null : null, authRev: stored.authRev !== undefined ? stored.authRev : s.authRev }
++    }
+   }
+   try {
+     ls.setItem(STORAGE_KEY, JSON.stringify(s))
+--- frozen-20261225T175559Z/src/context/DemoContext.jsx
++++ session-patch/src/context/DemoContext.jsx
+@@ -1,4 +1,4 @@
+-import { createContext, useContext, useEffect, useState } from 'react'
++import { createContext, useContext, useEffect, useRef, useState } from 'react'
+ import { seedAppointments } from '../data/mockAppointments'
+ import { seedReports } from '../data/mockReports'
+ import { seedAvailability } from '../data/mockAvailability'
+@@ -32,7 +32,7 @@
+ import { determinePreparation, applyPrepTask, checkPrepUpload } from '../services/preparationService'
+ import { simulatePayment, PAY_OUTCOME } from '../services/paymentSimulation'
+ import { validatePrepSettings } from '../services/preparationPolicy'
+-import { SEED_REV, loadDemoState, saveDemoState, saveSessionNow, clearDemoState, tabSessionAlive, markTabSession } from '../services/demoStore'
++import { SEED_REV, STORAGE_KEY, loadDemoState, saveDemoState, saveSessionNow, clearDemoState, tabSessionAlive, markTabSession } from '../services/demoStore'
+ 
+ const initialSeed = {
+   // Day the demo state was seeded. Stored state from an earlier day is discarded so
+@@ -151,8 +151,28 @@
+     document.documentElement.lang = s.lang
+   }, [s.lang])
+ 
++  // Cross-tab consistency (session-stability patch). When another tab of this browser changes the stored demo
++  // (sign-in, sign-out, or any record), this tab re-reads it through loadDemoState, the same rules as a reload:
++  // records are taken over and the stored session is re-resolved for this tab ("remember me" off stays per tab).
++  // A snapshot from another day or seed revision, or an unreadable one, is not taken over. The state taken over
++  // is not written back (it came from storage), which also prevents tabs from echoing each other.
++  const adopted = useRef(null)
+   useEffect(() => {
+-    if (!saveDemoState(s, { tabSession: tabSessionAlive() })) console.error('MedMind: the demo state could not be saved in this browser.')
++    const onStorage = e => {
++      if (e.key !== STORAGE_KEY || !e.newValue || e.storageArea !== window.localStorage) return
++      const { state, event } = loadDemoState(initialSeed, { today: TODAY, ctx: { demoAccounts: ALL_DEMO_ACCOUNTS, tabSession: tabSessionAlive() } })
++      if (event !== 'restored' && event !== 'session-dropped') return
++      adopted.current = state
++      setS(state)
++    }
++    window.addEventListener('storage', onStorage)
++    return () => window.removeEventListener('storage', onStorage)
++  }, [])
++
++  // Saves records only; the stored session is changed solely by saveSessionNow (services/demoStore).
++  useEffect(() => {
++    if (s === adopted.current) return
++    if (!saveDemoState(s)) console.error('MedMind: the demo state could not be saved in this browser.')
+   }, [s])
+ 
+   const upd = (fn, action, res, result) => setS(st => log(fn(st), action, res, result))
+@@ -376,6 +396,8 @@
+     updateUserProfile: updates => {
+       if (!s.user) return { ok: false, error: 'not-signed-in' }
+       const phone = typeof updates?.phone === 'string' ? updates.phone.trim().slice(0, 30) : undefined
++      // The session is stored only through saveSessionNow, so the edited session is written there first.
++      if (phone !== undefined) saveSessionNow({ ...s.user, phone }, s.token)
+       setS(st => (st.user ? log({ ...st, user: { ...st.user, ...(phone !== undefined ? { phone } : {}) } }, 'Profile updated', st.user.email) : st))
+       return { ok: true }
+     },
+--- frozen-20261225T175559Z/src/layouts/PortalLayout.jsx
++++ session-patch/src/layouts/PortalLayout.jsx
+@@ -19,14 +19,14 @@
+     demo: 'Demo · sample data', account: 'Account', profile: 'Profile & account', lang: 'العربية',
+     langLabel: 'Switch to Arabic', switch: 'Switch demo account', signout: 'Sign out', more: 'More',
+     menu: 'Menu', skip: 'Skip to content', platform: 'Platform admin · web', patientWeb: 'Patient · web',
+-    foot: 'MedMind · demo build · all records are sample data', close: 'Close', me: 'Me', acct: 'Account',
++    foot: 'MedMind · demo build · all records are sample data · changes stay in this browser until the end of the day', close: 'Close', me: 'Me', acct: 'Account',
+     ask: 'Ask MedMind', askSub: 'Demo assistant'
+   },
+   ar: {
+     demo: 'عرض توضيحي · بيانات نموذجية', account: 'الحساب', profile: 'الملف والحساب', lang: 'English',
+     langLabel: 'التبديل إلى الإنجليزية', switch: 'تبديل حساب العرض', signout: 'تسجيل الخروج', more: 'المزيد',
+     menu: 'القائمة', skip: 'تخطَّ إلى المحتوى', platform: 'إدارة المنصة · ويب', patientWeb: 'المريض · ويب',
+-    foot: 'MedMind · نسخة عرض توضيحي · جميع السجلات بيانات نموذجية', close: 'إغلاق', me: 'حسابي', acct: 'حسابي',
++    foot: 'MedMind · نسخة عرض توضيحي · جميع السجلات بيانات نموذجية · تبقى التغييرات في هذا المتصفح حتى نهاية اليوم', close: 'إغلاق', me: 'حسابي', acct: 'حسابي',
+     ask: 'اسأل MedMind', askSub: 'المساعد التجريبي'
+   }
+ }
+--- frozen-20261225T175559Z/src/pages/auth/Auth.jsx
++++ session-patch/src/pages/auth/Auth.jsx
+@@ -448,7 +448,7 @@
+     browse: 'You can browse doctors, labs and available times without an account.',
+     find: 'Find a provider', back: 'Back to sign in',
+     demo: 'Demo-only self-registration (prototype)',
+-    demoNote: 'This form exists only in the demo. It does not reach a backend: MedMind V1 does not create patient accounts online. It writes a local sample record so the patient portal can be explored.'
++    demoNote: 'This form exists only in the demo. It does not reach a backend: MedMind V1 does not create patient accounts online. It writes a local sample record so the patient portal can be explored. The record and the account stay in this browser until the end of the day, when the sample data starts fresh.'
+   },
+   ar: {
+     title: 'جديد على MedMind؟',
+@@ -461,7 +461,7 @@
+     browse: 'يمكنك تصفّح الأطباء والمعامل والمواعيد المتاحة دون حساب.',
+     find: 'ابحث عن مقدم خدمة', back: 'العودة لتسجيل الدخول',
+     demo: 'تسجيل ذاتي للعرض فقط (نموذج أولي)',
+-    demoNote: 'هذا النموذج موجود في العرض فقط ولا يصل إلى أي خادم؛ الإصدار الأول لا ينشئ حسابات المرضى عبر الإنترنت.'
++    demoNote: 'هذا النموذج موجود في العرض فقط ولا يصل إلى أي خادم؛ الإصدار الأول لا ينشئ حسابات المرضى عبر الإنترنت. يبقى السجل والحساب في هذا المتصفح حتى نهاية اليوم، ثم تبدأ البيانات النموذجية من جديد.'
+   }
+ }
+ 
+--- frozen-20261225T175559Z/test-final-phase.js
++++ session-patch/test-final-phase.js
+@@ -132,9 +132,69 @@
+     saveSessionNow(null, null, { storage: st })                                          // tab 1 signs out
+     saveDemoState({ ...tab2.state }, { storage: st, tabSession: false })                 // tab 2 saves again
+     assertEqual(JSON.parse(st.dump[STORAGE_KEY]).user, null, 'a signed-out session was written back')
++    // Expectation updated in the session-stability patch: sign-out reaches storage through saveSessionNow, the only
++    // session writer. An ordinary save from a tab that is a guest in memory must NOT erase a remembered session
++    // (that was the cross-tab defect: a guest tab signed out another tab's newer session).
+     const remembered = fakeStorage({ [STORAGE_KEY]: JSON.stringify({ ...seedLike, user: publicAccount(ALL_DEMO_ACCOUNTS[0]), token: 't' }) })
+     saveDemoState({ ...seedLike, user: null, token: null }, { storage: remembered, tabSession: false })
+-    assertEqual(JSON.parse(remembered.dump[STORAGE_KEY]).user, null, 'a remembered session must still be replaceable by sign-out state')
++    assertEqual((JSON.parse(remembered.dump[STORAGE_KEY]).user || {}).email, 'marwan@demo.med', 'a guest tab\'s ordinary save erased a remembered session')
++    saveSessionNow(null, null, { storage: remembered })
++    assertEqual(JSON.parse(remembered.dump[STORAGE_KEY]).user, null, 'a remembered session must still be replaceable by sign-out')
++  })
++
++  await test('SESSION PATCH · a stale tab cannot resurrect a signed-out session or overwrite a newer one; its records are still saved', () => {
++    const pat = publicAccount(ALL_DEMO_ACCOUNTS[0])
++    const doc = publicAccount(ALL_DEMO_ACCOUNTS.find(a => a.email === 'salma@demo.med'))
++    const st = fakeStorage({ [STORAGE_KEY]: JSON.stringify({ ...seedLike, user: pat, token: 'tok-pat' }) })
++    const tab2 = loadDemoState(seedLike, { today: TODAY, storage: st, ctx: ctxAcc }).state          // tab 2 holds the session in memory
++    assertEqual(tab2.user && tab2.user.email, 'marwan@demo.med', 'fixture: tab 2 signed in')
++    saveSessionNow(null, null, { storage: st })                                                       // tab 1 signs out
++    assert(saveDemoState({ ...tab2, appointments: [apt()] }, { storage: st }), 'stale tab save')     // tab 2: unrelated change
++    const after = JSON.parse(st.dump[STORAGE_KEY])
++    assertEqual(after.user, null, 'a stale tab wrote the signed-out session back')
++    assertEqual(after.token, null, 'a stale tab wrote the signed-out token back')
++    assertEqual(after.appointments.length, 1, 'the stale tab\'s record change was not saved')
++    assertEqual(loadDemoState(seedLike, { today: TODAY, storage: st, ctx: ctxAcc }).state.user, null, 'reload after sign-out restored a session')
++    saveSessionNow(doc, 'tok-doc', { storage: st })                                                   // tab 1 signs in as the doctor
++    saveDemoState({ ...tab2, appointments: [apt(), apt({ id: 'APT-T2' })] }, { storage: st })          // tab 2 still thinks: patient
++    const newer = JSON.parse(st.dump[STORAGE_KEY])
++    assertEqual(newer.user && newer.user.email, 'salma@demo.med', 'a stale tab overwrote a newer session (contradictory identity)')
++    assertEqual(newer.token, 'tok-doc', 'newer token replaced')
++    assertEqual(newer.appointments.length, 2, 'records saved alongside the newer session')
++    const reloaded = loadDemoState(seedLike, { today: TODAY, storage: st, ctx: ctxAcc }).state
++    assertEqual(reloaded.user && reloaded.user.roleKey, 'doctor', 'reload keeps the valid (newer) session')
++  })
++
++  await test('SESSION PATCH · first save, daily re-seed and a tab from an earlier day', () => {
++    const empty = fakeStorage()
++    assert(saveDemoState({ ...seedLike, user: null, token: null }, { storage: empty }), 'first save')
++    assertEqual(JSON.parse(empty.dump[STORAGE_KEY]).seedDate, TODAY, 'first visit writes the seed')
++    const yesterday = shiftISO(TODAY, -1)
++    const old = fakeStorage({ [STORAGE_KEY]: JSON.stringify({ ...seedLike, seedDate: yesterday, user: publicAccount(ALL_DEMO_ACCOUNTS[0]), token: 't', appointments: [apt()] }) })
++    const re = loadDemoState(seedLike, { today: TODAY, storage: old, ctx: ctxAcc })
++    assertEqual(re.event, 'reseeded', 'another day re-seeds (existing behaviour kept)')
++    saveDemoState(re.state, { storage: old })
++    const fresh = JSON.parse(old.dump[STORAGE_KEY])
++    assertEqual(fresh.seedDate, TODAY, 'the re-seed replaces the older snapshot')
++    assertEqual(fresh.user, null, 'the re-seed does not carry the earlier day\'s session')
++    assertEqual(fresh.appointments.length, 0, 'records of the earlier day are not carried over')
++    const later = fakeStorage({ [STORAGE_KEY]: JSON.stringify({ ...seedLike, seedDate: shiftISO(TODAY, 1), appointments: [apt()] }) })
++    assert(saveDemoState({ ...seedLike, user: publicAccount(ALL_DEMO_ACCOUNTS[0]), token: 't' }, { storage: later }), 'stale-day save handled')
++    const kept = JSON.parse(later.dump[STORAGE_KEY])
++    assertEqual(kept.seedDate, shiftISO(TODAY, 1), 'a tab from an earlier day overwrote a later day\'s snapshot')
++    assertEqual(kept.user, null, 'a tab from an earlier day wrote its session into a later snapshot')
++  })
++
++  await test('SESSION PATCH · open tabs follow each other; the session is written only by the session operations', () => {
++    const ctx = read('context', 'DemoContext.jsx')
++    assert(/addEventListener\('storage'/.test(ctx) && /removeEventListener\('storage'/.test(ctx), 'no cross-tab storage listener')
++    assert(/e\.key !== STORAGE_KEY/.test(ctx), 'listener must react to the demo key only')
++    assert(/onStorage[\s\S]{0,400}loadDemoState\(initialSeed/.test(ctx), 'another tab\'s snapshot must go through the same load rules as a reload')
++    assert(/if \(s === adopted\.current\) return/.test(ctx), 'a snapshot taken over from storage must not be written back (no echo between tabs)')
++    assert(/saveDemoState\(s\)/.test(ctx) && !/saveDemoState\(s, \{ tabSession/.test(ctx), 'saves records without passing a session decision')
++    assert(/updateUserProfile[\s\S]{0,500}saveSessionNow\(/.test(ctx), 'profile edits change the session, so they must use saveSessionNow')
++    const store = read('services', 'demoStore.js')
++    assert(!/otherTabSession/.test(store), 'the per-case "other tab" workaround is replaced by the general rule')
+   })
+ 
+   await test('FINAL · payment policy: per provider and visit type; fees from the directory only; lab price unknown', () => {

@@ -1,0 +1,516 @@
+# Arabic sweep · 113 interface strings with English words (sample data excluded)
+AI SOAP note approved and signed   <- admin:/admin,admin:/admin/audit
+Authenticated with credentials   <- admin:/admin,admin:/admin/audit,labadmin:/provider,provider:/provider
+Core services   <- admin:/admin,admin:/admin/audit
+Diagnostic report released   <- admin:/admin,admin:/admin/audit
+Lab Staff 02   <- admin:/admin,admin:/admin/audit
+Med   <- admin:/admin,admin:/admin/analytics,admin:/admin/audit,admin:/admin/providers,admin:/admin/providers/new,admin:/admin/providers/pr1,admin:/admin/roles,admin:/admin/users,doctor:/doctor,doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/analytics,doctor:/doctor/patients,doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,doctor:/doctor/schedule,doctor:/doctor/teleconsult,lab:/lab,lab:/lab/bookings,lab:/lab/queue,lab:/lab/review/LR-101,labadmin:/provider,labadmin:/provider/branches,labadmin:/provider/preparation,patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/providers/pr1,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1,patient:/patient/reports/R-4,patient:/patient/teleconsult,provider:/provider,provider:/provider/analytics,provider:/provider/appointments,provider:/provider/branches,provider:/provider/doctors,provider:/provider/patients,provider:/provider/patients/P-1002,provider:/provider/patients/P-1002/reports/R-1,provider:/provider/preparation,provider:/provider/reports,public:/,public:/login,public:/login?portal=admin,public:/register,reception:/reception,reception:/reception/escalations,reception:/reception/requests,reception:/reception/requests?view=all&past=1
+Mind   <- admin:/admin,admin:/admin/analytics,admin:/admin/audit,admin:/admin/providers,admin:/admin/providers/new,admin:/admin/providers/pr1,admin:/admin/roles,admin:/admin/users,doctor:/doctor,doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/analytics,doctor:/doctor/patients,doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,doctor:/doctor/schedule,doctor:/doctor/teleconsult,lab:/lab,lab:/lab/bookings,lab:/lab/queue,lab:/lab/review/LR-101,labadmin:/provider,labadmin:/provider/branches,labadmin:/provider/preparation,patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/providers/pr1,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1,patient:/patient/reports/R-4,patient:/patient/teleconsult,provider:/provider,provider:/provider/analytics,provider:/provider/appointments,provider:/provider/branches,provider:/provider/doctors,provider:/provider/patients,provider:/provider/patients/P-1002,provider:/provider/patients/P-1002/reports/R-1,provider:/provider/preparation,provider:/provider/reports,public:/,public:/login,public:/login?portal=admin,public:/register,reception:/reception,reception:/reception/escalations,reception:/reception/requests,reception:/reception/requests?view=all&past=1
+Patient record   <- admin:/admin,admin:/admin/audit
+Platform   <- admin:/admin,admin:/admin/audit
+Platform initialized   <- admin:/admin,admin:/admin/audit
+REP-AI-801   <- admin:/admin,admin:/admin/audit
+Reception 01   <- admin:/admin,admin:/admin/audit
+System   <- admin:/admin,admin:/admin/audit
+Unauthorized access blocked   <- admin:/admin,admin:/admin/audit
+TNT-0142   <- admin:/admin/providers,admin:/admin/providers/pr1
+TNT-0171   <- admin:/admin/providers
+TNT-0188   <- admin:/admin/providers
+TNT-0203   <- admin:/admin/providers
+TNT-0230   <- admin:/admin/providers
+TNT-0245   <- admin:/admin/providers
+TNT-0260   <- admin:/admin/providers
+TNT-0275   <- admin:/admin/providers
+بيانات نموذجية فقط: يُضاف مقدم الخدمة إلى بيانات العرض في هذا المتصفح. لا يُرسل شيء إلى POST /admin/providers.   <- admin:/admin/providers/new
+Africa/Cairo   <- admin:/admin/providers/pr1
+AdminAudit · provider dashboard (own organisation)   <- admin:/admin/roles
+DemoContext.aiGuard · recordAccess.applyAIRelease   <- admin:/admin/roles
+DemoContext.createOrg / editOrg / suspendOrg / setOrgStatus   <- admin:/admin/roles
+DemoContext.saveNote / updateNote / releaseNote   <- admin:/admin/roles
+adminPolicy.checkAddOn   <- admin:/admin/roles
+adminPolicy.checkRoleChange   <- admin:/admin/roles
+adminPolicy.checkStatusChange (never own account; last platform admin kept)   <- admin:/admin/roles
+adminPolicy.validateBranch / checkBranchStatus / checkServiceToggle / checkDoctorStatus   <- admin:/admin/roles
+adminPolicy.validateInvite (own organisation, never an admin role)   <- admin:/admin/roles
+appointmentLifecycle.checkTransition (desk day)   <- admin:/admin/roles
+appointmentLifecycle.checkTransition (lab bookings: lab front desk only)   <- admin:/admin/roles
+bookingService.applyCancel / applyReschedule   <- admin:/admin/roles
+bookingService.validateRequest · DemoContext.requestBooking   <- admin:/admin/roles
+escalationService.applyTransition   <- admin:/admin/roles
+labWorkflow.applyReview / applyRelease (four-eyes)   <- admin:/admin/roles
+labWorkflow.checkCollect / buildResultDraft / applySubmit   <- admin:/admin/roles
+recordAccess.applyStaffUploadReview · labWorkflow.applyUploadReview   <- admin:/admin/roles
+recordAccess.canOpenChart · DocChart   <- admin:/admin/roles
+recordAccess.patientCanSee / staffAccess   <- admin:/admin/roles
+recordAccess.validateUpload (re-checked in state)   <- admin:/admin/roles
+قائمة اليوم الكاملة تتطلب واجهة قائمة العمل (GAP-07). في هذا العرض تُبنى من المواعيد النموذجية المشتركة؛ ويتبع تسجيل الحضور والإنهاء قواعد ا   <- doctor:/doctor
+1. Immediate cessation of fragranced cleansers; switch to hypoallergenic syndet bar. 2. Apply Ceramide-rich barrier repair emollient twice d   <- doctor:/doctor/ai-reports/REP-AI-801
+Acute flare of Atopic Dermatitis / Allergic Contact Dermatitis, mild-to-moderate severity. Triggered by scented personal hygiene product.   <- doctor:/doctor/ai-reports/REP-AI-801
+Good afternoon Marwan, how are you feeling today with the skin flare-up?   <- doctor:/doctor/ai-reports/REP-AI-801
+I started using a scented body wash last week, and I suspect that triggered it. The hydrocortisone ointment helps temporarily.   <- doctor:/doctor/ai-reports/REP-AI-801
+Let’s discontinue the scented body wash immediately. I will prescribe a mild non-steroidal barrier repair cream, along with an oral antihist   <- doctor:/doctor/ai-reports/REP-AI-801
+Patient reports a 3-day history of recurrent pruritic erythematous facial and flexor forearm lesions. Notes onset after initiating a scented   <- doctor:/doctor/ai-reports/REP-AI-801
+SIG-VERIFIED-DOC-SALMA-9921   <- doctor:/doctor/ai-reports/REP-AI-801
+Thank you doctor. Should I schedule an in-person visit if it doesn’t resolve in a week?   <- doctor:/doctor/ai-reports/REP-AI-801
+Understood. Have you been exposed to any new soaps, detergents, or changes in humidity?   <- doctor:/doctor/ai-reports/REP-AI-801
+Visual tele-examination demonstrates discrete erythematous maculopapular patches over bilateral malar regions and forearm flexor surfaces. M   <- doctor:/doctor/ai-reports/REP-AI-801
+Yes, if no improvement within 7 to 10 days, book an in-person examination at our Maadi clinic.   <- doctor:/doctor/ai-reports/REP-AI-801
+مدة نموذجية: 14 min 32 sec ·   <- doctor:/doctor/ai-reports/REP-AI-801
+1. Discontinue topical corticosteroid completely. 2. Continue daily fragrance-free emollient maintenance. 3. Discontinue Cetirizine as pruri   <- doctor:/doctor/ai-reports/REP-AI-802
+AI Recommendation: Verify that patient has completely ceased topical steroid use to avoid topical steroid withdrawal.   <- doctor:/doctor/ai-reports/REP-AI-802
+Excellent. Any residual itching at night or side effects from the antihistamine?   <- doctor:/doctor/ai-reports/REP-AI-802
+Hi Doctor. The barrier cream worked very well, facial redness is 90% cleared.   <- doctor:/doctor/ai-reports/REP-AI-802
+No itching now, and no daytime drowsiness. Very comfortable.   <- doctor:/doctor/ai-reports/REP-AI-802
+Patient returns for follow-up of facial atopic eczema. Reports 90% resolution of pruritus and erythema following barrier repair regimen. Tol   <- doctor:/doctor/ai-reports/REP-AI-802
+مدة نموذجية: 11 min 45 sec ·   <- doctor:/doctor/ai-reports/REP-AI-802
+30.0 - 100.0 (Insufficiency)   <- doctor:/doctor/patients/P-1002/reports/R-4
+application/pdf   <- doctor:/doctor/patients/P-1002/reports/R-4
+vitamin-d-lab-report.pdf   <- doctor:/doctor/patients/P-1002/reports/R-4,patient:/patient/reports/R-4
+الملف «vitamin-d-lab-report.pdf» مُدرج، لكن محتواه غير محفوظ في هذا العرض التجريبي (سجل نموذجي، أو بلغ تخزين المتصفح حده).   <- doctor:/doctor/patients/P-1002/reports/R-4,patient:/patient/reports/R-4
+GAP-09   <- doctor:/doctor/schedule
+DEC-15   <- doctor:/doctor/teleconsult,patient:/patient/teleconsult
+GAP-07   <- lab:/lab/bookings
+NDL-0007   <- lab:/lab/bookings
+NDL-0004   <- lab:/lab/review/LR-101
+mmol/L   <- lab:/lab/review/LR-101
+DEC-08 · GAP-10   <- labadmin:/provider/branches,provider:/provider/branches
+هل يحق لمدير المنشأة إنشاء فروع؟ قرار مفتوح (DEC-08)، وتعديل الخدمات بلا عقد في V1 (GAP-10). تبقى التغييرات في بيانات العرض وتصل إلى بحث الم   <- labadmin:/provider/branches,provider:/provider/branches
+Marwan   <- patient:/patient
+GAP-01   <- patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/book
+أهلاً Marwan. أنا المساعد التجريبي في MedMind. يمكنني تكرار ما تذكره تقاريرك الصادرة، وعرض مواعيدك القادمة، ومساعدتك في البحث عن رعاية، وبدء   <- patient:/patient/assistant
+24/7 Academic & Emergency Services   <- patient:/patient/find-care
+24/7 Comprehensive Healthcare   <- patient:/patient/find-care
+24/7 Emergency & Clinics   <- patient:/patient/find-care
+24/7 Emergency & Clinics 08:00 - 22:00   <- patient:/patient/find-care
+24/7 Emergency & Clinics 09:00 - 21:00   <- patient:/patient/find-care
+24/7 Insurance Patients & Walk-ins   <- patient:/patient/find-care
+24/7 Maternity & Neonatal Services   <- patient:/patient/find-care
+24/7 Military & Civilian Healthcare   <- patient:/patient/find-care
+24/7 Oncology Specialized Institute   <- patient:/patient/find-care
+24/7 Operation   <- patient:/patient/find-care
+24/7 Public & Specialized Care   <- patient:/patient/find-care
+Daily 07:00 - 23:00   <- patient:/patient/find-care
+Daily 08:00 - 00:00   <- patient:/patient/find-care
+Daily 08:00 - 23:00   <- patient:/patient/find-care
+Daily 09:00 - 21:00   <- patient:/patient/find-care
+Daily 10:00 - 21:00   <- patient:/patient/find-care
+Sat-Thu 08:00 - 17:00   <- patient:/patient/find-care
+Sat-Thu 08:30 - 18:00   <- patient:/patient/find-care
+Sat-Thu 09:00 - 22:00   <- patient:/patient/find-care
+Sat-Thu 10:00 - 22:00   <- patient:/patient/find-care
+Sat-Thu 11:00 - 21:00   <- patient:/patient/find-care
+Sat-Thu 12:00 - 20:00   <- patient:/patient/find-care
+DEC-14   <- patient:/patient/reports/R-1
+تغييرات الحضور والإكمال وعدم الحضور تحتاج عقود قائمة عمل اليوم (GAP-07، GAP-08)؛ وفي هذا العرض تحدّث البيانات النموذجية المحلية فقط.   <- provider:/provider/appointments
+doc 03 §3.6   <- provider:/provider/doctors
+تأتي الساعات من قواعد كل طبيب الأسبوعية. من يعدلها — الطبيب أم مدير المنشأة — قرار مفتوح (DEC-06). إضافة ملف طبيب تحتاج عقد تسجيل الأطباء؛ ه   <- provider:/provider/doctors
+GAP-16   <- public:/login?portal=admin
+01x xxxx xxxx   <- public:/register
+DEC-03 A   <- public:/register
+أوافق على الشروط وإشعار الخصوصية (مسودات تجريبية — المراجعة القانونية DEC-13 لم تكتمل).   <- public:/register
+Asked to move a follow-up visit to an evening slot.   <- reception:/reception,reception:/reception/escalations
+GAP-07 · GAP-08   <- reception:/reception
+@placeholder: APT-…, P-…, #ENC-…   <- reception:/reception/requests,reception:/reception/requests?view=all&past=1
+GAP-01 · GAP-07   <- reception:/reception/requests,reception:/reception/requests?view=all&past=1
+
+# Sample-data strings (English by design): 484
+#ENC-0975   <- doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/teleconsult,patient:/patient/teleconsult,reception:/reception/requests?view=all&past=1
+#ENC-1020   <- doctor:/doctor,reception:/reception,reception:/reception/requests?view=all&past=1
+#ENC-1021   <- reception:/reception,reception:/reception/requests?view=all&past=1
+#ENC-1022   <- doctor:/doctor,doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/teleconsult,patient:/patient/teleconsult,reception:/reception,reception:/reception/requests?view=all&past=1
+#ENC-1024   <- doctor:/doctor/patients/P-1002/reports/R-1,lab:/lab,patient:/patient/reports/R-1
+#ENC-1024 · Nile Diagnostic Labs   <- doctor:/doctor/patients/P-1002,patient:/patient/record
+#ENC-1034   <- lab:/lab,lab:/lab/review/LR-101
+#ENC-1035   <- lab:/lab
+14 Mossadak St, Dokki, Giza   <- admin:/admin/providers,patient:/patient/book,patient:/patient/find-care
+14 Victor Emmanuel St, Smouha, Alexandria   <- patient:/patient/find-care
+15 Batal Ahmed Abdel Aziz, Mohandessin, Giza   <- patient:/patient/book,patient:/patient/find-care
+18 Baghdad St, Korba, Heliopolis, Cairo   <- admin:/admin/providers,patient:/patient/book,patient:/patient/find-care
+22 Gezira St, Zamalek, Cairo   <- patient:/patient/book,patient:/patient/find-care
+25-OH Vitamin D   <- doctor:/doctor/patients/P-1002/reports/R-4
+26th of July Corridor, 6th of October, Giza   <- admin:/admin/providers,patient:/patient/book,patient:/patient/find-care
+4 Allam St, El Haram, Giza   <- admin:/admin/providers,patient:/patient/book,patient:/patient/find-care
+42 Tahrir St, Dokki, Giza   <- admin:/admin/providers,patient:/patient/book,patient:/patient/find-care
+88 El Merghany St, Heliopolis, Cairo   <- patient:/patient/book,patient:/patient/find-care
+90th North St, 5th Settlement, New Cairo   <- patient:/patient/book,patient:/patient/find-care
+@aria-label: 0 طلبات معلقة في كل التواريخ · فتح قائمة الطلبات   <- reception:/reception
+@aria-label: CBC & Hematology, الخميس، 24 ديسمبر, 08:30, مكتمل   <- patient:/patient/appointments?tab=past
+@aria-label: Dr. Bassem Fathy · أمراض القلب والأوعية الدموية, الاثنين، 28 ديسمبر, 16:30, مؤكد   <- patient:/patient,patient:/patient/appointments
+@aria-label: Dr. Omar Ali · الأمراض الباطنة العامة, الثلاثاء، 1 ديسمبر, 11:00, مكتمل   <- patient:/patient/appointments?tab=past
+@aria-label: Dr. Salma Hassan · الأمراض الجلدية والتناسلية, الأحد، 27 ديسمبر, 10:30, مؤكد   <- patient:/patient/appointments
+@aria-label: Dr. Salma Hassan · الأمراض الجلدية والتناسلية, الأربعاء، 9 ديسمبر, 17:00, مكتمل   <- patient:/patient/appointments?tab=past
+@aria-label: MedMind   <- public:/
+@aria-label: MedMind — Al Salam International Hospital   <- doctor:/doctor,doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/analytics,doctor:/doctor/patients,doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,doctor:/doctor/schedule,doctor:/doctor/teleconsult,provider:/provider,provider:/provider/analytics,provider:/provider/appointments,provider:/provider/branches,provider:/provider/doctors,provider:/provider/patients,provider:/provider/patients/P-1002,provider:/provider/patients/P-1002/reports/R-1,provider:/provider/preparation,provider:/provider/reports,reception:/reception,reception:/reception/escalations,reception:/reception/requests,reception:/reception/requests?view=all&past=1
+@aria-label: MedMind — Nile Diagnostic Labs   <- lab:/lab,lab:/lab/bookings,lab:/lab/queue,lab:/lab/review/LR-101,labadmin:/provider,labadmin:/provider/branches,labadmin:/provider/preparation
+@aria-label: MedMind — إدارة المنصة · ويب   <- admin:/admin,admin:/admin/analytics,admin:/admin/audit,admin:/admin/providers,admin:/admin/providers/new,admin:/admin/providers/pr1,admin:/admin/roles,admin:/admin/users
+@aria-label: MedMind — المريض · ويب   <- patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/providers/pr1,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1,patient:/patient/reports/R-4,patient:/patient/teleconsult
+@aria-label: أحدث أحداث التدقيق   <- admin:/admin
+@aria-label: أحدث السجلات   <- patient:/patient
+@aria-label: أقسام السجل   <- doctor:/doctor/patients/P-1002,patient:/patient/record
+@aria-label: أقسام الصفحة   <- public:/
+@aria-label: أقسام مقدم الخدمة   <- admin:/admin/providers/pr1,patient:/patient/providers/pr1
+@aria-label: أكّد بيانات التواصل   <- labadmin:/provider/preparation,provider:/provider/preparation
+@aria-label: أنواع المنشآت   <- patient:/patient/find-care
+@aria-label: إجراءات سريعة   <- patient:/patient
+@aria-label: إدارة المنشأة   <- labadmin:/provider,labadmin:/provider/branches,labadmin:/provider/preparation,provider:/provider,provider:/provider/analytics,provider:/provider/appointments,provider:/provider/branches,provider:/provider/doctors,provider:/provider/patients,provider:/provider/patients/P-1002,provider:/provider/patients/P-1002/reports/R-1,provider:/provider/preparation,provider:/provider/reports
+@aria-label: إدارة المنصة   <- admin:/admin,admin:/admin/analytics,admin:/admin/audit,admin:/admin/providers,admin:/admin/providers/new,admin:/admin/providers/pr1,admin:/admin/roles,admin:/admin/users
+@aria-label: إدخال صوتي (تجريبي — لا يُسجَّل أي صوت)   <- patient:/patient/assistant
+@aria-label: إرفاق ملف (تجريبي — لا يُرفع شيء)   <- patient:/patient/assistant
+@aria-label: إظهار كلمة المرور   <- public:/login,public:/login?portal=admin
+@aria-label: ابحث عن رعاية   <- public:/
+@aria-label: ابحث في مقدمي الخدمة   <- admin:/admin/providers
+@aria-label: احجز مع Dr. Ahmed Khaled   <- patient:/patient/providers/pr1
+@aria-label: احجز مع Dr. Salma Hassan   <- patient:/patient/providers/pr1
+@aria-label: اختر دورًا   <- admin:/admin/roles
+@aria-label: اقرأ تعليمات الزيارة   <- labadmin:/provider/preparation,provider:/provider/preparation
+@aria-label: الأشخاص   <- provider:/provider/doctors
+@aria-label: الإجراءات التالية   <- lab:/lab
+@aria-label: الإشعارات   <- admin:/admin,admin:/admin/analytics,admin:/admin/audit,admin:/admin/providers,admin:/admin/providers/new,admin:/admin/providers/pr1,admin:/admin/roles,admin:/admin/users,provider:/provider,provider:/provider/analytics,provider:/provider/appointments,provider:/provider/branches,provider:/provider/doctors,provider:/provider/patients,provider:/provider/patients/P-1002,provider:/provider/patients/P-1002/reports/R-1,provider:/provider/preparation,provider:/provider/reports
+@aria-label: الإشعارات (1 غير مقروء)   <- doctor:/doctor,doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/analytics,doctor:/doctor/patients,doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,doctor:/doctor/schedule,doctor:/doctor/teleconsult,labadmin:/provider,labadmin:/provider/branches,labadmin:/provider/preparation
+@aria-label: الإشعارات (2 غير مقروء)   <- reception:/reception,reception:/reception/escalations,reception:/reception/requests,reception:/reception/requests?view=all&past=1
+@aria-label: الإشعارات (4 غير مقروء)   <- patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/providers/pr1,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1,patient:/patient/reports/R-4,patient:/patient/teleconsult
+@aria-label: الإشعارات (5 غير مقروء)   <- lab:/lab,lab:/lab/bookings,lab:/lab/queue,lab:/lab/review/LR-101
+@aria-label: الاستقبال   <- reception:/reception,reception:/reception/escalations,reception:/reception/requests,reception:/reception/requests?view=all&past=1
+@aria-label: البحث عن مريض   <- reception:/reception
+@aria-label: التالي   <- doctor:/doctor/schedule
+@aria-label: التصعيدات   <- reception:/reception
+@aria-label: التنقل بين التواريخ   <- doctor:/doctor/schedule
+@aria-label: الحالة   <- reception:/reception
+@aria-label: الخط الزمني لليوم: 2 زيارات   <- doctor:/doctor
+@aria-label: السابق   <- doctor:/doctor/schedule
+@aria-label: الشبكة في لمحة   <- admin:/admin
+@aria-label: الصفحة التالية   <- admin:/admin/providers
+@aria-label: الصفحة الرئيسية لـ MedMind   <- public:/login,public:/login?portal=admin,public:/register
+@aria-label: الصفحة السابقة   <- admin:/admin/providers
+@aria-label: الطبيب   <- doctor:/doctor,doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/analytics,doctor:/doctor/patients,doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,doctor:/doctor/schedule,doctor:/doctor/teleconsult
+@aria-label: العينات   <- lab:/lab
+@aria-label: العينات والنتائج   <- lab:/lab
+@aria-label: الفترة   <- admin:/admin/analytics,labadmin:/provider,provider:/provider
+@aria-label: القائمة   <- admin:/admin,admin:/admin/analytics,admin:/admin/audit,admin:/admin/providers,admin:/admin/providers/new,admin:/admin/providers/pr1,admin:/admin/roles,admin:/admin/users,doctor:/doctor,doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/analytics,doctor:/doctor/patients,doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,doctor:/doctor/schedule,doctor:/doctor/teleconsult,lab:/lab,lab:/lab/bookings,lab:/lab/queue,lab:/lab/review/LR-101,labadmin:/provider,labadmin:/provider/branches,labadmin:/provider/preparation,patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/providers/pr1,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1,patient:/patient/reports/R-4,patient:/patient/teleconsult,provider:/provider,provider:/provider/analytics,provider:/provider/appointments,provider:/provider/branches,provider:/provider/doctors,provider:/provider/patients,provider:/provider/patients/P-1002,provider:/provider/patients/P-1002/reports/R-1,provider:/provider/preparation,provider:/provider/reports,reception:/reception,reception:/reception/escalations,reception:/reception/requests,reception:/reception/requests?view=all&past=1
+@aria-label: القادم   <- patient:/patient
+@aria-label: المختبر   <- lab:/lab,lab:/lab/bookings,lab:/lab/queue,lab:/lab/review/LR-101
+@aria-label: المريض   <- patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/providers/pr1,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1,patient:/patient/reports/R-4,patient:/patient/teleconsult
+@aria-label: المريض التالي   <- doctor:/doctor
+@aria-label: المساعد الذكي   <- patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/providers/pr1,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1,patient:/patient/reports/R-4,patient:/patient/teleconsult
+@aria-label: الملكية   <- admin:/admin/providers
+@aria-label: المواعيد   <- labadmin:/provider,patient:/patient/appointments,patient:/patient/appointments?tab=past,provider:/provider
+@aria-label: المواعيد حسب الحالة   <- labadmin:/provider,provider:/provider
+@aria-label: المواعيد حسب الحالة في هذه الفترة   <- labadmin:/provider,provider:/provider
+@aria-label: المواعيد حسب نوع الزيارة   <- labadmin:/provider,provider:/provider
+@aria-label: المواعيد في كل يوم: الجمعة، 25 0, السبت، 26 0, الأحد، 27 3, الاثنين، 28 0, الثلاثاء، 29 0, الأربعاء، 30 0, الخميس، 31 0   <- provider:/provider
+@aria-label: المواعيد في كل يوم: الجمعة، 25 3, السبت، 26 0, الأحد، 27 1, الاثنين، 28 0, الثلاثاء، 29 0, الأربعاء، 30 0, الخميس، 31 0   <- labadmin:/provider
+@aria-label: النتائج   <- lab:/lab
+@aria-label: النتائج كما صدرت   <- doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,lab:/lab,lab:/lab/review/LR-101,patient:/patient/reports/R-1
+@aria-label: النوع   <- admin:/admin/providers
+@aria-label: اليوم   <- reception:/reception
+@aria-label: انتقل إلى   <- patient:/patient/assistant
+@aria-label: بحث   <- patient:/patient
+@aria-label: بدء محادثة جديدة   <- patient:/patient/assistant
+@aria-label: بلا علامة   <- doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,lab:/lab,lab:/lab/review/LR-101
+@aria-label: حالة المنشأة   <- admin:/admin/providers
+@aria-label: حسابي   <- patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/providers/pr1,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1,patient:/patient/reports/R-4,patient:/patient/teleconsult
+@aria-label: خطوات الحجز   <- patient:/patient/book
+@aria-label: رجوع إلى البحث   <- patient:/patient/providers/pr1
+@aria-label: رجوع إلى التقارير   <- patient:/patient/reports/R-1,patient:/patient/reports/R-4
+@aria-label: رسالة إلى المساعد التجريبي   <- patient:/patient/assistant
+@aria-label: رعايتك في لمحة   <- patient:/patient/assistant
+@aria-label: سجل المحادثات   <- patient:/patient/assistant
+@aria-label: شارك مستندًا   <- labadmin:/provider/preparation,provider:/provider/preparation
+@aria-label: طباعة   <- patient:/patient/reports/R-1,patient:/patient/reports/R-4
+@aria-label: طريقة العرض   <- doctor:/doctor/schedule,patient:/patient/reports/R-1
+@aria-label: عرض القائمة   <- reception:/reception/escalations,reception:/reception/requests,reception:/reception/requests?view=all&past=1
+@aria-label: عروض الحجوزات   <- lab:/lab/bookings
+@aria-label: غير مسموح   <- admin:/admin/roles
+@aria-label: قائمة المراجعة   <- lab:/lab
+@aria-label: لوحة المواعيد   <- reception:/reception
+@aria-label: محادثة مع المساعد التجريبي   <- patient:/patient/assistant
+@aria-label: مراحل التقرير   <- lab:/lab/review/LR-101
+@aria-label: مسار التنقل   <- admin:/admin/providers/new,admin:/admin/providers/pr1,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,lab:/lab/bookings,lab:/lab/review/LR-101,patient:/patient/providers/pr1,provider:/provider/patients/P-1002
+@aria-label: مسودات تقارير الذكاء الاصطناعي   <- doctor:/doctor
+@aria-label: معاينة الصوت (تجريبي — لا يوجد تسجيل)   <- doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802
+@aria-label: معاينة للمنتج · بيانات نموذجية   <- public:/
+@aria-label: موعدك القادم   <- patient:/patient
+@aria-label: نموذج قصير قبل الزيارة   <- labadmin:/provider/preparation,provider:/provider/preparation
+@aria-label: نوع الحجز   <- patient:/patient/book
+@aria-label: نوع الزيارة   <- provider:/provider/preparation
+@aria-label: يحتاج إلى متابعة   <- labadmin:/provider,provider:/provider
+@aria-label: يحتاج إلى مراجعة   <- admin:/admin
+@aria-label: يوم المكتب في لمحة   <- reception:/reception
+@option: #ENC-0975 (09 ديسمبر 2026 - عن بُعد · مكتمل)   <- doctor:/doctor/patients/P-1002
+@option: Ain Shams University Specialized Hospital   <- admin:/admin/users
+@option: Air Force Specialized Hospital   <- admin:/admin/users
+@option: Al Borg Medical Laboratories   <- admin:/admin/users
+@option: Al Salam International Hospital   <- admin:/admin/users
+@option: Alex Eye & Vision Care Clinic   <- admin:/admin/users
+@option: Alexandria University Main Hospital   <- admin:/admin/users
+@option: Armed Forces Medical Complex (Maadi)   <- admin:/admin/users
+@option: Baheya Breast Cancer Foundation   <- admin:/admin/users
+@option: Cairo Scan Radiology & Imaging   <- admin:/admin/users
+@option: CityCare PolyClinic   <- admin:/admin/users
+@option: Dar Al Fouad Hospital   <- admin:/admin/users
+@option: Dr. Ahmed Khaled · أمراض القلب والأوعية الدموية   <- reception:/reception/requests,reception:/reception/requests?view=all&past=1
+@option: Dr. Salma Hassan · الأمراض الجلدية والتناسلية   <- reception:/reception/requests,reception:/reception/requests?view=all&past=1
+@option: El Galaa Teaching Hospital for Women & Children   <- admin:/admin/users
+@option: El Merghany Specialized Dental Center   <- admin:/admin/users
+@option: Kasr Al-Aini University Hospital   <- admin:/admin/users
+@option: Mabaret El Asafra Hospital   <- admin:/admin/users
+@option: Magdi Yacoub Heart Foundation   <- admin:/admin/users
+@option: Nasr City Health Insurance Hospital   <- admin:/admin/users
+@option: National Cancer Institute (Cairo University)   <- admin:/admin/users
+@option: NeuroPedia Child Neurology & Developmental Clinic   <- admin:/admin/users
+@option: Nile Diagnostic Labs   <- admin:/admin/users
+@option: Nile Ortho & Sports Rehabilitation Center   <- admin:/admin/users
+@option: PhysioCare Rehabilitation & Spine Center   <- admin:/admin/users
+@option: أخرى   <- patient:/patient/reports
+@option: أشعة وتصوير   <- patient:/patient/reports
+@option: أمراض القلب والأوعية الدموية   <- patient:/patient/book,patient:/patient/find-care,provider:/provider/doctors
+@option: أنثى   <- public:/register
+@option: أهلي / مؤسسة خيرية   <- admin:/admin/providers,admin:/admin/providers/new,patient:/patient/find-care
+@option: أي تخصص   <- patient:/patient/book
+@option: أي نوع   <- patient:/patient/find-care
+@option: اختر   <- public:/register
+@option: اختر النوع   <- admin:/admin/providers/new
+@option: اختر زيارة   <- doctor:/doctor/patients/P-1002
+@option: اختياري   <- labadmin:/provider/preparation,provider:/provider/preparation
+@option: استراحة / غير متاح   <- doctor:/doctor/schedule
+@option: اطّلع عليه فريق الرعاية (ليس تحققًا)   <- patient:/patient/reports
+@option: الأمراض الباطنة العامة   <- patient:/patient/book,patient:/patient/find-care
+@option: الأمراض الجلدية والتناسلية   <- patient:/patient/book,patient:/patient/find-care,provider:/provider/doctors
+@option: الإسكندرية   <- admin:/admin/providers/new,patient:/patient/book,patient:/patient/find-care,public:/register
+@option: الإنجليزية (en)   <- admin:/admin/providers/new
+@option: الاسم أبجديًا   <- patient:/patient/find-care
+@option: الجيزة   <- admin:/admin/providers/new,patient:/patient/book,patient:/patient/find-care,public:/register
+@option: العربية (ar)   <- admin:/admin/providers/new
+@option: القاهرة   <- admin:/admin/providers/new,patient:/patient/book,patient:/patient/find-care,public:/register
+@option: الكل   <- provider:/provider/patients,reception:/reception/requests,reception:/reception/requests?view=all&past=1
+@option: بانتظار الاطلاع   <- doctor:/doctor/patients/P-1002/reports/R-4
+@option: بانتظار المراجعة   <- doctor:/doctor/ai-reports
+@option: تأمين صحي شامل   <- admin:/admin/providers,admin:/admin/providers/new,patient:/patient/find-care
+@option: تحليل معملي   <- patient:/patient/reports
+@option: تقرير طبي   <- patient:/patient/reports
+@option: تم الحضور   <- provider:/provider/patients,reception:/reception
+@option: تم الحضور (1)   <- reception:/reception/requests,reception:/reception/requests?view=all&past=1
+@option: تم تسجيل الحضور   <- provider:/provider/appointments
+@option: تمت المراجعة   <- doctor:/doctor/patients/P-1002/reports/R-4
+@option: جراحة العظام والمفاصل   <- patient:/patient/book,patient:/patient/find-care
+@option: جميع التخصصات   <- patient:/patient/find-care
+@option: جميع القطاعات   <- patient:/patient/find-care
+@option: جميع المحافظات   <- patient:/patient/book,patient:/patient/find-care
+@option: جميع المناطق   <- patient:/patient/find-care
+@option: حضوري   <- patient:/patient/find-care
+@option: حكومي (وزارة الصحة)   <- admin:/admin/providers,admin:/admin/providers/new,patient:/patient/find-care
+@option: خدمات طبية عسكرية   <- admin:/admin/providers,admin:/admin/providers/new,patient:/patient/find-care
+@option: د. أحمد خالد (أمراض القلب والأوعية الدموية)   <- provider:/provider/appointments
+@option: د. سلمى حسن (الأمراض الجلدية والتناسلية)   <- provider:/provider/appointments
+@option: ذكر   <- public:/register
+@option: رفعها المريض   <- lab:/lab/queue
+@option: ساعات العمل   <- doctor:/doctor/schedule
+@option: صادر   <- patient:/patient/reports
+@option: صادرة   <- lab:/lab/queue
+@option: طب الأطفال   <- patient:/patient/book,patient:/patient/find-care
+@option: طب وجراحة الأسنان   <- patient:/patient/book,patient:/patient/find-care
+@option: طب وجراحة العيون   <- patient:/patient/book,patient:/patient/find-care
+@option: طبيب   <- admin:/admin/users
+@option: عدد الأطباء   <- patient:/patient/find-care
+@option: علاج الأورام   <- patient:/patient/book,patient:/patient/find-care
+@option: عن بُعد   <- patient:/patient/find-care
+@option: عيادة / مجمع عيادات   <- admin:/admin/providers,admin:/admin/providers/new
+@option: قطاع خاص   <- admin:/admin/providers,admin:/admin/providers/new,patient:/patient/find-care
+@option: قيد الانتظار (0)   <- reception:/reception/requests,reception:/reception/requests?view=all&past=1
+@option: قيد الانتظار · بانتظار تأكيد الاستقبال   <- provider:/provider/appointments
+@option: قيد المراجعة   <- doctor:/doctor/ai-reports,lab:/lab/queue
+@option: كل الأدوار   <- admin:/admin/users
+@option: كل الأطباء   <- provider:/provider/appointments
+@option: كل الأطباء والخدمات   <- reception:/reception/requests,reception:/reception/requests?view=all&past=1
+@option: كل الأنواع   <- admin:/admin/providers
+@option: كل التخصصات   <- provider:/provider/doctors
+@option: كل الحالات   <- admin:/admin/users,doctor:/doctor/ai-reports,lab:/lab/queue,patient:/patient/reports,provider:/provider/appointments,reception:/reception
+@option: كل الفئات   <- patient:/patient/reports
+@option: كل المصادر   <- lab:/lab/queue
+@option: كل المنشآت   <- admin:/admin/users
+@option: كل النتائج   <- admin:/admin/audit
+@option: كل قطاعات الملكية   <- admin:/admin/providers
+@option: لا توجد زيارة نشطة   <- provider:/provider/patients
+@option: لم يحضر   <- provider:/provider/appointments
+@option: مؤكد   <- provider:/provider/appointments,provider:/provider/patients,reception:/reception
+@option: مؤكد (2)   <- reception:/reception/requests,reception:/reception/requests?view=all&past=1
+@option: متوقف   <- labadmin:/provider/preparation,provider:/provider/preparation
+@option: محظور   <- admin:/admin/audit
+@option: مخ وأعصاب   <- patient:/patient/book,patient:/patient/find-care
+@option: مدير المنصة   <- admin:/admin/users
+@option: مدير منشأة   <- admin:/admin/users
+@option: مرفوضة   <- doctor:/doctor/ai-reports
+@option: مركز أشعة وتصوير طبي   <- admin:/admin/providers,admin:/admin/providers/new
+@option: مركز تأهيل وعلاج طبيعي   <- admin:/admin/providers,admin:/admin/providers/new
+@option: مريض   <- admin:/admin/users
+@option: مستشفى تخصصي   <- admin:/admin/providers,admin:/admin/providers/new
+@option: مستشفى جامعي   <- admin:/admin/providers,admin:/admin/providers/new,patient:/patient/find-care
+@option: مستشفى عام   <- admin:/admin/providers,admin:/admin/providers/new
+@option: مطلوب   <- labadmin:/provider/preparation,provider:/provider/preparation
+@option: معتمدة (موقّعة)   <- doctor:/doctor/ai-reports
+@option: معلق   <- reception:/reception
+@option: معمل تحاليل طبية   <- admin:/admin/providers,admin:/admin/providers/new
+@option: مكتمل   <- provider:/provider/appointments,reception:/reception
+@option: مكتمل (1)   <- reception:/reception/requests,reception:/reception/requests?view=all&past=1
+@option: ملغى   <- provider:/provider/appointments,reception:/reception
+@option: ملغى (0)   <- reception:/reception/requests,reception:/reception/requests?view=all&past=1
+@option: ملفات المرضى   <- lab:/lab/queue
+@option: موظف استقبال   <- admin:/admin/users
+@option: موظف معمل   <- admin:/admin/users
+@option: نتائج المعمل   <- lab:/lab/queue
+@option: نجح   <- admin:/admin/audit
+@option: نساء وتوليد   <- patient:/patient/book,patient:/patient/find-care
+@option: نشط   <- admin:/admin/users
+@option: وصفة طبية   <- patient:/patient/reports
+@placeholder: +20 2 …   <- admin:/admin/providers/new
+@placeholder: admin@provider.example   <- admin:/admin/providers/new
+@placeholder: ابحث بالاسم أو مفتاح المنشأة   <- admin:/admin/providers
+@placeholder: اسأل عن تقاريرك أو مواعيدك أو البحث عن رعاية…   <- patient:/patient/assistant
+@placeholder: اسم المريض   <- reception:/reception
+@placeholder: اسم المريض...   <- provider:/provider/appointments
+@placeholder: الاسم أو البريد   <- admin:/admin/users
+@placeholder: الاسم أو التخصص   <- provider:/provider/doctors
+@placeholder: الاسم أو الرقم أو الزيارة أو الباركود   <- lab:/lab/queue
+@placeholder: الاسم أو المنطقة أو الطبيب أو التحليل   <- patient:/patient/book
+@placeholder: الاسم أو رقم المريض   <- doctor:/doctor/patients,provider:/provider/patients
+@placeholder: الشارع، الحي، المدينة   <- admin:/admin/providers/new
+@placeholder: المريض أو المرجع أو التحليل أو الباركود   <- lab:/lab/bookings
+@placeholder: المنطقة أو المحافظة   <- public:/
+@placeholder: المنفذ أو الإجراء أو المورد   <- admin:/admin/audit
+@placeholder: تخصص أو طبيب أو تحليل أو معمل   <- public:/
+@placeholder: مثال: Marwan Mohamed، ‎#ENC-1022...   <- doctor:/doctor/ai-reports
+@placeholder: مثال: جلدية، معمل، د. سلمى   <- patient:/patient/find-care
+@placeholder: مثال: مركز فيكتيفا للقلب   <- admin:/admin/providers/new
+@title: Dr. Salma Hassan   <- doctor:/doctor,doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/analytics,doctor:/doctor/patients,doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,doctor:/doctor/schedule,doctor:/doctor/teleconsult
+@title: Lab Admin (Hesham Wahba)   <- labadmin:/provider,labadmin:/provider/branches,labadmin:/provider/preparation
+@title: Lab Staff 02 (Ahmed Rashed)   <- lab:/lab,lab:/lab/bookings,lab:/lab/queue,lab:/lab/review/LR-101
+@title: Marwan Mohamed   <- patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/providers/pr1,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1,patient:/patient/reports/R-4,patient:/patient/teleconsult
+@title: Platform Admin (System Supervisor)   <- admin:/admin,admin:/admin/analytics,admin:/admin/audit,admin:/admin/providers,admin:/admin/providers/new,admin:/admin/providers/pr1,admin:/admin/roles,admin:/admin/users
+@title: Provider Admin (Karim Fouad)   <- provider:/provider,provider:/provider/analytics,provider:/provider/appointments,provider:/provider/branches,provider:/provider/doctors,provider:/provider/patients,provider:/provider/patients/P-1002,provider:/provider/patients/P-1002/reports/R-1,provider:/provider/preparation,provider:/provider/reports
+@title: Reception 01 (Dalia Nabil)   <- reception:/reception,reception:/reception/escalations,reception:/reception/requests,reception:/reception/requests?view=all&past=1
+@title: إدخال صوتي (تجريبي — لا يُسجَّل أي صوت)   <- patient:/patient/assistant
+@title: إرفاق ملف (تجريبي — لا يُرفع شيء)   <- patient:/patient/assistant
+@title: ابحث عن رعاية   <- patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/providers/pr1,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1,patient:/patient/reports/R-4,patient:/patient/teleconsult
+@title: احجز موعدًا   <- patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/providers/pr1,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1,patient:/patient/reports/R-4,patient:/patient/teleconsult
+@title: اطبع أو احفظ PDF   <- doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802
+@title: الأدوار والصلاحيات   <- admin:/admin,admin:/admin/analytics,admin:/admin/audit,admin:/admin/providers,admin:/admin/providers/new,admin:/admin/providers/pr1,admin:/admin/roles,admin:/admin/users
+@title: الأطباء   <- labadmin:/provider,labadmin:/provider/branches,labadmin:/provider/preparation,provider:/provider,provider:/provider/analytics,provider:/provider/appointments,provider:/provider/branches,provider:/provider/doctors,provider:/provider/patients,provider:/provider/patients/P-1002,provider:/provider/patients/P-1002/reports/R-1,provider:/provider/preparation,provider:/provider/reports
+@title: الإشعارات   <- admin:/admin,admin:/admin/analytics,admin:/admin/audit,admin:/admin/providers,admin:/admin/providers/new,admin:/admin/providers/pr1,admin:/admin/roles,admin:/admin/users,doctor:/doctor,doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/analytics,doctor:/doctor/patients,doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,doctor:/doctor/schedule,doctor:/doctor/teleconsult,lab:/lab,lab:/lab/bookings,lab:/lab/queue,lab:/lab/review/LR-101,labadmin:/provider,labadmin:/provider/branches,labadmin:/provider/preparation,patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/providers/pr1,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1,patient:/patient/reports/R-4,patient:/patient/teleconsult,provider:/provider,provider:/provider/analytics,provider:/provider/appointments,provider:/provider/branches,provider:/provider/doctors,provider:/provider/patients,provider:/provider/patients/P-1002,provider:/provider/patients/P-1002/reports/R-1,provider:/provider/preparation,provider:/provider/reports,reception:/reception,reception:/reception/escalations,reception:/reception/requests,reception:/reception/requests?view=all&past=1
+@title: التحضير للزيارة   <- labadmin:/provider,labadmin:/provider/branches,labadmin:/provider/preparation,provider:/provider,provider:/provider/analytics,provider:/provider/appointments,provider:/provider/branches,provider:/provider/doctors,provider:/provider/patients,provider:/provider/patients/P-1002,provider:/provider/patients/P-1002/reports/R-1,provider:/provider/preparation,provider:/provider/reports
+@title: التحليلات   <- admin:/admin,admin:/admin/analytics,admin:/admin/audit,admin:/admin/providers,admin:/admin/providers/new,admin:/admin/providers/pr1,admin:/admin/roles,admin:/admin/users,doctor:/doctor,doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/analytics,doctor:/doctor/patients,doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,doctor:/doctor/schedule,doctor:/doctor/teleconsult,labadmin:/provider,labadmin:/provider/branches,labadmin:/provider/preparation,provider:/provider,provider:/provider/analytics,provider:/provider/appointments,provider:/provider/branches,provider:/provider/doctors,provider:/provider/patients,provider:/provider/patients/P-1002,provider:/provider/patients/P-1002/reports/R-1,provider:/provider/preparation,provider:/provider/reports
+@title: التصعيدات   <- reception:/reception,reception:/reception/escalations,reception:/reception/requests,reception:/reception/requests?view=all&past=1
+@title: التقارير   <- patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/providers/pr1,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1,patient:/patient/reports/R-4,patient:/patient/teleconsult
+@title: التقارير التشخيصية   <- labadmin:/provider,labadmin:/provider/branches,labadmin:/provider/preparation,provider:/provider,provider:/provider/analytics,provider:/provider/appointments,provider:/provider/branches,provider:/provider/doctors,provider:/provider/patients,provider:/provider/patients/P-1002,provider:/provider/patients/P-1002/reports/R-1,provider:/provider/preparation,provider:/provider/reports
+@title: الجدول   <- doctor:/doctor,doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/analytics,doctor:/doctor/patients,doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,doctor:/doctor/schedule,doctor:/doctor/teleconsult
+@title: الرئيسية   <- patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/providers/pr1,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1,patient:/patient/reports/R-4,patient:/patient/teleconsult
+@title: الرسائل   <- patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/providers/pr1,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1,patient:/patient/reports/R-4,patient:/patient/teleconsult
+@title: الزيارات المرئية   <- patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/providers/pr1,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1,patient:/patient/reports/R-4,patient:/patient/teleconsult
+@title: العيادة المرئية   <- doctor:/doctor,doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/analytics,doctor:/doctor/patients,doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,doctor:/doctor/schedule,doctor:/doctor/teleconsult
+@title: الفروع   <- labadmin:/provider,labadmin:/provider/branches,labadmin:/provider/preparation,provider:/provider,provider:/provider/analytics,provider:/provider/appointments,provider:/provider/branches,provider:/provider/doctors,provider:/provider/patients,provider:/provider/patients/P-1002,provider:/provider/patients/P-1002/reports/R-1,provider:/provider/preparation,provider:/provider/reports
+@title: المختبر   <- lab:/lab,lab:/lab/bookings,lab:/lab/queue,lab:/lab/review/LR-101
+@title: المرضى   <- doctor:/doctor,doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/analytics,doctor:/doctor/patients,doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,doctor:/doctor/schedule,doctor:/doctor/teleconsult,labadmin:/provider,labadmin:/provider/branches,labadmin:/provider/preparation,provider:/provider,provider:/provider/analytics,provider:/provider/appointments,provider:/provider/branches,provider:/provider/doctors,provider:/provider/patients,provider:/provider/patients/P-1002,provider:/provider/patients/P-1002/reports/R-1,provider:/provider/preparation,provider:/provider/reports
+@title: المساعد الذكي   <- patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/providers/pr1,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1,patient:/patient/reports/R-4,patient:/patient/teleconsult
+@title: المستخدمون   <- admin:/admin,admin:/admin/analytics,admin:/admin/audit,admin:/admin/providers,admin:/admin/providers/new,admin:/admin/providers/pr1,admin:/admin/roles,admin:/admin/users
+@title: المواعيد   <- labadmin:/provider,labadmin:/provider/branches,labadmin:/provider/preparation,provider:/provider,provider:/provider/analytics,provider:/provider/appointments,provider:/provider/branches,provider:/provider/doctors,provider:/provider/patients,provider:/provider/patients/P-1002,provider:/provider/patients/P-1002/reports/R-1,provider:/provider/preparation,provider:/provider/reports
+@title: المواعيد والطلبات   <- reception:/reception,reception:/reception/escalations,reception:/reception/requests,reception:/reception/requests?view=all&past=1
+@title: اليوم   <- doctor:/doctor,doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/analytics,doctor:/doctor/patients,doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,doctor:/doctor/schedule,doctor:/doctor/teleconsult
+@title: بيانات توضيحية للعرض فقط   <- admin:/admin,admin:/admin/analytics,admin:/admin/audit,admin:/admin/providers,admin:/admin/providers/new,admin:/admin/providers/pr1,admin:/admin/roles,admin:/admin/users,doctor:/doctor,doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/analytics,doctor:/doctor/patients,doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,doctor:/doctor/schedule,doctor:/doctor/teleconsult,lab:/lab,lab:/lab/bookings,lab:/lab/queue,lab:/lab/review/LR-101,labadmin:/provider,labadmin:/provider/branches,labadmin:/provider/preparation,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/record,patient:/patient/reports,patient:/patient/teleconsult,provider:/provider,provider:/provider/analytics,provider:/provider/appointments,provider:/provider/branches,provider:/provider/doctors,provider:/provider/patients,provider:/provider/patients/P-1002,provider:/provider/preparation,provider:/provider/reports,reception:/reception,reception:/reception/escalations,reception:/reception/requests,reception:/reception/requests?view=all&past=1
+@title: حجوزات المعمل   <- lab:/lab,lab:/lab/bookings,lab:/lab/queue,lab:/lab/review/LR-101
+@title: سجل التدقيق   <- admin:/admin,admin:/admin/analytics,admin:/admin/audit,admin:/admin/providers,admin:/admin/providers/new,admin:/admin/providers/pr1,admin:/admin/roles,admin:/admin/users
+@title: سجل المحادثات   <- patient:/patient/assistant
+@title: قائمة التقارير   <- lab:/lab,lab:/lab/bookings,lab:/lab/queue,lab:/lab/review/LR-101
+@title: محادثة جديدة   <- patient:/patient/assistant
+@title: مراجعة تقارير الذكاء الاصطناعي   <- doctor:/doctor,doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/analytics,doctor:/doctor/patients,doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,doctor:/doctor/schedule,doctor:/doctor/teleconsult
+@title: مقدمو الخدمة   <- admin:/admin,admin:/admin/analytics,admin:/admin/audit,admin:/admin/providers,admin:/admin/providers/new,admin:/admin/providers/pr1,admin:/admin/roles,admin:/admin/users
+@title: مكتب الاستقبال   <- reception:/reception,reception:/reception/escalations,reception:/reception/requests,reception:/reception/requests?view=all&past=1
+@title: ملفي الطبي   <- patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/providers/pr1,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1,patient:/patient/reports/R-4,patient:/patient/teleconsult
+@title: مواعيدي   <- patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/providers/pr1,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1,patient:/patient/reports/R-4,patient:/patient/teleconsult
+@title: نظرة عامة   <- admin:/admin,admin:/admin/analytics,admin:/admin/audit,admin:/admin/providers,admin:/admin/providers/new,admin:/admin/providers/pr1,admin:/admin/roles,admin:/admin/users,labadmin:/provider,labadmin:/provider/branches,labadmin:/provider/preparation,provider:/provider,provider:/provider/analytics,provider:/provider/appointments,provider:/provider/branches,provider:/provider/doctors,provider:/provider/patients,provider:/provider/patients/P-1002,provider:/provider/patients/P-1002/reports/R-1,provider:/provider/preparation,provider:/provider/reports
+AI Clinical Documentation & SOAP Note (Teleconsultation #ENC-0975)   <- doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/patients/P-1002,patient:/patient,patient:/patient/record,patient:/patient/reports,provider:/provider/patients/P-1002,provider:/provider/reports
+AI Clinical Documentation Draft (Teleconsultation #ENC-1022)   <- doctor:/doctor,doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/patients/P-1002,provider:/provider/patients/P-1002,provider:/provider/reports
+APT-20380   <- reception:/reception/requests?view=all&past=1
+APT-20470   <- reception:/reception/requests?view=all&past=1
+APT-20471   <- reception:/reception/requests?view=all&past=1
+APT-20472   <- reception:/reception/requests?view=all&past=1
+APT-20480   <- lab:/lab/bookings
+APT-20481   <- lab:/lab/bookings
+APT-20482   <- lab:/lab/bookings
+APT-20484   <- lab:/lab/review/LR-101
+Acknowledged mild insufficiency. Maintain current OTC supplement.   <- doctor:/doctor/patients/P-1002/reports/R-4,patient:/patient/reports/R-4
+Ain Shams University Specialized Hospital   <- admin:/admin/providers
+Al Salam International Hospital   <- admin:/admin/providers,admin:/admin/providers/pr1,admin:/admin/roles,admin:/admin/users,doctor:/doctor,doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/analytics,doctor:/doctor/patients,doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,doctor:/doctor/schedule,doctor:/doctor/teleconsult,patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/teleconsult,provider:/provider,provider:/provider/analytics,provider:/provider/appointments,provider:/provider/branches,provider:/provider/doctors,provider:/provider/patients,provider:/provider/patients/P-1002,provider:/provider/patients/P-1002/reports/R-1,provider:/provider/preparation,provider:/provider/reports,reception:/reception,reception:/reception/escalations,reception:/reception/requests,reception:/reception/requests?view=all&past=1
+Amina El-Sayed (Patient A)   <- doctor:/doctor,doctor:/doctor/patients,lab:/lab/bookings,labadmin:/provider,provider:/provider,provider:/provider/appointments,provider:/provider/patients,reception:/reception,reception:/reception/requests?view=all&past=1
+Atopic Eczema, Seasonal Allergic Rhinitis   <- doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/patients/P-1002,patient:/patient/record
+Avoid hot water baths to preserve skin lipid barrier.   <- doctor:/doctor/ai-reports/REP-AI-801
+Baheya Breast Cancer Foundation   <- admin:/admin/providers
+Biochemistry & Renal Panels   <- lab:/lab,lab:/lab/bookings,lab:/lab/queue,lab:/lab/review/LR-101,labadmin:/provider/branches
+Blood Urea Nitrogen (BUN)   <- lab:/lab/review/LR-101
+CBC & Hematology   <- lab:/lab,lab:/lab/bookings,labadmin:/provider/branches,patient:/patient/appointments?tab=past
+CBC & Hematology, Biochemistry & Renal Panels, Hormonal Profiles, PCR & Molecular Biology   <- patient:/patient/find-care
+CBC blood panel completed at Nile Diagnostic Labs.   <- doctor:/doctor/patients/P-1002,patient:/patient/record
+Cairo   <- patient:/patient/providers/pr1
+Cairo Scan Radiology & Imaging   <- admin:/admin/providers,admin:/admin/roles,admin:/admin/users
+Cardiac ICU   <- provider:/provider/branches
+Champollion St, Azarita / Sidi Gaber, Alexandria   <- patient:/patient/find-care
+Charity / NGO   <- patient:/patient/find-care
+CityCare PolyClinic   <- admin:/admin/providers,admin:/admin/roles,admin:/admin/users,patient:/patient/appointments?tab=past
+Complete Blood Count (CBC)   <- doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-1,lab:/lab,lab:/lab/queue,patient:/patient,patient:/patient/assistant,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1
+Complete Clinical Chemistry, Allergy Profiles, Thyroid Function Panels, Fast Electronic Results   <- patient:/patient/find-care
+Comprehensive Renal Function Panel   <- doctor:/doctor/patients/P-1002,lab:/lab/queue,patient:/patient,patient:/patient/assistant,patient:/patient/record,patient:/patient/reports
+Consultant Dermatologist · الأمراض الجلدية والتناسلية   <- patient:/patient/teleconsult
+Corniche El Maadi, Cairo   <- patient:/patient/find-care
+Corniche El Nile, Maadi, Cairo   <- admin:/admin/providers,admin:/admin/providers/pr1,patient:/patient/book,patient:/patient/find-care
+Dar Al Fouad Hospital   <- admin:/admin/providers,patient:/patient,patient:/patient/appointments
+Doctor (Dr. Salma Hassan)   <- doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802
+Documented Penicillin allergy on file (Patient has no known adverse reactions to topical agents or antihistamines).   <- doctor:/doctor/ai-reports/REP-AI-801
+Dokki Central Lab   <- lab:/lab,lab:/lab/bookings,labadmin:/provider/branches
+Dr. Ahmed Khaled   <- admin:/admin/roles,admin:/admin/users,provider:/provider,provider:/provider/appointments
+Dr. Ahmed Khaled · أمراض القلب والأوعية الدموية   <- reception:/reception,reception:/reception/requests?view=all&past=1
+Dr. Bassem Fathy   <- patient:/patient/teleconsult
+Dr. Bassem Fathy · أمراض القلب والأوعية الدموية   <- patient:/patient,patient:/patient/appointments
+Dr. Hana Fouad   <- admin:/admin/roles,admin:/admin/users
+Dr. Nadia Samir (Lab Director)   <- admin:/admin/users,lab:/lab/queue,public:/login
+Dr. Omar Ali   <- admin:/admin/roles,admin:/admin/users
+Dr. Omar Ali · الأمراض الباطنة العامة   <- patient:/patient/appointments?tab=past
+Dr. Salma Hassan   <- admin:/admin,admin:/admin/audit,admin:/admin/roles,admin:/admin/users,doctor:/doctor,doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/analytics,doctor:/doctor/patients,doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,doctor:/doctor/schedule,doctor:/doctor/teleconsult,patient:/patient/assistant,patient:/patient/teleconsult,provider:/provider,provider:/provider/appointments,provider:/provider/patients/P-1002,public:/login
+Dr. Salma Hassan (d1)   <- patient:/patient/reports/R-4
+Dr. Salma Hassan · الأمراض الجلدية والتناسلية   <- patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,reception:/reception,reception:/reception/requests?view=all&past=1
+EGP   <- patient:/patient/providers/pr1
+ESC-01001   <- reception:/reception,reception:/reception/escalations
+El Galaa St, Boulaq / Downtown, Cairo   <- patient:/patient/book,patient:/patient/find-care
+El Khalifa El Maamoun St, Abbassia / Nasr City, Cairo   <- admin:/admin/providers,patient:/patient/book,patient:/patient/find-care
+Emergency Care   <- provider:/provider/branches
+English   <- public:/,public:/login,public:/register
+Farida Kamel (Patient C)   <- lab:/lab,lab:/lab/bookings,lab:/lab/queue,labadmin:/provider
+Follow-up video teleconsultation shows significant clearance of facial erythema. Skin appears well-hydrated with intact barrier integrity.   <- doctor:/doctor/ai-reports/REP-AI-802
+Fom El Khalig, Kasr Al-Aini St, Cairo   <- patient:/patient/book,patient:/patient/find-care
+Gamal Abdel Nasser St, Miami, Alexandria   <- patient:/patient/book,patient:/patient/find-care
+Hello doctor. The redness on both cheeks and forearms flared up three days ago. It feels very itchy and slightly dry.   <- doctor:/doctor/ai-reports/REP-AI-801
+Hematocrit (PCV)   <- doctor:/doctor/patients/P-1002/reports/R-1,lab:/lab,patient:/patient/reports/R-1
+Hemoglobin   <- doctor:/doctor/patients/P-1002/reports/R-1,lab:/lab,patient:/patient/reports/R-1
+Home Sampling   <- labadmin:/provider/branches
+Hormonal Profiles   <- lab:/lab/bookings,labadmin:/provider/branches
+Kasr Al-Aini St, El Manial, Cairo   <- patient:/patient/find-care
+Lab Admin (Hesham Wahba)   <- admin:/admin/users,labadmin:/provider,labadmin:/provider/branches,labadmin:/provider/preparation,public:/login
+Lab Front Desk (Mai Adel)   <- admin:/admin/users,public:/login
+Lab Staff 02 (Ahmed Rashed)   <- admin:/admin/users,lab:/lab,lab:/lab/bookings,lab:/lab/queue,lab:/lab/review/LR-101,public:/login
+Laboratory   <- provider:/provider/branches
+Maadi Main Branch   <- doctor:/doctor,patient:/patient/providers/pr1,provider:/provider/analytics,provider:/provider/branches,provider:/provider/doctors,provider:/provider/patients/P-1002,reception:/reception/requests?view=all&past=1
+Magdi Yacoub Heart Foundation   <- admin:/admin/providers
+Maintain diligent skin barrier hydration throughout autumn/winter transition.   <- doctor:/doctor/ai-reports/REP-AI-802
+Maintain patch test consideration if recurrent flares occur.   <- doctor:/doctor/ai-reports/REP-AI-801
+Marwan Mohamed   <- admin:/admin/users,doctor:/doctor,doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/patients,doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,doctor:/doctor/teleconsult,lab:/lab,lab:/lab/queue,patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/providers/pr1,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1,patient:/patient/reports/R-4,patient:/patient/teleconsult,provider:/provider,provider:/provider/appointments,provider:/provider/patients,provider:/provider/patients/P-1002,provider:/provider/reports,public:/login,reception:/reception,reception:/reception/requests?view=all&past=1
+Marwan Mohamed (P-1002)   <- doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4
+MedMind · نسخة عرض توضيحي · جميع السجلات بيانات نموذجية   <- admin:/admin,admin:/admin/analytics,admin:/admin/audit,admin:/admin/providers,admin:/admin/providers/new,admin:/admin/providers/pr1,admin:/admin/roles,admin:/admin/users,doctor:/doctor,doctor:/doctor/ai-reports,doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/analytics,doctor:/doctor/patients,doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-1,doctor:/doctor/patients/P-1002/reports/R-4,doctor:/doctor/schedule,doctor:/doctor/teleconsult,lab:/lab,lab:/lab/bookings,lab:/lab/queue,lab:/lab/review/LR-101,labadmin:/provider,labadmin:/provider/branches,labadmin:/provider/preparation,patient:/patient,patient:/patient/appointments,patient:/patient/appointments?tab=past,patient:/patient/assistant,patient:/patient/book,patient:/patient/find-care,patient:/patient/messages,patient:/patient/providers/pr1,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-1,patient:/patient/reports/R-4,patient:/patient/teleconsult,provider:/provider,provider:/provider/analytics,provider:/provider/appointments,provider:/provider/branches,provider:/provider/doctors,provider:/provider/patients,provider:/provider/patients/P-1002,provider:/provider/patients/P-1002/reports/R-1,provider:/provider/preparation,provider:/provider/reports,reception:/reception,reception:/reception/escalations,reception:/reception/requests,reception:/reception/requests?view=all&past=1
+MedMind ليس للطوارئ. تواصل مع خدمات الطوارئ المحلية أو توجّه إلى أقرب قسم طوارئ.   <- public:/
+MedMind.   <- public:/
+Mohandessin Branch   <- lab:/lab/bookings,labadmin:/provider/branches
+New Cairo Medical Center   <- provider:/provider/branches
+Nile Diagnostic Labs   <- admin:/admin/providers,admin:/admin/users,lab:/lab,lab:/lab/bookings,lab:/lab/queue,lab:/lab/review/LR-101,labadmin:/provider,labadmin:/provider/branches,labadmin:/provider/preparation,patient:/patient,patient:/patient/appointments?tab=past,patient:/patient/reports/R-1
+Nile Diagnostic Labs · الجمعة، 25 ديسمبر   <- lab:/lab
+Outside Thyroid Panel (scanned)   <- lab:/lab/queue
+Outside Vitamin D & Calcium Panel   <- doctor:/doctor/patients/P-1002,doctor:/doctor/patients/P-1002/reports/R-4,patient:/patient/record,patient:/patient/reports,patient:/patient/reports/R-4
+PCR & Molecular Biology   <- lab:/lab,lab:/lab/queue,labadmin:/provider/branches
+Patient (Marwan Mohamed)   <- doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802
+Penicillin (Moderate rash)   <- doctor:/doctor/ai-reports/REP-AI-801,doctor:/doctor/ai-reports/REP-AI-802,doctor:/doctor/patients/P-1002,patient:/patient/record
+Platelets Count   <- doctor:/doctor/patients/P-1002/reports/R-1,lab:/lab,patient:/patient/reports/R-1

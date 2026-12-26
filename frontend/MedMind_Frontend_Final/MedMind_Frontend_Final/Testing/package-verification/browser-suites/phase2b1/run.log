@@ -1,0 +1,22 @@
+PASS  0 · P-20 (original e2e path): picker lands on a free day; a slot enables Continue; Continue opens Review (replaces the removed "Step 9")
+PASS  1 · patient dashboard shows the next appointment from the shared demo state
+PASS  2 · Find care: type filter, search and URL-kept filters survive opening a provider and going Back
+PASS  3 · no-results state explains why and offers per-filter removal and Clear all
+PASS  4 · provider context carries into booking (provider step skipped, provider named)
+PASS  5 · doctor context carries into booking (provider and doctor pre-filled, named in each step)
+PASS  6 · lab booking is test-first: no doctor step, branch-level slots, saved with no doctor
+PASS  7 · changing the doctor clears the chosen time; switching to a lab drops the doctor step
+PASS  8 · taken, past and no-slot days/times cannot be selected
+PASS  9 · changing the date clears the selected time
+PASS  10/11/14 · review shows every choice; triple submit saves ONE Pending request; result is not presented as confirmed
+PASS  12/14 · the request appears under Requests (not Upcoming), in details with history, and on the dashboard
+PASS  13 · pr1 reception sees and confirms the pr1 request (pr4 lab request not visible); patient sees it Confirmed
+PASS  15 · withdraw/cancel needs a reason and updates Requests, Cancelled and the dashboard
+PASS  16 · reschedule rejects the same slot, accepts a free one and returns the visit to Pending
+PASS  17 · dashboard, appointment tabs and assistant reply agree on the same appointments
+PASS  18 · Phase 2A escalation still works and its status is now discoverable on the dashboard
+PASS  19 · all six portals open for their demo roles
+PASS  20/21 · patient journey at 390 px in English and Arabic: no overflow, RTL, Western numerals
+PASS  20/21 · patient journey at 1440 px in Arabic: no overflow, RTL
+
+=== 20 passed, 0 failed; console errors: 0 total, 0 unexpected ===

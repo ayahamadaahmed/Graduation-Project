@@ -1,0 +1,5 @@
+MedMind browser tests against http://localhost:5191; results -> <verification-dir>\pkgv1-results\launcher-final-check
+### original ... === 20 passed, 0 failed; console errors: 0 === [17 s] -> as documented
+### e2e_final ... === 118 passed, 3 failed (196 s) === [196 s] -> DIFFERS FROM DOCUMENTED RESULT (explained: 3 date-sensitive readiness check(s) report "attention": the visit is due within one day, which the app flags by design; on a Friday these pass (README section 3.2))
+### repro ... no defect reproduced [18 s] -> as documented
+=== all selected suites as documented: False

@@ -1,0 +1,19 @@
+PASS  A1 · phone assistant: full-height chat, composer above the tab bar and above an emulated keyboard, starters → chips
+PASS  A2 · tablet assistant: context cards in a sheet (focus in, Escape out), history button with a count
+PASS  T1 · recording consent is tri-state (not provided / declined / given), patient-only, mirrored for the doctor
+PASS  T2 · lost connection: the message is the top layer, the video tiles are hidden, Reconnect has focus
+PASS  T3 · phone video visits: stacked session cards with full-width actions, past consultations as readable cards
+PASS  N1 · notification centre: opaque settled panel on top of the page, closes when focus leaves it
+PASS  S1 · search counts: "Showing X of N", "Show more" reaches every match, booking stays behind sign-in
+PASS  S2 · search fields: doctor names, services, specialty + place, Arabic with normalised spelling; match shown
+PASS  R1 · login: the password visibility button never overlaps the typed password (Arabic and English)
+PASS  R2 · Arabic: patient record and reports, reception escalations, role names and dates are translated
+PASS  O1 · modal overlays cover the viewport even after scrolling (no transformed ancestor traps them)
+PASS  D1 · reception: one compact strip of acting counters, escalations next to it, no repeated tiles
+PASS  D2 · laboratory: specimens → results pipeline, review queue on the home page, correct plurals
+PASS  D3 · provider admin: status counts add up to the period total in every window; chart points align with days
+PASS  D4 · platform admin: compact network strip, audit trail as main content, review items open filtered views
+PASS  L1 · every portal route loads its page chunk and renders (no stuck loading state, no crash)
+PASS  Q1 · 11 changed screens × 4 widths × EN/AR: no horizontal overflow, correct direction, no crash
+
+=== 17 passed, 0 failed; console errors: 0 total, 0 unexpected ===

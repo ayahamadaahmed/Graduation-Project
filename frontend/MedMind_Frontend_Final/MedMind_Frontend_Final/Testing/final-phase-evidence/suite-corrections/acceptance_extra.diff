@@ -1,0 +1,39 @@
+--- acceptance_extra.py	2026-12-25 16:49:03.142477800 +0200
++++ acceptance_extra_final.py	2026-12-25 21:28:55.656726400 +0200
+@@ -1,4 +1,8 @@
+-"""MedMind — supplementary acceptance checks (not in the 5-minute video).
++"""MedMind — supplementary acceptance checks (not in the 5-minute video). FINAL-PHASE COPY.
++
++Copy of acceptance_extra.py (kept unchanged as the Phase 4 evidence). The only change: the platform sign-in
++form no longer starts pre-filled with the operator account (D-2/D-3 fix), so X7, X8 and the platform-admin part
++of X12-X15 first click the operator demo account card, which fills the same values the old form had.
+ 
+ Same rules as walkthrough.py: user-interface only (demo account cards, typed URLs as a user would
+ type them, clicks, typing). No localStorage writes, no application-module calls, no passwords in
+@@ -150,6 +154,8 @@
+         c, pg = fresh(); out = {}
+         go(pg, '/login'); pg.get_by_role('link', name='Platform operator sign-in').click()
+         pg.wait_for_url('**/login?portal=admin'); settle(pg); pg.wait_for_timeout(500)
++        # Final phase: the platform form now starts empty (D-2/D-3), so pick the operator demo card first, as a user would.
++        pg.locator('[data-testid="platform-demo-account"] .demo-acc').first.click(); pg.wait_for_timeout(300)
+         pg.get_by_role('button', name='Sign in', exact=True).click(); pg.wait_for_url('**/admin', timeout=10000); settle(pg); pg.wait_for_timeout(900)
+         must('Platform' in pg.locator('.sb-user').first.inner_text(), 'not signed in as the platform admin')
+         for path in ['/doctor/patients/P-1002', '/patient/reports/R-1', '/lab/review/LR-101', '/provider']:
+@@ -166,6 +172,8 @@
+         pg.locator('details.disclosure summary').first.click() if not pg.locator('details.disclosure').first.evaluate('e => e.open') else None
+         pg.locator('.demo-acc', has_text='marwan@demo.med').first.click()
+         pg.get_by_role('link', name='Platform operator sign-in').click(); settle(pg)
++        # Final phase: the platform form now starts empty (D-2/D-3), so pick the operator demo card first, as a user would.
++        pg.locator('[data-testid="platform-demo-account"] .demo-acc').first.click(); pg.wait_for_timeout(300)
+         em = pg.locator('input[type=email]').first
+         em.fill('marwan@demo.med')
+         pw = pg.locator('input[type=password]').first
+@@ -258,6 +266,8 @@
+             b = pg.get_by_role('button', name='العربية')
+             if b.count(): b.first.click(); pg.wait_for_timeout(200)
+         pg.get_by_role('link', name=re.compile('Platform operator sign-in|دخول مشغلي المنصة')).click(); settle(pg)
++        # Final phase: the platform form now starts empty (D-2/D-3), so pick the operator demo card first, as a user would.
++        pg.locator('[data-testid="platform-demo-account"] .demo-acc').first.click(); pg.wait_for_timeout(300)
+         pg.locator('form button[type=submit]').first.click(); pg.wait_for_url('**/admin', timeout=10000); settle(pg)
+         for path in ['/admin', '/admin/users', '/admin/audit']:
+             go(pg, path); o = overflow(pg); d = pg.evaluate('document.documentElement.dir')

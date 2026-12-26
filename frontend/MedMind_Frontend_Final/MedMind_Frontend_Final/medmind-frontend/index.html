@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#F5F1EA" />
+    <title>MedMind</title>
+    <!-- Fonts are self-hosted (src/styles/fonts.css, SIL OFL 1.1); no third-party font request. -->
+    <script>
+      // Start in the language the demo was last used in, so the first paint is already in the right direction.
+      try {
+        var st = JSON.parse(localStorage.getItem('medmind-demo-v5') || '{}')
+        if (st && st.lang === 'ar') { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl' }
+      } catch (e) { /* storage unavailable: English, left to right */ }
+    </script>
+    <style>
+      /* Startup loader (Phase 3B). CSS only, replaced as soon as the app renders. It never shows progress
+         it cannot measure: web shows the wordmark and a quiet hairline after 300 ms; phones show the forest
+         panel and the ember. If the app has not started after ~10 s a reload link appears. */
+      html, body { margin: 0; background: #F5F1EA; }
+      .boot { position: fixed; inset: 0; display: grid; place-items: center; font-family: 'Alexandria', system-ui, sans-serif; opacity: 0; animation: bootIn .24s ease 300ms forwards; }
+      .boot-in { display: grid; justify-items: center; gap: 18px; }
+      .boot-wm { font: 600 28px/1.2 'Alexandria', system-ui, sans-serif; letter-spacing: -.01em; color: #18201D; direction: ltr; }
+      .boot-wm b { font-weight: 600; color: #A24C26; }
+      .boot-line { width: 120px; height: 2px; border-radius: 2px; background: #E6DFD4; overflow: hidden; position: relative; }
+      .boot-line::after { content: ''; position: absolute; inset: 0; width: 40%; background: #1F4D42; border-radius: 2px; animation: bootSweep 1.4s cubic-bezier(.2, 0, 0, 1) infinite; }
+      .boot-ember { display: none; width: 56px; height: 56px; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #F7D2BC 0 18%, #E4A27F 36%, #BC5F35 70%, #853D1F 100%); box-shadow: 0 0 0 8px rgba(228, 162, 127, .14), 0 0 0 18px rgba(228, 162, 127, .07); }
+      .boot-late { opacity: 0; font: 400 14px/1.5 system-ui, sans-serif; color: #48504B; animation: bootIn .24s ease 10s forwards; }
+      .boot-late a { color: #1F4D42; font-weight: 600; }
+      @media (max-width: 767px) {
+        .boot { background: radial-gradient(520px 280px at 90% -20%, rgba(228, 162, 127, .24), rgba(228, 162, 127, 0) 70%), radial-gradient(640px 360px at -6% 120%, rgba(141, 185, 168, .2), rgba(141, 185, 168, 0) 70%), linear-gradient(180deg, #163A31 0%, #0F2A24 100%); animation-delay: 0ms; }
+        .boot-ember { display: block; }
+        .boot-wm { color: #F4F0E8; } .boot-wm b { color: #E4A27F; }
+        .boot-line { display: none; }
+        .boot-late { color: #BCCDC6; } .boot-late a { color: #F4F0E8; }
+      }
+      @keyframes bootIn { to { opacity: 1; } }
+      @keyframes bootSweep { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+      @media (prefers-reduced-motion: reduce) { .boot-line::after { animation: none; width: 100%; opacity: .35; } }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot" role="status" aria-label="MedMind is starting">
+        <div class="boot-in">
+          <span class="boot-ember" aria-hidden="true"></span>
+          <span class="boot-wm">Med<b>Mind</b></span>
+          <span class="boot-line" aria-hidden="true"></span>
+          <span class="boot-late">Taking longer than usual. <a href="">Reload</a></span>
+        </div>
+      </div>
+    </div>
+    <noscript>MedMind needs JavaScript to run.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

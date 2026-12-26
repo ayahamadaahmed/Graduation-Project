@@ -1,0 +1,40 @@
+dist/assets/ibm-plex-mono-latin-400-B6RhGwqP.woff2       14.65 kB
+dist/assets/ibm-plex-mono-latin-500-DCk7SIos.woff2       14.90 kB
+dist/assets/alexandria-latin-ext-CJ9LaFMc.woff2          28.56 kB
+dist/assets/alexandria-latin-9GNYQ01K.woff2              30.14 kB
+dist/assets/ibm-plex-sans-latin-ext-CIII54If.woff2       30.96 kB
+dist/assets/alexandria-arabic-BMWQQIfH.woff2             31.35 kB
+dist/assets/ibm-plex-sans-latin-IvpUvPa2.woff2           45.71 kB
+dist/assets/noto-sans-arabic-arabic-BhzieyvS.woff2      165.96 kB
+dist/assets/index-BIfF82ZU.css                          168.48 kB │ gzip:  32.24 kB
+dist/assets/useCurrentUser-DcyWhkPQ.js                    0.12 kB │ gzip:   0.13 kB
+dist/assets/chevron-left-C3I3aJlq.js                      0.30 kB │ gzip:   0.25 kB
+dist/assets/plus-CWUR80U1.js                              0.32 kB │ gzip:   0.25 kB
+dist/assets/message-square-nkFSVP1E.js                    0.35 kB │ gzip:   0.27 kB
+dist/assets/info-Cs66SwXL.js                              0.37 kB │ gzip:   0.28 kB
+dist/assets/history-DqaqFTzf.js                           0.41 kB │ gzip:   0.30 kB
+dist/assets/calendar-KVSIxrS0.js                          0.43 kB │ gzip:   0.30 kB
+dist/assets/pen-line-DXavL5yQ.js                          0.45 kB │ gzip:   0.33 kB
+dist/assets/printer-C0iqzVrh.js                           0.49 kB │ gzip:   0.33 kB
+dist/assets/trash-2-DlLuuKCz.js                           0.53 kB │ gzip:   0.35 kB
+dist/assets/ApptTable-k-y2GbT6.js                         1.82 kB │ gzip:   0.84 kB
+dist/assets/ApptCards-Blqxn2vi.js                         2.16 kB │ gzip:   1.10 kB
+dist/assets/adminErrors-sZFz7Wau.js                       3.42 kB │ gzip:   1.85 kB
+dist/assets/StaffReport-Dhe5XjAh.js                       3.98 kB │ gzip:   1.88 kB
+dist/assets/TimePicker-CV-NnW7c.js                        5.75 kB │ gzip:   2.37 kB
+dist/assets/FilePreview-suDzqLpp.js                       6.97 kB │ gzip:   2.77 kB
+dist/assets/AnalyticsPages-D3-OASLw.js                    7.57 kB │ gzip:   2.13 kB
+dist/assets/SchedulePage-DUNnCHdB.js                     10.95 kB │ gzip:   4.67 kB
+dist/assets/PatientProfile-Dy2rFSet.js                   12.64 kB │ gzip:   4.77 kB
+dist/assets/RecordPages-BhU51z69.js                      14.42 kB │ gzip:   6.13 kB
+dist/assets/DoctorAIReports-JDdrc-tq.js                  22.44 kB │ gzip:   6.76 kB
+dist/assets/DoctorPages-B_jxW3dm.js                      23.35 kB │ gzip:   8.62 kB
+dist/assets/AdminPages-CYYz0rdE.js                       37.86 kB │ gzip:  12.33 kB
+dist/assets/TeleconsultPages-D1d1jQJi.js                 38.72 kB │ gzip:  12.96 kB
+dist/assets/FindCarePages-COtSnITj.js                    38.79 kB │ gzip:  13.04 kB
+dist/assets/LabPages-eARgtP9m.js                         40.93 kB │ gzip:  13.24 kB
+dist/assets/ProviderPages-CBJxyC6Z.js                    41.99 kB │ gzip:  13.84 kB
+dist/assets/ReceptionPages-CoGdQnKr.js                   46.11 kB │ gzip:  15.14 kB
+dist/assets/PatientPages-BMRkHKX7.js                     60.51 kB │ gzip:  20.73 kB
+dist/assets/index-B4aa-yVw.js                           419.17 kB │ gzip: 132.30 kB
+✓ built in 4.13s

@@ -1,0 +1,305 @@
+--- walkthrough_final.py	2026-12-25 20:04:56.470333700 +0200
++++ walkthrough_final_v2.py	2026-12-25 22:20:27.327776100 +0200
+@@ -1,6 +1,16 @@
+-"""MedMind — FINAL-PHASE end-to-end acceptance walkthrough (headed, paced, recorded).
++"""MedMind — FINAL acceptance walkthrough, v2 (session-stability patch): headed, presentation-paced, recorded.
+ 
+-Final-phase version of walkthrough.py (that file is kept unchanged as the Phase 4 acceptance evidence). Additions:
++Copy of walkthrough_final.py (kept unchanged as the evidence of the previous final run). v2 changes ONLY the
++presentation, never what is checked:
++  * pacing for a viewer: the pointer glides visibly to each control (about 0.6 s), waits about 0.65 s before the
++    click, about 1.3 s after it; typing at about 85 ms per character; pauses on results of 2.2-5 s;
++  * step markers (step_start / step_end) in the event log, so the video editor can choose which checked steps
++    appear in the presentation while every step is still executed and verified here;
++  * captions name the appointment / request references, so connected scenes are recognisable across roles;
++  * staff sign-ins after the first one are marked as cuttable transitions;
++  * P1 also opens the notification centre and verifies the "Your visit is confirmed" notice.
++
++Inherited from walkthrough_final.py (final phase):
+   * a wrong password is refused before the demo sign-in (D-3); the form starts empty (D-2);
+   * an online consultation is requested as well, confirmed by the front desk with its preparation summary;
+   * scene "Visit preparation & arrival": pay-at-facility instructions -> ready; required advance payment declined ->
+@@ -111,14 +121,18 @@
+         S = {}  # values discovered during the run (references, report ids)
+ 
+         # ------------------------------------------------------------------ helpers
++        SLOW = 1.0 if REHEARSE else 1.5   # v2: presentation pacing
++
+         def pause(s):
+-            page.wait_for_timeout(max(40, int(s * 1000 * PACE)))
++            page.wait_for_timeout(max(40, int(s * 1000 * PACE * SLOW)))
+ 
+         def beat():
+             pause(0.65)
+ 
+         def hold(s=1.6, pg=None):
+-            ev('hold_start'); (pg or page).wait_for_timeout(max(40, int(s * 1000 * PACE))); ev('hold_end')
++            # v2: results stay on screen 2.2-5 s in the live run (the 3.4 s D-1 retest hold becomes 5 s, never shorter)
++            d = s * PACE if REHEARSE else max(2.2, min(s * 1.7, 5.0))
++            ev('hold_start'); (pg or page).wait_for_timeout(max(40, int(d * 1000))); ev('hold_end')
+ 
+         class cut:
+             def __enter__(self): ev('cut_start')
+@@ -135,14 +149,17 @@
+                 raise AssertionError(msg)
+ 
+         def chk(cid, area, name, expected, fn):
++            ev('step_start', id=cid)
+             try:
+                 actual = fn()
+                 RESULTS.append(dict(id=cid, area=area, name=name, expected=expected, actual=str(actual or 'as expected'), status='PASS'))
+                 print(f'PASS {cid} {name}', flush=True)
++                ev('step_end', id=cid, status='PASS')
+             except Exception as e:
+                 msg = (str(e).strip().split('\n')[0])[:400]
+                 RESULTS.append(dict(id=cid, area=area, name=name, expected=expected, actual=msg, status='FAIL'))
+                 print(f'FAIL {cid} {name}: {msg}', flush=True)
++                ev('step_end', id=cid, status='FAIL')
+                 try:
+                     page.screenshot(path=os.path.join(SHOTS, f'FAIL_{cid}.png'))
+                     page.keyboard.press('Escape')
+@@ -155,13 +172,25 @@
+             except Exception:
+                 pass
+ 
++        MOUSE = {}
++
+         def glide(loc, pg=None):
++            # v2: an eased, visible pointer movement (about 0.6 s), then a short pause so the target is recognisable
+             pg = pg or page
+             loc.scroll_into_view_if_needed(timeout=8000)
+             b = loc.bounding_box()
+             if b:
+-                pg.mouse.move(b['x'] + b['width'] / 2, b['y'] + b['height'] / 2, steps=max(4, int(14 * PACE)))
+-                pg.wait_for_timeout(max(30, int(220 * PACE)))
++                tx, ty = b['x'] + b['width'] / 2, b['y'] + b['height'] / 2
++                if REHEARSE:
++                    pg.mouse.move(tx, ty); return
++                x0, y0 = MOUSE.get(id(pg), (tx - 160, ty - 90))
++                n = 18
++                for i in range(1, n + 1):
++                    e = (i / n) ** 2 * (3 - 2 * i / n)
++                    pg.mouse.move(x0 + (tx - x0) * e, y0 + (ty - y0) * e)
++                    pg.wait_for_timeout(28)
++                MOUSE[id(pg)] = (tx, ty)
++                pg.wait_for_timeout(650)
+ 
+         def click(loc, pg=None, after=True):
+             pg = pg or page
+@@ -169,7 +198,7 @@
+             glide(loc, pg)
+             loc.click()
+             if after:
+-                pg.wait_for_timeout(max(40, int(650 * PACE)))
++                pg.wait_for_timeout(max(40, int(650 * PACE * (1 if REHEARSE else 2))))
+ 
+         def type_in(loc, text, pg=None, clear=True):
+             pg = pg or page
+@@ -177,15 +206,15 @@
+             click(loc, pg, after=False)
+             if clear:
+                 loc.fill('')
+-            loc.press_sequentially(text, delay=max(5, int(38 * PACE)))
+-            pg.wait_for_timeout(max(40, int(400 * PACE)))
++            loc.press_sequentially(text, delay=max(5, int(38 * PACE)) if REHEARSE else 85)
++            pg.wait_for_timeout(max(40, int(400 * PACE)) if REHEARSE else 900)
+ 
+         def scroll(total, steps=14, pg=None):
+             pg = pg or page
+             for _ in range(steps):
+                 pg.mouse.wheel(0, total / steps)
+-                pg.wait_for_timeout(max(20, int(70 * PACE)))
+-            pg.wait_for_timeout(max(40, int(300 * PACE)))
++                pg.wait_for_timeout(max(20, int(70 * PACE)) if REHEARSE else 120)
++            pg.wait_for_timeout(max(40, int(300 * PACE)) if REHEARSE else 700)
+ 
+         def nav(label, url_part):
+             click(page.locator('.sb-nav').get_by_role('link', name=label, exact=True))
+@@ -213,13 +242,17 @@
+                     page.goto(BASE + '/login')
+                 settle()
+ 
+-        def sign_in(email, home):
++        def sign_in(email, home, show=False):
++            # v2: role switches are marked as a cuttable transition (the chapter card names the role); show=True
++            # keeps a sign-in visible (A8 demonstrates authentication).
++            ev('signin_start', email=email, show=show)
+             if '/login' not in page.url:
+                 page.goto(BASE + '/login'); settle()
+             click(page.locator('.demo-acc', has_text=email))
+             click(page.get_by_role('button', name='Sign in', exact=True), after=False)
+             page.wait_for_url(f'**/{home}', timeout=15000)
+             settle()
++            ev('signin_end', email=email)
+             pause(0.5)
+ 
+         def row(text, wait=6000):
+@@ -390,7 +423,7 @@
+             refused = err.inner_text().splitlines()[-1][:70]   # read before signing in (the notice leaves with the page)
+             hold(1.4)
+             shot('A8_wrong_password_refused')
+-            sign_in('marwan@demo.med', 'patient')
++            sign_in('marwan@demo.med', 'patient', show=True)
+             must('Marwan' in page.locator('.sb-user').inner_text(), 'not signed in as Marwan')
+             return f'logout → /login (empty form); wrong password refused: "{refused}"; demo patient signed in'
+         chk('A8', 'Public', 'Logout, wrong password, login', 'Sign-out returns to an empty sign-in form; a wrong password is refused; the demo account signs in', a8)
+@@ -472,6 +505,7 @@
+             res = page.get_by_test_id('booking-result'); res.wait_for(); pause(0.4)
+             ref = page.get_by_test_id('booking-ref').inner_text().strip()
+             S['ref'] = ref
++            cap(f'Request {ref} sent: status Pending — not confirmed until the front desk confirms it')
+             txt = res.inner_text()
+             must('Not confirmed yet' in txt, 'result does not say "Not confirmed yet"')
+             hold(1.8)
+@@ -729,7 +763,7 @@
+         chk('C1', 'Reception', 'Front-desk dashboard', 'Desk counters and pending requests render', c1)
+ 
+         def c2():
+-            cap('Find the patient’s request and confirm it')
++            cap(f'Front desk: the patient’s request {S.get("ref", "")} is waiting — find it by its reference and confirm it')
+             nav('Appointments & requests', '/reception/requests')
+             type_in(page.get_by_label('Patient name, patient ID, phone or reference'), S['ref'])
+             pause(0.5)
+@@ -745,7 +779,7 @@
+         chk('C2', 'Reception', 'Confirm the patient’s request', 'Request found by reference and confirmed', c2)
+ 
+         def c2b():
+-            cap('Confirm the online request; the desk sees a preparation summary (step states and payment status only)')
++            cap(f'Confirm the online request {S.get("oref", "")}: the desk sees a preparation summary (step states and payment status only)')
+             type_in(page.get_by_label('Patient name, patient ID, phone or reference'), S['oref'])
+             pause(0.5)
+             r = row(S['oref'])
+@@ -801,7 +835,7 @@
+         chk('C5', 'Reception', 'Walk-in registration', 'Walk-in without a profile is booked and appears on the board', c5)
+ 
+         def c6():
+-            cap('AI escalation from the patient: assign, review, resolve with a note')
++            cap(f'Escalation {S.get("esc", "")} from the patient’s assistant chat: assign, review, resolve with a note')
+             nav('AI escalations', '/reception/escalations')
+             r = row(S.get('esc', 'Marwan'), 8000)
+             must(r.count() == 1, f'escalation {S.get("esc")} not listed')
+@@ -848,7 +882,14 @@
+ 
+         def p1():
+             sign_in('marwan@demo.med', 'patient')
+-            cap('After confirmation the patient is asked to prepare for the visit')
++            cap(f'Patient: {S.get("ref", "")} is now confirmed — the patient is asked to prepare for the visit')
++            cap('Notification centre: the front desk’s confirmation arrived (in-app only)')
++            click(page.locator('[data-testid="notification-bell"]:visible').first)
++            panel = page.get_by_test_id('notification-centre'); panel.wait_for()
++            conf = panel.get_by_test_id('nc-item').filter(has_text='Your visit is confirmed')
++            must(conf.count() >= 1, 'no "Your visit is confirmed" notification after the desk confirmed')
++            glide(conf.first); hold(1.8)
++            page.keyboard.press('Escape'); pause(0.5)
+             dash = waitvis(page.get_by_test_id('dash-prepare'))
+             must(dash.count() >= 1, 'no "prepare for your visit" card on the patient home')
+             glide(dash.first); hold(1.3)
+@@ -857,7 +898,7 @@
+             must(card.count() >= 1, 'confirmed in-person visit not under Upcoming')
+             click(card.first.get_by_test_id('appt-prepare'), after=False)
+             page.wait_for_url(f'**/patient/prepare/{S["ref"]}'); settle(); pause(0.5)
+-            cap('In-person visit: the fee is paid at the facility; read the clinic’s instructions')
++            cap(f'{S["ref"]} · in-person: the fee is paid at the facility; read the clinic’s instructions')
+             st0 = readiness()
+             must(page.get_by_test_id('prep-pay').count() == 0, 'online payment offered for a pay-at-facility visit')
+             hold(1.4)
+@@ -866,11 +907,11 @@
+             must(readiness() == 'ready', f'readiness {readiness()} after acknowledging')
+             hold(1.6)
+             shot('P1_in_person_ready')
+-            return f'{S["ref"]}: {st0} → ready; pay at the facility (nothing paid in the app)'
+-        chk('P1', 'Preparation', 'In-person visit preparation (pay at the facility)', 'Mandatory instructions acknowledged → Ready; nothing is paid in the app', p1)
++            return f'{S["ref"]}: confirmation notification shown; {st0} → ready; pay at the facility (nothing paid in the app)'
++        chk('P1', 'Preparation', 'Confirmation notice and in-person visit preparation (pay at the facility)', '"Your visit is confirmed" notification; mandatory instructions acknowledged → Ready; nothing is paid in the app', p1)
+ 
+         def p2():
+-            cap('Online consultation: joining waits for the required advance payment')
++            cap(f'{S.get("oref", "")} · online consultation: joining waits for the required advance payment')
+             nav('Video visits', '/patient/teleconsult')
+             link = page.locator(f'a[href="/patient/teleconsult/room/{S["oref"]}"]')
+             if link.count():
+@@ -944,7 +985,7 @@
+         sign_out()
+         def c4():
+             sign_in('rec1@demo.med', 'reception')
+-            cap(f'Front desk: the patient arrives on the clinic day ({DESK_LABEL}) and is checked in')
++            cap(f'Front desk: the patient arrives for {S.get("ref", "")} on {DESK_LABEL} and is checked in')
+             page.locator('input[aria-label="Day"]').fill(DESK.isoformat()); pause(0.6)
+             r = row(S['ref'])
+             if r.count() == 0:
+@@ -964,7 +1005,7 @@
+ 
+         def d1():
+             sign_in('salma@demo.med', 'doctor')
+-            cap('Doctor home leads with the checked-in patient')
++            cap(f'Doctor: the checked-in patient ({S.get("ref", "")}) leads the worklist')
+             hold(1.5)
+             focus = page.get_by_test_id('doc-focus').inner_text()
+             must('Checked in' in focus, 'focus panel does not lead with the checked-in patient')
+@@ -1042,7 +1083,7 @@
+         chk('D4', 'Doctor', 'AI documentation review', 'Approval needs attestation; release is a separate step', d4)
+ 
+         def d5():
+-            cap('Before the online visit: the patient’s pre-visit answers — no payment details for clinicians')
++            cap(f'Before the online visit {S.get("oref", "")}: the patient’s pre-visit answers — no payment details for clinicians')
+             with cut():
+                 page.goto(BASE + f'/doctor/patients/P-1002?appt={S["oref"]}'); settle(); pause(0.5)
+             dc = waitvis(page.get_by_test_id('doc-prep'))
+@@ -1085,7 +1126,7 @@
+         # front desk completes the checked-in visit (desk-completed in-person lifecycle)
+         sign_out()
+         def d7():
+-            cap('Front desk completes the checked-in in-person visit')
++            cap(f'Front desk completes the checked-in visit {S.get("ref", "")}')
+             sign_in('rec1@demo.med', 'reception')
+             page.locator('input[aria-label="Day"]').fill(DESK.isoformat()); pause(0.6)
+             r = row(S['ref'])
+@@ -1104,7 +1145,7 @@
+ 
+         def e1():
+             sign_in('labdesk@demo.med', 'reception')
+-            cap('Lab front desk: confirm the lab request and check the patient in')
++            cap(f'Lab front desk: confirm the lab request {S.get("labref", "")} and check the patient in')
+             nav('Appointments & requests', '/reception/requests')
+             type_in(page.get_by_label('Patient name, patient ID, phone or reference'), S['labref'])
+             pause(0.4)
+@@ -1324,7 +1365,7 @@
+ 
+         def h1():
+             sign_in('marwan@demo.med', 'patient')
+-            cap('Patient: the booked visit is now Completed, with its full history')
++            cap(f'Patient: {S.get("ref", "")} is now Completed, with its full history')
+             nav('Appointments', '/patient/appointments')
+             click(page.get_by_role('tab', name=re.compile('^Past')))
+             card = waitvis(page.locator('.appt-card', has_text=S['time']).filter(has_text='Salma'))
+@@ -1358,7 +1399,7 @@
+         chk('H3', 'Cross-role', 'Patient sees the released doctor note', 'Note visible after release', h3)
+ 
+         def h4():
+-            cap('Patient: the front-desk request shows Resolved')
++            cap(f'Patient: the front-desk request {S.get("esc", "")} shows Resolved')
+             nav('AI assistant', '/patient/assistant')
+             r = waitvis(page.locator('[data-testid="my-esc-row"]', has_text=S.get('esc', 'ESC'))).first
+             must(r.count() == 1 and 'Resolved' in r.inner_text(), 'escalation not Resolved for the patient')
+@@ -1418,15 +1459,17 @@
+         # Editing plan for make_video.py: 10 scenes; budgets + 10 title cards + intro + summary stay under 5 minutes.
+         json.dump({
+             'budget': {'public': 26, 'patient': 46, 'reception': 26, 'prepare': 44, 'doctor': 33, 'lab': 32, 'provider': 21, 'admin': 17, 'verify': 11, 'phone': 9},
+-            'intro_title': 'MedMind — final acceptance walkthrough',
+-            'intro_sub': 'Final-phase frontend (frozen snapshot) on localhost · six roles and the public website',
++            'version': 'session-stability patch (frozen 2026-12-25 20:13 UTC)',
++            'intro_title': 'MedMind — product walkthrough',
++            'intro_sub': 'Frozen frontend after the session-stability patch, on localhost · six roles and the public website',
+             'intro_small': 'Sample data only · assistant, video visits, payments and notifications are simulated · no backend connected',
+             'summary_lines': ['Request → desk confirms → patient prepares → check-in → doctor note → desk completes → patient sees it',
+                               'Online visit: advance payment declined → retried (simulation) → ready → consent → doctor ends it',
+                               'Lab: desk check-in (preparation never blocks) → specimen → four-eyes review → release',
+                               'Wrong password refused · demo controls stay open (D-1) · role boundaries refused',
+-                              'English and Arabic (RTL), desktop and a 375-px phone'],
+-            'details': 'artifacts/final-acceptance-testing/final-phase/FINAL_ACCEPTANCE_TEST_REPORT.md',
++                              'English and Arabic (RTL), desktop and a 375-px phone',
++                              'Two tabs: signing out in one signs out the other (session patch; tested, not shown)'],
++            'details': 'artifacts/final-acceptance-testing/session-patch/FINAL_ACCEPTANCE_TEST_REPORT.md',
+             'fail_notes': {}
+         }, open(os.path.join(OUT, 'video_meta.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+         p_ = sum(r['status'] == 'PASS' for r in RESULTS)

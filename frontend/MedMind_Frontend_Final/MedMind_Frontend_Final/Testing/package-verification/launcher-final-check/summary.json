@@ -1,0 +1,56 @@
+{
+ "base": "http://localhost:5191",
+ "finished": "2026-12-26T01:01:46",
+ "python": "3.13.3",
+ "all_as_documented": false,
+ "suites": [
+  {
+   "suite": "original",
+   "script": "artifacts/visual-qa/tools/e2e.py",
+   "summary": "=== 20 passed, 0 failed; console errors: 0 ===",
+   "passed_failed": [
+    20,
+    0
+   ],
+   "documented": [
+    20,
+    0
+   ],
+   "matches_documented": true,
+   "explained": "",
+   "seconds": 17,
+   "exit_code": 0,
+   "note": "original visual-QA smoke test (delivery copy)"
+  },
+  {
+   "suite": "e2e_final",
+   "script": "docs/product-experience-implementation/final-phase/evidence/e2e_final.py",
+   "summary": "=== 118 passed, 3 failed (196 s) ===",
+   "passed_failed": [
+    118,
+    3
+   ],
+   "documented": [
+    121,
+    0
+   ],
+   "matches_documented": false,
+   "explained": "3 date-sensitive readiness check(s) report \"attention\": the visit is due within one day, which the app flags by design; on a Friday these pass (README section 3.2)",
+   "seconds": 196,
+   "exit_code": 0,
+   "note": "final-phase scenarios A-L"
+  },
+  {
+   "suite": "repro",
+   "script": "docs/product-experience-implementation/final-phase/session-patch/evidence/repro_cross_tab.py",
+   "summary": "no defect reproduced",
+   "passed_failed": null,
+   "documented": null,
+   "matches_documented": true,
+   "explained": "",
+   "seconds": 18,
+   "exit_code": 0,
+   "note": "cross-tab reproduction S1-S3; passes when no scenario reports DEFECT"
+  }
+ ]
+}

@@ -1,0 +1,775 @@
+{
+  "base": "http://localhost:5191",
+  "date": "2026-12-26",
+  "desk_day": "2026-12-27",
+  "seconds": 196,
+  "passed": 118,
+  "failed": 3,
+  "results": [
+    {
+      "scenario": "G",
+      "ok": true,
+      "check": "a fresh browser (sample data present) is not treated as signed in (D-2)"
+    },
+    {
+      "scenario": "G",
+      "ok": true,
+      "check": "guest on a protected page is sent to sign in with a notice",
+      "info": {
+        "url": "/login"
+      }
+    },
+    {
+      "scenario": "G",
+      "ok": true,
+      "check": "sign-in form starts empty (no pre-filled demo credentials)"
+    },
+    {
+      "scenario": "G",
+      "ok": true,
+      "check": "wrong password is refused (D-3)",
+      "info": {
+        "message": "We couldn't sign you in\nThe e-mail or password is incorrect. Check both and try again, or choose a demo account."
+      }
+    },
+    {
+      "scenario": "G",
+      "ok": true,
+      "check": "unknown account is refused with the same message (no account discovery)"
+    },
+    {
+      "scenario": "G",
+      "ok": true,
+      "check": "correct sign-in returns to the requested page"
+    },
+    {
+      "scenario": "G",
+      "ok": true,
+      "check": "direct navigation right after sign-in keeps the session"
+    },
+    {
+      "scenario": "G",
+      "ok": true,
+      "check": "reload keeps the session"
+    },
+    {
+      "scenario": "G",
+      "ok": true,
+      "check": "remember me on: a new tab is signed in"
+    },
+    {
+      "scenario": "G",
+      "ok": true,
+      "check": "patient cannot open the doctor workspace"
+    },
+    {
+      "scenario": "G",
+      "ok": true,
+      "check": "after sign-out the patient pages need sign-in again"
+    },
+    {
+      "scenario": "G",
+      "ok": true,
+      "check": "after sign-out a new tab is signed out too"
+    },
+    {
+      "scenario": "G",
+      "ok": true,
+      "check": "remember me off: a new tab starts signed out"
+    },
+    {
+      "scenario": "G",
+      "ok": true,
+      "check": "remember me off: the original tab stays signed in across reload"
+    },
+    {
+      "scenario": "G",
+      "ok": true,
+      "check": "registration refuses a password under 10 characters"
+    },
+    {
+      "scenario": "G",
+      "ok": true,
+      "check": "valid registration creates and signs in the demo patient"
+    },
+    {
+      "scenario": "G",
+      "ok": true,
+      "check": "registered account: wrong password refused"
+    },
+    {
+      "scenario": "G",
+      "ok": true,
+      "check": "registered account: its own password signs in"
+    },
+    {
+      "scenario": "G",
+      "ok": true,
+      "check": "patient credentials do not open the platform console",
+      "info": {
+        "url": "/login?portal=admin"
+      }
+    },
+    {
+      "scenario": "G",
+      "ok": true,
+      "check": "G: no page or console errors",
+      "info": {
+        "errors": []
+      }
+    },
+    {
+      "scenario": "E",
+      "ok": true,
+      "check": "visit X confirmed before the settings change",
+      "info": {
+        "ref": "APT-20501"
+      }
+    },
+    {
+      "scenario": "E",
+      "ok": true,
+      "check": "a required advance payment is not offered for in-person visits"
+    },
+    {
+      "scenario": "E",
+      "ok": true,
+      "check": "provider admin saves: no payment, every step off",
+      "info": {
+        "steps": 4
+      }
+    },
+    {
+      "scenario": "E",
+      "ok": true,
+      "check": "review shows the new policy for the new request",
+      "info": {
+        "policy": "none"
+      }
+    },
+    {
+      "scenario": "E",
+      "ok": true,
+      "check": "visit Y confirmed after the settings change",
+      "info": {
+        "ref": "APT-20502"
+      }
+    },
+    {
+      "scenario": "E",
+      "ok": true,
+      "check": "no requirements -> \"Ready · nothing to prepare\""
+    },
+    {
+      "scenario": "E",
+      "ok": true,
+      "check": "nothing to pay for visit Y"
+    },
+    {
+      "scenario": "E",
+      "ok": true,
+      "check": "visit X (confirmed earlier) keeps its preparation steps"
+    },
+    {
+      "scenario": "E",
+      "ok": true,
+      "check": "E: no page or console errors",
+      "info": {
+        "errors": []
+      }
+    },
+    {
+      "scenario": "K",
+      "ok": true,
+      "check": "control: the doctor's own patients are listed (Marwan, Patient A)"
+    },
+    {
+      "scenario": "K",
+      "ok": true,
+      "check": "another doctor's confirmed visit at the same provider (APT-20471, d3) is not on this doctor's schedule or patient list"
+    },
+    {
+      "scenario": "K",
+      "ok": true,
+      "check": "chart of P-1003 (no visit with this doctor) is refused by direct URL"
+    },
+    {
+      "scenario": "K",
+      "ok": true,
+      "check": "report R-5 of P-1003 is refused by direct URL"
+    },
+    {
+      "scenario": "K",
+      "ok": true,
+      "check": "chart of P-1004 (no visit with this doctor) is refused by direct URL"
+    },
+    {
+      "scenario": "K",
+      "ok": true,
+      "check": "report LR-102 of P-1004 is refused by direct URL"
+    },
+    {
+      "scenario": "K",
+      "ok": true,
+      "check": "control: the chart of a patient with a confirmed visit with this doctor opens"
+    },
+    {
+      "scenario": "K",
+      "ok": true,
+      "check": "K: no page or console errors",
+      "info": {
+        "errors": []
+      }
+    },
+    {
+      "scenario": "L",
+      "ok": true,
+      "check": "remember me on: a second tab of the same browser opens signed in",
+      "info": {
+        "tab2": "MM / Marwan Mohamed / Patient"
+      }
+    },
+    {
+      "scenario": "L",
+      "ok": true,
+      "check": "reloading both tabs keeps the valid session"
+    },
+    {
+      "scenario": "L",
+      "ok": true,
+      "check": "a record saved in tab 1 (assistant conversation) appears in the open tab 2",
+      "info": {
+        "before": 0,
+        "after": 1
+      }
+    },
+    {
+      "scenario": "L",
+      "ok": true,
+      "check": "signing out in tab 1 signs out the open tab 2 without a reload",
+      "info": {
+        "tab2": "/login"
+      }
+    },
+    {
+      "scenario": "L",
+      "ok": true,
+      "check": "an unrelated change saved by tab 2 after the sign-out does not bring the session back",
+      "info": {
+        "tab1": "/login"
+      }
+    },
+    {
+      "scenario": "L",
+      "ok": true,
+      "check": "after sign-out, reloads and direct navigation to protected routes go to sign-in in both tabs",
+      "info": {
+        "urls": {
+          "/patient": "/login",
+          "/patient/appointments": "/login",
+          "/patient/record": "/login",
+          "/doctor": "/login",
+          "/reception": "/login",
+          "/lab": "/login",
+          "/provider": "/login"
+        }
+      }
+    },
+    {
+      "scenario": "L",
+      "ok": true,
+      "check": "signing in as another demo account: both tabs show the same single identity",
+      "info": {
+        "tab1": "SH / Dr. Salma Hassan / Doctor",
+        "tab2": "SH / Dr. Salma Hassan / Doctor"
+      }
+    },
+    {
+      "scenario": "L",
+      "ok": true,
+      "check": "the earlier patient identity is gone: tab 2 cannot open the patient workspace"
+    },
+    {
+      "scenario": "L",
+      "ok": true,
+      "check": "signing out in tab 2 signs out the open tab 1 without a reload"
+    },
+    {
+      "scenario": "L",
+      "ok": true,
+      "check": "records saved before the sign-outs are intact after signing in again",
+      "info": {
+        "conversations": 1
+      }
+    },
+    {
+      "scenario": "L",
+      "ok": true,
+      "check": "remember me off: a new tab starts as a guest",
+      "info": {
+        "tab2": "/login"
+      }
+    },
+    {
+      "scenario": "L",
+      "ok": true,
+      "check": "remember me off: the guest tab's saves do not sign the first tab out; its reload keeps the session"
+    },
+    {
+      "scenario": "L",
+      "ok": true,
+      "check": "remember me off: after sign-out, neither tab is signed in after reload"
+    },
+    {
+      "scenario": "L",
+      "ok": true,
+      "check": "L: no page or console errors",
+      "info": {
+        "errors": []
+      }
+    },
+    {
+      "scenario": "A",
+      "ok": true,
+      "check": "in-person request: pay at the facility; \"Not confirmed yet\"",
+      "info": {
+        "ref": "APT-20501",
+        "time": "09:30"
+      }
+    },
+    {
+      "scenario": "B",
+      "ok": true,
+      "check": "online request: required advance payment shown before submitting",
+      "info": {
+        "ref": "APT-20502"
+      }
+    },
+    {
+      "scenario": "D",
+      "ok": true,
+      "check": "second online request created",
+      "info": {
+        "ref": "APT-20503"
+      }
+    },
+    {
+      "scenario": "C",
+      "ok": true,
+      "check": "lab request: price confirmed by the lab, no online payment",
+      "info": {
+        "ref": "APT-20504",
+        "test": "CBC & Hematology"
+      }
+    },
+    {
+      "scenario": "A",
+      "ok": true,
+      "check": "preparation opens only after the desk confirms"
+    },
+    {
+      "scenario": "A",
+      "ok": true,
+      "check": "clinic front desk confirms APT-20501"
+    },
+    {
+      "scenario": "B",
+      "ok": true,
+      "check": "clinic front desk confirms APT-20502"
+    },
+    {
+      "scenario": "D",
+      "ok": true,
+      "check": "clinic front desk confirms APT-20503"
+    },
+    {
+      "scenario": "J",
+      "ok": true,
+      "check": "clinic front desk (pr1) does not see the lab booking (pr4)"
+    },
+    {
+      "scenario": "C",
+      "ok": true,
+      "check": "lab front desk confirms the lab request"
+    },
+    {
+      "scenario": "J",
+      "ok": true,
+      "check": "lab front desk (pr4) does not see the clinic booking (pr1)"
+    },
+    {
+      "scenario": "A",
+      "ok": false,
+      "check": "A starts \"required\" (mandatory instructions)",
+      "info": {
+        "state": "attention"
+      }
+    },
+    {
+      "scenario": "A",
+      "ok": true,
+      "check": "pay at the facility: no online payment button"
+    },
+    {
+      "scenario": "A",
+      "ok": true,
+      "check": "acknowledging without ticking the box is refused"
+    },
+    {
+      "scenario": "A",
+      "ok": true,
+      "check": "instructions acknowledged -> ready",
+      "info": {
+        "state": "ready"
+      }
+    },
+    {
+      "scenario": "B",
+      "ok": true,
+      "check": "joining is blocked until the required payment is done"
+    },
+    {
+      "scenario": "B",
+      "ok": false,
+      "check": "details and form done; required payment still open (partial)",
+      "info": {
+        "state": "attention"
+      }
+    },
+    {
+      "scenario": "F",
+      "ok": true,
+      "check": "upload dialog says the document is shared for this appointment only"
+    },
+    {
+      "scenario": "F",
+      "ok": true,
+      "check": "document shared for the visit is listed on the prepare page"
+    },
+    {
+      "scenario": "B",
+      "ok": true,
+      "check": "simulated payment succeeded and is labelled as a simulation",
+      "info": {
+        "ref": "n) · reference\nSIM-APT-20502-1"
+      }
+    },
+    {
+      "scenario": "B",
+      "ok": true,
+      "check": "readiness: ready after the payment",
+      "info": {
+        "state": "ready"
+      }
+    },
+    {
+      "scenario": "B",
+      "ok": true,
+      "check": "join enabled after the payment"
+    },
+    {
+      "scenario": "B",
+      "ok": true,
+      "check": "recording consent shown as given"
+    },
+    {
+      "scenario": "I",
+      "ok": true,
+      "check": "demo controls still open 3.5 s after opening while the call timer runs (D-1)"
+    },
+    {
+      "scenario": "I",
+      "ok": true,
+      "check": "\"Connection lost\" shows the reconnect overlay"
+    },
+    {
+      "scenario": "I",
+      "ok": true,
+      "check": "Reconnect restores the call; controls stay open"
+    },
+    {
+      "scenario": "I",
+      "ok": true,
+      "check": "controls still open after a chat message and its simulated reply"
+    },
+    {
+      "scenario": "B",
+      "ok": true,
+      "check": "patient leaves the call (the patient does not complete the visit)"
+    },
+    {
+      "scenario": "D",
+      "ok": true,
+      "check": "declined simulated payment: step failed, readiness \"attention\"",
+      "info": {
+        "state": "attention"
+      }
+    },
+    {
+      "scenario": "D",
+      "ok": true,
+      "check": "retry is offered"
+    },
+    {
+      "scenario": "D",
+      "ok": true,
+      "check": "attempt history: one declined, exactly one succeeded (double click did not pay twice)",
+      "info": {
+        "attempts": [
+          "2026-12-25 23:00DeclinedEGP 350",
+          "2026-12-25 23:00SucceededEGP 350SIM-APT-20503-2"
+        ]
+      }
+    },
+    {
+      "scenario": "D",
+      "ok": true,
+      "check": "readiness: ready after the retry",
+      "info": {
+        "state": "ready"
+      }
+    },
+    {
+      "scenario": "H",
+      "ok": true,
+      "check": "reschedule requested; the visit goes back to Pending",
+      "info": {
+        "new_time": "12:30"
+      }
+    },
+    {
+      "scenario": "H",
+      "ok": true,
+      "check": "details: the advance payment stays with the booking"
+    },
+    {
+      "scenario": "C",
+      "ok": true,
+      "check": "lab: price confirmed by the lab, nothing to pay online"
+    },
+    {
+      "scenario": "C",
+      "ok": false,
+      "check": "lab: mandatory instructions first",
+      "info": {
+        "state": "attention"
+      }
+    },
+    {
+      "scenario": "C",
+      "ok": true,
+      "check": "lab: instructions acknowledged -> ready",
+      "info": {
+        "state": "ready"
+      }
+    },
+    {
+      "scenario": "J",
+      "ok": true,
+      "check": "patient cannot open another patient's preparation page"
+    },
+    {
+      "scenario": "F",
+      "ok": true,
+      "check": "front desk sees only that one document was shared"
+    },
+    {
+      "scenario": "J",
+      "ok": true,
+      "check": "front desk does not see the form answers"
+    },
+    {
+      "scenario": "B",
+      "ok": true,
+      "check": "front desk sees the payment summary",
+      "info": {
+        "summary": "Visit preparation | Ready for the visit | Confirm your contact details | · Done · Required | Short pre-visit form | · Done · Required | Read the visit instructions | · To do "
+      }
+    },
+    {
+      "scenario": "A",
+      "ok": true,
+      "check": "desk checks the patient in on the clinic day (Sun 27 Dec)",
+      "info": {
+        "badge": "Checked In"
+      }
+    },
+    {
+      "scenario": "H",
+      "ok": true,
+      "check": "front desk confirms the new time"
+    },
+    {
+      "scenario": "B",
+      "ok": true,
+      "check": "doctor sees the patient's pre-visit answers"
+    },
+    {
+      "scenario": "J",
+      "ok": true,
+      "check": "doctor sees no payment information"
+    },
+    {
+      "scenario": "F",
+      "ok": true,
+      "check": "doctor sees the document shared for this visit"
+    },
+    {
+      "scenario": "F",
+      "ok": true,
+      "check": "treating doctor opens the shared document"
+    },
+    {
+      "scenario": "B",
+      "ok": true,
+      "check": "doctor sees consent given, read-only",
+      "info": {
+        "status": "Patient consent:\ngiven · only the patient can change it."
+      }
+    },
+    {
+      "scenario": "J",
+      "ok": true,
+      "check": "doctor room shows no payment details"
+    },
+    {
+      "scenario": "B",
+      "ok": true,
+      "check": "doctor ends the online consultation"
+    },
+    {
+      "scenario": "A",
+      "ok": true,
+      "check": "desk completes the in-person visit",
+      "info": {
+        "badge": "Completed"
+      }
+    },
+    {
+      "scenario": "F",
+      "ok": true,
+      "check": "provider admin sees the shared document as metadata only",
+      "info": {
+        "rid": "R-6"
+      }
+    },
+    {
+      "scenario": "J",
+      "ok": true,
+      "check": "provider admin cannot open another organisation's patient"
+    },
+    {
+      "scenario": "C",
+      "ok": true,
+      "check": "lab desk sees the preparation as ready",
+      "info": {
+        "state": "ready"
+      }
+    },
+    {
+      "scenario": "C",
+      "ok": true,
+      "check": "lab desk checks the patient in",
+      "info": {
+        "badge": "Checked In"
+      }
+    },
+    {
+      "scenario": "C",
+      "ok": true,
+      "check": "specimen recorded; booking awaits results"
+    },
+    {
+      "scenario": "C",
+      "ok": true,
+      "check": "the author cannot approve their own result (four-eyes)",
+      "info": {
+        "review": "LR-103"
+      }
+    },
+    {
+      "scenario": "C",
+      "ok": true,
+      "check": "a second lab staff member approves and releases the result"
+    },
+    {
+      "scenario": "C",
+      "ok": true,
+      "check": "the released lab result reaches the patient",
+      "info": {
+        "before": 0,
+        "after": 1
+      }
+    },
+    {
+      "scenario": "A",
+      "ok": true,
+      "check": "patient sees APT-20501 as Completed"
+    },
+    {
+      "scenario": "B",
+      "ok": true,
+      "check": "patient sees APT-20502 as Completed"
+    },
+    {
+      "scenario": "H",
+      "ok": true,
+      "check": "after re-confirmation: still ready, payment kept, nothing to pay again",
+      "info": {
+        "state": "ready"
+      }
+    },
+    {
+      "scenario": "H",
+      "ok": true,
+      "check": "no new payment attempt after the reschedule",
+      "info": {
+        "attempts": 2
+      }
+    },
+    {
+      "scenario": "H",
+      "ok": true,
+      "check": "patient cancels the paid visit"
+    },
+    {
+      "scenario": "H",
+      "ok": true,
+      "check": "closed: payment kept in history, no automatic refund"
+    },
+    {
+      "scenario": "H",
+      "ok": true,
+      "check": "cancellation added no payment attempt",
+      "info": {
+        "attempts": 2
+      }
+    },
+    {
+      "scenario": "H",
+      "ok": true,
+      "check": "details: no-automatic-refund note"
+    },
+    {
+      "scenario": "J",
+      "ok": true,
+      "check": "platform admin pages show no payment references or patient documents",
+      "info": {
+        "pages": []
+      }
+    },
+    {
+      "scenario": "J",
+      "ok": true,
+      "check": "platform admin cannot open a patient's preparation page"
+    },
+    {
+      "scenario": "MAIN",
+      "ok": true,
+      "check": "MAIN: no page or console errors",
+      "info": {
+        "errors": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,1306 @@
+{
+ "base": "http://localhost:5182",
+ "sections": [
+  "A",
+  "B",
+  "H",
+  "N",
+  "Q",
+  "S",
+  "T"
+ ],
+ "run": {
+  "tc": "APT-20472",
+  "sweep": [
+   {
+    "screen": "home",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "login",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "register",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "patient-home",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "assistant",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "book",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "video-visits",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "doctor-home",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "desk",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "lab-home",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "provider-home",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "admin-home",
+    "w": 1440,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "home",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "login",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "register",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "patient-home",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "assistant",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "book",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "video-visits",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "doctor-home",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "desk",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "lab-home",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "provider-home",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "admin-home",
+    "w": 1440,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "home",
+    "w": 1280,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "login",
+    "w": 1280,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "register",
+    "w": 1280,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "patient-home",
+    "w": 1280,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "assistant",
+    "w": 1280,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "book",
+    "w": 1280,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "video-visits",
+    "w": 1280,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "doctor-home",
+    "w": 1280,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "desk",
+    "w": 1280,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "lab-home",
+    "w": 1280,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "provider-home",
+    "w": 1280,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "admin-home",
+    "w": 1280,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "home",
+    "w": 1280,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "login",
+    "w": 1280,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "register",
+    "w": 1280,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "patient-home",
+    "w": 1280,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "assistant",
+    "w": 1280,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "book",
+    "w": 1280,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "video-visits",
+    "w": 1280,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "doctor-home",
+    "w": 1280,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "desk",
+    "w": 1280,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "lab-home",
+    "w": 1280,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "provider-home",
+    "w": 1280,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "admin-home",
+    "w": 1280,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "home",
+    "w": 1024,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "login",
+    "w": 1024,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "register",
+    "w": 1024,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "patient-home",
+    "w": 1024,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "assistant",
+    "w": 1024,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "book",
+    "w": 1024,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "video-visits",
+    "w": 1024,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "doctor-home",
+    "w": 1024,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "desk",
+    "w": 1024,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "lab-home",
+    "w": 1024,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "provider-home",
+    "w": 1024,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "admin-home",
+    "w": 1024,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "home",
+    "w": 1024,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "login",
+    "w": 1024,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "register",
+    "w": 1024,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "patient-home",
+    "w": 1024,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "assistant",
+    "w": 1024,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "book",
+    "w": 1024,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "video-visits",
+    "w": 1024,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "doctor-home",
+    "w": 1024,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "desk",
+    "w": 1024,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "lab-home",
+    "w": 1024,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "provider-home",
+    "w": 1024,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "admin-home",
+    "w": 1024,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "home",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "login",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "register",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "patient-home",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "assistant",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "book",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "video-visits",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "doctor-home",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "desk",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "lab-home",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "provider-home",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "admin-home",
+    "w": 768,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "home",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "login",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "register",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "patient-home",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "assistant",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "book",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "video-visits",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "doctor-home",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "desk",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "lab-home",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "provider-home",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "admin-home",
+    "w": 768,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "home",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "login",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "register",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "patient-home",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "assistant",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "book",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "video-visits",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "doctor-home",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "desk",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "lab-home",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "provider-home",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "admin-home",
+    "w": 390,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "home",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "login",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "register",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "patient-home",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "assistant",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "book",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "video-visits",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "doctor-home",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "desk",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "lab-home",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "provider-home",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "admin-home",
+    "w": 390,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "home",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "login",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "register",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "patient-home",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "assistant",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "book",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "video-visits",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "doctor-home",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "desk",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "lab-home",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "provider-home",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "admin-home",
+    "w": 360,
+    "lang": "en",
+    "overflow": 0,
+    "dir": "ltr"
+   },
+   {
+    "screen": "home",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "login",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "register",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "patient-home",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "assistant",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "book",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "video-visits",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "doctor-home",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "desk",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "lab-home",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "provider-home",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   },
+   {
+    "screen": "admin-home",
+    "w": 360,
+    "lang": "ar",
+    "overflow": 0,
+    "dir": "rtl"
+   }
+  ]
+ },
+ "passed": 20,
+ "failed": 0,
+ "results": [
+  {
+   "name": "H1 · homepage guest search shows only the public sample directory and books through sign-in",
+   "ok": true,
+   "detail": "4 sample results; booking goes to /login"
+  },
+  {
+   "name": "H2 · homepage journey is interactive and the page switches to Arabic RTL",
+   "ok": true,
+   "detail": "journey interactive; EN/AR toggle"
+  },
+  {
+   "name": "H3 · homepage makes no unsupported claims and hard-codes no emergency number",
+   "ok": true,
+   "detail": "no compliance claims, no statistics, no hard-coded emergency number"
+  },
+  {
+   "name": "H4 · auth refinement is visual only: labels, sign-in and registration unchanged",
+   "ok": true,
+   "detail": "labels and registration unchanged; decorative scene only"
+  },
+  {
+   "name": "N1 · in-app notifications: role-scoped, read/unread, persisted read state, no duplicates, no delivery claims",
+   "ok": true,
+   "detail": "4 unread → 0; 4 items stable across reload"
+  },
+  {
+   "name": "N2 · every staff role has a scoped notification centre (or a clear empty state) without clinical values",
+   "ok": true,
+   "detail": {
+    "reception": 2,
+    "doctor": 1,
+    "lab": 5,
+    "provider": 0,
+    "admin": 0
+   }
+  },
+  {
+   "name": "N3 · patient phone navigation has a central Ask tab and keeps account access; staff keep Me",
+   "ok": true,
+   "detail": "centre Ask tab for patients; staff keep Me"
+  },
+  {
+   "name": "B1 · booking takes on morning / afternoon / evening light from the selected slot; selection rules unchanged",
+   "ok": true,
+   "detail": {
+    "morning": "ok",
+    "afternoon": "ok",
+    "evening": "ok"
+   }
+  },
+  {
+   "name": "B2 · reduced motion: the day-part light only cross-fades briefly and the sun/moon does not travel",
+   "ok": true,
+   "detail": {
+    "layerProp": "opacity",
+    "layerDur": "0.12s",
+    "bodyDur": "0s"
+   }
+  },
+  {
+   "name": "A1 · assistant history: create, restore, persist, delete, clear (with confirmation) and reset",
+   "ok": true,
+   "detail": "create, restore, reload, delete, clear, reset"
+  },
+  {
+   "name": "A2 · conversations are stored under the signed-in patient only and never show another patient’s history",
+   "ok": true,
+   "detail": "stored under P-1002; other patient untouched"
+  },
+  {
+   "name": "A3 · the home “Ask MedMind” card hands a starter question to the assistant once",
+   "ok": true,
+   "detail": "starter question sent once, address cleaned"
+  },
+  {
+   "name": "A4 · emergency wording shows guidance, never enters the front-desk queue and hard-codes no number",
+   "ok": true,
+   "detail": "alert shown, no queue item, no number"
+  },
+  {
+   "name": "S1 · splash: phones only, skippable, short for returning users, still under reduced motion, never on the web",
+   "ok": true,
+   "detail": {
+    "skip": "ok",
+    "returning": "ends ≤1.6 s",
+    "reduced": "still",
+    "web": "none"
+   }
+  },
+  {
+   "name": "T1 · patient consultation: before / during / after, simulated failure states, leaving never completes the visit",
+   "ok": true,
+   "detail": "APT-20472: status stays Confirmed"
+  },
+  {
+   "name": "T2 · doctor sees consent read-only and can leave without completing (completion stays its own control)",
+   "ok": true,
+   "detail": "consent read-only; leave keeps the visit open"
+  },
+  {
+   "name": "T3 · on phones the call is a full-screen dialog over the navigation",
+   "ok": true,
+   "detail": "full-screen dialog at 390"
+  },
+  {
+   "name": "Q1 · keyboard: homepage search reachable; notification centre opens and returns focus",
+   "ok": true,
+   "detail": "search reachable; bell opens with Enter, Escape returns focus"
+  },
+  {
+   "name": "Q2 · reduced motion stops decorative animation (homepage floats, embers)",
+   "ok": true,
+   "detail": "5 animated elements still"
+  },
+  {
+   "name": "Q3 · 12 screens × 6 widths × EN/AR: no horizontal overflow, correct direction, no crash",
+   "ok": true,
+   "detail": "144 captures at 1440/1280/1024/768/390/360 in EN and AR, no overflow, dir correct"
+  }
+ ],
+ "console_errors_total": 0,
+ "console_errors_unexpected": [],
+ "screenshots": [
+  "home-search__en__1440.png",
+  "home__ar__1440.png",
+  "notifications__patient__en__1440.png",
+  "nav-ask-tab__patient__en__390.png",
+  "booking-morning__en__1440.png",
+  "booking-afternoon__en__1440.png",
+  "booking-evening__en__1440.png",
+  "assistant-history__en__1440.png",
+  "consult-lost__patient__en__1440.png",
+  "consult-call__patient__en__390.png",
+  "home__en__1440.png",
+  "login__en__1440.png",
+  "register__en__1440.png",
+  "patient-home__en__1440.png",
+  "assistant__en__1440.png",
+  "book__en__1440.png",
+  "video-visits__en__1440.png",
+  "doctor-home__en__1440.png",
+  "desk__en__1440.png",
+  "lab-home__en__1440.png",
+  "provider-home__en__1440.png",
+  "admin-home__en__1440.png",
+  "home__ar__1440.png",
+  "login__ar__1440.png",
+  "register__ar__1440.png",
+  "patient-home__ar__1440.png",
+  "assistant__ar__1440.png",
+  "book__ar__1440.png",
+  "video-visits__ar__1440.png",
+  "doctor-home__ar__1440.png",
+  "desk__ar__1440.png",
+  "lab-home__ar__1440.png",
+  "provider-home__ar__1440.png",
+  "admin-home__ar__1440.png",
+  "home__en__1280.png",
+  "login__en__1280.png",
+  "register__en__1280.png",
+  "patient-home__en__1280.png",
+  "assistant__en__1280.png",
+  "book__en__1280.png",
+  "video-visits__en__1280.png",
+  "doctor-home__en__1280.png",
+  "desk__en__1280.png",
+  "lab-home__en__1280.png",
+  "provider-home__en__1280.png",
+  "admin-home__en__1280.png",
+  "home__ar__1280.png",
+  "login__ar__1280.png",
+  "register__ar__1280.png",
+  "patient-home__ar__1280.png",
+  "assistant__ar__1280.png",
+  "book__ar__1280.png",
+  "video-visits__ar__1280.png",
+  "doctor-home__ar__1280.png",
+  "desk__ar__1280.png",
+  "lab-home__ar__1280.png",
+  "provider-home__ar__1280.png",
+  "admin-home__ar__1280.png",
+  "home__en__1024.png",
+  "login__en__1024.png",
+  "register__en__1024.png",
+  "patient-home__en__1024.png",
+  "assistant__en__1024.png",
+  "book__en__1024.png",
+  "video-visits__en__1024.png",
+  "doctor-home__en__1024.png",
+  "desk__en__1024.png",
+  "lab-home__en__1024.png",
+  "provider-home__en__1024.png",
+  "admin-home__en__1024.png",
+  "home__ar__1024.png",
+  "login__ar__1024.png",
+  "register__ar__1024.png",
+  "patient-home__ar__1024.png",
+  "assistant__ar__1024.png",
+  "book__ar__1024.png",
+  "video-visits__ar__1024.png",
+  "doctor-home__ar__1024.png",
+  "desk__ar__1024.png",
+  "lab-home__ar__1024.png",
+  "provider-home__ar__1024.png",
+  "admin-home__ar__1024.png",
+  "home__en__768.png",
+  "login__en__768.png",
+  "register__en__768.png",
+  "patient-home__en__768.png",
+  "assistant__en__768.png",
+  "book__en__768.png",
+  "video-visits__en__768.png",
+  "doctor-home__en__768.png",
+  "desk__en__768.png",
+  "lab-home__en__768.png",
+  "provider-home__en__768.png",
+  "admin-home__en__768.png",
+  "home__ar__768.png",
+  "login__ar__768.png",
+  "register__ar__768.png",
+  "patient-home__ar__768.png",
+  "assistant__ar__768.png",
+  "book__ar__768.png",
+  "video-visits__ar__768.png",
+  "doctor-home__ar__768.png",
+  "desk__ar__768.png",
+  "lab-home__ar__768.png",
+  "provider-home__ar__768.png",
+  "admin-home__ar__768.png",
+  "home__en__390.png",
+  "login__en__390.png",
+  "register__en__390.png",
+  "patient-home__en__390.png",
+  "assistant__en__390.png",
+  "book__en__390.png",
+  "video-visits__en__390.png",
+  "doctor-home__en__390.png",
+  "desk__en__390.png",
+  "lab-home__en__390.png",
+  "provider-home__en__390.png",
+  "admin-home__en__390.png",
+  "home__ar__390.png",
+  "login__ar__390.png",
+  "register__ar__390.png",
+  "patient-home__ar__390.png",
+  "assistant__ar__390.png",
+  "book__ar__390.png",
+  "video-visits__ar__390.png",
+  "doctor-home__ar__390.png",
+  "desk__ar__390.png",
+  "lab-home__ar__390.png",
+  "provider-home__ar__390.png",
+  "admin-home__ar__390.png",
+  "home__en__360.png",
+  "login__en__360.png",
+  "register__en__360.png",
+  "patient-home__en__360.png",
+  "assistant__en__360.png",
+  "book__en__360.png",
+  "video-visits__en__360.png",
+  "doctor-home__en__360.png",
+  "desk__en__360.png",
+  "lab-home__en__360.png",
+  "provider-home__en__360.png",
+  "admin-home__en__360.png",
+  "home__ar__360.png",
+  "login__ar__360.png",
+  "register__ar__360.png",
+  "patient-home__ar__360.png",
+  "assistant__ar__360.png",
+  "book__ar__360.png",
+  "video-visits__ar__360.png",
+  "doctor-home__ar__360.png",
+  "desk__ar__360.png",
+  "lab-home__ar__360.png",
+  "provider-home__ar__360.png",
+  "admin-home__ar__360.png"
+ ]
+}

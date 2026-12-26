@@ -1,0 +1,3 @@
+helper  src\components\patient\PatientProfile.jsx:93  R  (inside PatientProfile)  · called as a function
+helper  src\pages\admin\AdminPages.jsx:165  F  (inside AdminProviderNew)  · called as a function
+93 files checked · 0 component(s) declared inside another component and rendered as an element · 2 render helper(s)

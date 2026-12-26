@@ -1,0 +1,25 @@
+PASS  1 · P-20 (updated): picker → valid slot → Continue opens Review with the same doctor, day and time
+PASS  2 · reception dashboard counters equal the shared demo state (desk day + pending on all dates)
+PASS  3 · pending requests on different dates are listed together in the request queue without browsing days
+PASS  4/21 · reception sees only its own provider’s requests (list, URL and board)
+PASS  5/20 · a patient booking reaches the front desk, is confirmed there; the desk never sees the visit note
+PASS  6 · the patient sees the confirmation in their appointments
+FAIL  7/21 · the correct doctor sees the confirmed visit; another doctor of the same provider does not 
+       'another doctor sees the visit context'
+PASS  9 · reschedule requires a reason, offers only valid free slots and keeps the confirmed status
+PASS  10 · the rescheduled time is reflected in the patient and doctor portals
+PASS  12 · check-in only for a confirmed in-person visit on the desk day; board shows Checked In
+PASS  13 · the doctor worklist leads with checked-in patients and offers the note action
+PASS  17 · clinical note keeps the patient and encounter context (opened from the visit, no re-search)
+PASS  14 · completion follows the demo workflow: desk completes the checked-in visit; doctor ends own video visit
+PASS  15 · the completed visit appears in the patient’s past visits with its full history
+PASS  8/11 · cancellation needs a reason, leaves every active list; a cancelled request cannot be confirmed
+PASS  16 · schedule: blocking a day with visits is refused (visits kept); blocking a free day removes it from booking
+PASS  18 · AI draft reachable from its encounter; approval still needs attestation; patient cannot see it
+PASS  19 · 2A escalation: Open → Assigned → Resolved reaches the patient; resolving changes no appointment
+PASS  D · walk-in without a profile gets its own WI- number (never the demo patient); doctor schedule handles it
+PASS  22 · all six portals open for their demo roles; reception cannot open the doctor portal
+PASS  23/24 · changed desk and doctor screens at 390 px in English and Arabic: no overflow, RTL
+PASS  24 · changed desk and doctor screens at 1440 px in Arabic: no overflow, RTL
+
+=== 21 passed, 1 failed; console errors: 0 total, 0 unexpected ===

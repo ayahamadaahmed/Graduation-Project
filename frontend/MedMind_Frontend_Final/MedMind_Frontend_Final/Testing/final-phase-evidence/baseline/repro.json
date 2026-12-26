@@ -1,0 +1,27 @@
+{
+  "base": "http://localhost:5175",
+  "when": "2026-12-25 17:47:32",
+  "results": [
+    {
+      "id": "D-2",
+      "title": "Fresh browser opens /patient",
+      "expected_correct_behaviour": "redirect to /login, no session",
+      "actual": "url=/patient storedUser=marwan@demo.med",
+      "defect_reproduced": true
+    },
+    {
+      "id": "D-3",
+      "title": "Known account + wrong password",
+      "expected_correct_behaviour": "sign-in refused",
+      "actual": "url after submit=/doctor",
+      "defect_reproduced": true
+    },
+    {
+      "id": "D-1",
+      "title": "In-call demo controls stay open",
+      "expected_correct_behaviour": "open after 2.5 s of call timer updates",
+      "actual": "open right after click=True, after 2.5 s=False",
+      "defect_reproduced": true
+    }
+  ]
+}

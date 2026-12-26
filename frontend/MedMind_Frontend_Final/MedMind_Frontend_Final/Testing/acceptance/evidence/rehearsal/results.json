@@ -1,0 +1,450 @@
+[
+ {
+  "id": "A1",
+  "area": "Public",
+  "name": "Homepage sections and footer render",
+  "expected": "Hero, sections and footer render without errors",
+  "actual": "all sections render; footer with 7 links: /patient/find-care, /patient/book, /patient/teleconsult, /login, /patient/record, /patient/reports, /patient/assistant",
+  "status": "PASS"
+ },
+ {
+  "id": "A2",
+  "area": "Public",
+  "name": "Header section links scroll to their sections",
+  "expected": "Each header link targets an existing section",
+  "actual": "4 header links; \"How it works\" scrolls to #how",
+  "status": "PASS"
+ },
+ {
+  "id": "A3",
+  "area": "Public",
+  "name": "Search counts and Show more",
+  "expected": "Total matches vs displayed results; Show more reveals the rest",
+  "actual": "Cardiology: showing 4 of 10, after \"Show more\" 10",
+  "status": "PASS"
+ },
+ {
+  "id": "A4",
+  "area": "Public",
+  "name": "Search by doctor name",
+  "expected": "Provider found and the matched doctor is shown",
+  "actual": "1 match in the sample directory",
+  "status": "PASS"
+ },
+ {
+  "id": "A5",
+  "area": "Public",
+  "name": "Arabic / English switch",
+  "expected": "Page switches to Arabic RTL and back",
+  "actual": "Arabic hero: مواعيدك ونتائجك الطبية، في مكان واحد · back to English",
+  "status": "PASS"
+ },
+ {
+  "id": "A6",
+  "area": "Public",
+  "name": "Public search hands booking to authentication",
+  "expected": "Book on a result opens sign-in",
+  "actual": "Sign in to book → provider booking page → guard → /login (guest is not signed in)",
+  "status": "PASS"
+ },
+ {
+  "id": "A7",
+  "area": "Public",
+  "name": "Demo self-registration",
+  "expected": "Validation on empty form; valid fictional data creates and signs in a demo patient",
+  "actual": "8 validation errors on empty submit; registered and signed in as \"ND\"",
+  "status": "PASS"
+ },
+ {
+  "id": "A8",
+  "area": "Public",
+  "name": "Logout, wrong password, login",
+  "expected": "Sign-out returns to an empty sign-in form; a wrong password is refused; the demo account signs in",
+  "actual": "logout → /login (empty form); wrong password refused: \"The e-mail or password is incorrect. Check both and try again, or choo\"; demo patient signed in",
+  "status": "PASS"
+ },
+ {
+  "id": "B1",
+  "area": "Patient",
+  "name": "Patient dashboard",
+  "expected": "Dashboard renders the patient’s next steps",
+  "actual": "Patient",
+  "status": "PASS"
+ },
+ {
+  "id": "B2",
+  "area": "Patient",
+  "name": "Find care → facility → doctor",
+  "expected": "Search finds the doctor; facility page; doctor opens booking",
+  "actual": "/patient/book?provider=pr1&doctor=d1",
+  "status": "PASS"
+ },
+ {
+  "id": "B3",
+  "area": "Patient",
+  "name": "Visit type, date and time with day-part atmosphere",
+  "expected": "Morning/afternoon/evening slots change the light; a free slot can be chosen",
+  "actual": "Sun 27 Dec; day parts {'morning': 'morning', 'afternoon': 'afternoon', 'evening': 'evening'}; chosen 17:30",
+  "status": "PASS"
+ },
+ {
+  "id": "B4",
+  "area": "Patient",
+  "name": "Submit appointment request",
+  "expected": "One request is created with Pending / not confirmed status and a reference",
+  "actual": "APT-20501 · \"Not confirmed yet\" · 17:30 on Sun 27 Dec",
+  "status": "PASS"
+ },
+ {
+  "id": "B4b",
+  "area": "Patient",
+  "name": "Online consultation request",
+  "expected": "Review shows the provider’s required advance payment; the request is Pending with next steps",
+  "actual": "APT-20502 · online 09:00 on Mon 28 Dec · review showed \"advance payment required\"; Pending",
+  "status": "PASS"
+ },
+ {
+  "id": "B5",
+  "area": "Patient",
+  "name": "Request visible with Pending status",
+  "expected": "Request appears under Requests as Pending",
+  "actual": "APT-20501 listed under Requests as Pending",
+  "status": "PASS"
+ },
+ {
+  "id": "B6",
+  "area": "Patient",
+  "name": "Cancellation and reschedule safeguards",
+  "expected": "Cancel requires a reason; reschedule dialog validates the new time",
+  "actual": "cancel: reason required → kept; reschedule to the same time (10:30) refused",
+  "status": "PASS"
+ },
+ {
+  "id": "B7",
+  "area": "Patient",
+  "name": "Lab test request",
+  "expected": "Test-first booking (no doctor) is saved as a Pending request",
+  "actual": "CBC & Hematology · APT-20503 · 07:00 on Sun 27 Dec · Pending",
+  "status": "PASS"
+ },
+ {
+  "id": "B8",
+  "area": "Patient",
+  "name": "Medical record and released reports",
+  "expected": "Record tabs render; a released report opens",
+  "actual": "record tabs ['Overview', 'Medical History', 'Allergies', 'Medications', 'Appointments & Encounters', 'Clinical Notes', 'Laboratory Reports', 'Radiology & Imaging', 'AI Clinical Notes (SOAP)']; opened \"Complete Blood Count (CBC)\"",
+  "status": "PASS"
+ },
+ {
+  "id": "B9",
+  "area": "Patient",
+  "name": "Upload a synthetic report",
+  "expected": "File is saved once as the patient’s own unverified document",
+  "actual": "listed as \"Not reviewed yet\" (patient upload, unverified)",
+  "status": "PASS"
+ },
+ {
+  "id": "B10",
+  "area": "Patient",
+  "name": "Notification centre",
+  "expected": "Panel lists in-app notifications and closes",
+  "actual": "4 notifications; panel closes with Escape",
+  "status": "PASS"
+ },
+ {
+  "id": "B11",
+  "area": "Patient",
+  "name": "Assistant answers appointment, results and find-care questions",
+  "expected": "Simulated replies from the shared demo data, with actions",
+  "actual": "next-visit reply: \"Your next requested appointment (pending — the front desk has not conf…\"; results reply: \"Here is what your released report \"Complete Blood Count (CBC…\"; actions offered: ['Ask the front desk']",
+  "status": "PASS"
+ },
+ {
+  "id": "B12",
+  "area": "Patient",
+  "name": "Assistant escalation to the front desk",
+  "expected": "A front-desk request is created and shown as Open",
+  "actual": "request ESC-01003 Open",
+  "status": "PASS"
+ },
+ {
+  "id": "B13",
+  "area": "Patient",
+  "name": "Conversation history",
+  "expected": "Conversations are saved and can be restored",
+  "actual": "0 saved conversation(s); restore works",
+  "status": "PASS"
+ },
+ {
+  "id": "C1",
+  "area": "Reception",
+  "name": "Front-desk dashboard",
+  "expected": "Desk counters and pending requests render",
+  "actual": "Pending requests (all dates) 2 Confirmed · not arrived 2 Checked in · waiting 1 Completed 0 Walk-ins 0",
+  "status": "PASS"
+ },
+ {
+  "id": "C2",
+  "area": "Reception",
+  "name": "Confirm the patient’s request",
+  "expected": "Request found by reference and confirmed",
+  "actual": "Marwan Mohamed · APT-20501 confirmed. The patient now sees it as Confirmed. Dismiss",
+  "status": "PASS"
+ },
+ {
+  "id": "C2b",
+  "area": "Reception",
+  "name": "Confirm the online request; preparation summary",
+  "expected": "Confirmed; the desk sees step states and payment status only",
+  "actual": "APT-20502 confirmed; desk summary \"required\", payment \"Not paid in advance\"; no form answers shown",
+  "status": "PASS"
+ },
+ {
+  "id": "C3",
+  "area": "Reception",
+  "name": "Patient search",
+  "expected": "Search by patient name lists the patient’s bookings",
+  "actual": "3 rows for \"Marwan\"",
+  "status": "PASS"
+ },
+ {
+  "id": "C5",
+  "area": "Reception",
+  "name": "Walk-in registration",
+  "expected": "Walk-in without a profile is booked and appears on the board",
+  "actual": "walk-in booked at 09:30",
+  "status": "PASS"
+ },
+ {
+  "id": "C6",
+  "area": "Reception",
+  "name": "Handle the assistant escalation",
+  "expected": "Escalation assigned and resolved with a note",
+  "actual": "Open → Assigned → Resolved (with a note)",
+  "status": "PASS"
+ },
+ {
+  "id": "C7",
+  "area": "Reception",
+  "name": "Reception cannot open doctor workspace",
+  "expected": "Access is refused",
+  "actual": "refused: \"This workspace isn’t available to your account\"",
+  "status": "PASS"
+ },
+ {
+  "id": "P1",
+  "area": "Preparation",
+  "name": "Confirmation notice and in-person visit preparation (pay at the facility)",
+  "expected": "\"Your visit is confirmed\" notification; mandatory instructions acknowledged → Ready; nothing is paid in the app",
+  "actual": "APT-20501: confirmation notification shown; required → ready; pay at the facility (nothing paid in the app)",
+  "status": "PASS"
+ },
+ {
+  "id": "P2",
+  "area": "Preparation",
+  "name": "Online consultation: required advance payment (simulated)",
+  "expected": "Join blocked until paid; declined attempt → attention; retry → Ready; no card fields",
+  "actual": "APT-20502: join blocked → details + form (partial) → declined (attention) → retry succeeded → ready · SIM-APT-20502-2",
+  "status": "PASS"
+ },
+ {
+  "id": "B14",
+  "area": "Patient",
+  "name": "Video visit: consent states and demo controls at human pace (D-1 retest)",
+  "expected": "Consent pending → declined → given; controls stay open; leaving never completes the visit",
+  "actual": "consent ['pending', 'declined', 'given']; controls stayed open for 3.4 s and through lost/reconnect; left without completing",
+  "status": "PASS"
+ },
+ {
+  "id": "C4",
+  "area": "Reception",
+  "name": "Check-in",
+  "expected": "Confirmed in-person visit on the desk day becomes Checked In",
+  "actual": "board badge: Checked In",
+  "status": "PASS"
+ },
+ {
+  "id": "D1",
+  "area": "Doctor",
+  "name": "Doctor worklist",
+  "expected": "Checked-in patient is first; doctor cannot complete an in-person visit",
+  "actual": "focus: Checked in · waiting · 09:00 · Morning; no in-person \"Complete\" for the doctor",
+  "status": "PASS"
+ },
+ {
+  "id": "D2",
+  "area": "Doctor",
+  "name": "Doctor schedule",
+  "expected": "Schedule renders including the walk-in",
+  "actual": "schedule renders (week and day view)",
+  "status": "PASS"
+ },
+ {
+  "id": "D3",
+  "area": "Doctor",
+  "name": "Clinical note for the visit",
+  "expected": "Note saved in visit context; released; no longer editable",
+  "actual": "note saved for the encounter, released, locked",
+  "status": "PASS"
+ },
+ {
+  "id": "D4",
+  "area": "Doctor",
+  "name": "AI documentation review",
+  "expected": "Approval needs attestation; release is a separate step",
+  "actual": "0 attestations → approved (hidden) → released",
+  "status": "PASS"
+ },
+ {
+  "id": "D5",
+  "area": "Doctor",
+  "name": "Doctor: pre-visit information and video visit",
+  "expected": "Pre-visit answers without payment; consent read-only; the doctor ends the prepared online visit",
+  "actual": "pre-visit answers shown without payment; consent read-only (\"Patient consent:\ngiven · only the patient can chan\"); APT-20502 ended by the doctor",
+  "status": "PASS"
+ },
+ {
+  "id": "D6",
+  "area": "Doctor",
+  "name": "Doctor cannot open admin console",
+  "expected": "Access refused",
+  "actual": "refused",
+  "status": "PASS"
+ },
+ {
+  "id": "D7",
+  "area": "Reception",
+  "name": "Desk completes the in-person visit",
+  "expected": "Checked In → Completed",
+  "actual": "Checked In → Completed by the desk",
+  "status": "PASS"
+ },
+ {
+  "id": "E1",
+  "area": "Laboratory",
+  "name": "Lab desk confirms and checks in (preparation never blocks)",
+  "expected": "Lab request confirmed; unprepared patient still checked in",
+  "actual": "confirmed; preparation \"required\" (patient not prepared) — checked in anyway, as required",
+  "status": "PASS"
+ },
+ {
+  "id": "E2",
+  "area": "Laboratory",
+  "name": "Specimen collection",
+  "expected": "Validation; specimen recorded without changing the appointment",
+  "actual": "barcode/type required; specimen recorded ACC-2026-0001",
+  "status": "PASS"
+ },
+ {
+  "id": "E3",
+  "area": "Laboratory",
+  "name": "Result entry and submission",
+  "expected": "Draft saved and submitted; the author cannot approve",
+  "actual": "LR-103 Under Review; the author cannot approve (four-eyes)",
+  "status": "PASS"
+ },
+ {
+  "id": "E4",
+  "area": "Laboratory",
+  "name": "Independent review and release",
+  "expected": "Second person approves and releases",
+  "actual": "Reviewed by a different person → Released",
+  "status": "PASS"
+ },
+ {
+  "id": "F1",
+  "area": "Provider admin",
+  "name": "Provider admin pages",
+  "expected": "Overview and management pages render",
+  "actual": "total line \"6\"; analytics, appointments, patients, doctors render",
+  "status": "PASS"
+ },
+ {
+  "id": "F2",
+  "area": "Provider admin",
+  "name": "Branch management",
+  "expected": "In-use branch protected; new branch added",
+  "actual": "refusal: \"This branch is in use: 4 upcoming booking(s) and 2 doctor(s). Move or \"; new branch listed",
+  "status": "PASS"
+ },
+ {
+  "id": "F4",
+  "area": "Provider admin",
+  "name": "Visit preparation settings",
+  "expected": "Per-visit-type payment policy and steps; required advance only for online consultations",
+  "actual": "In-person: policies ['at-facility', 'optional-advance', 'price-pending', 'none']; Online: required advance payment selected",
+  "status": "PASS"
+ },
+ {
+  "id": "F3",
+  "area": "Provider admin",
+  "name": "Provider admin boundaries",
+  "expected": "Metadata only for reports; platform console refused",
+  "actual": "metadata only; /admin refused",
+  "status": "PASS"
+ },
+ {
+  "id": "G1",
+  "area": "Platform admin",
+  "name": "Platform admin pages",
+  "expected": "All console pages render",
+  "actual": "overview, providers, users, roles, analytics, audit log render",
+  "status": "PASS"
+ },
+ {
+  "id": "G2",
+  "area": "Platform admin",
+  "name": "User suspension and reactivation",
+  "expected": "Reason required; status changes and is reversible",
+  "actual": "reason required → Suspended (reason shown) → Active",
+  "status": "PASS"
+ },
+ {
+  "id": "G3",
+  "area": "Platform admin",
+  "name": "Platform admin cannot read medical records",
+  "expected": "Chart route refused",
+  "actual": "chart route refused; audit log shown",
+  "status": "PASS"
+ },
+ {
+  "id": "H1",
+  "area": "Cross-role",
+  "name": "Patient sees both completed visits",
+  "expected": "In-person (desk-completed) and online (doctor-ended) visits are Completed for the patient",
+  "actual": "APT-20501 (in-person) Completed; APT-20502 (online) Completed",
+  "status": "PASS"
+ },
+ {
+  "id": "H2",
+  "area": "Cross-role",
+  "name": "Patient sees the released lab result",
+  "expected": "Released result visible to the right patient",
+  "actual": "LR-103 visible with 13.4 g/dL",
+  "status": "PASS"
+ },
+ {
+  "id": "H3",
+  "area": "Cross-role",
+  "name": "Patient sees the released doctor note",
+  "expected": "Note visible after release",
+  "actual": "released note visible",
+  "status": "PASS"
+ },
+ {
+  "id": "H4",
+  "area": "Cross-role",
+  "name": "Patient sees the resolved escalation",
+  "expected": "Status updates for the patient",
+  "actual": "Resolved",
+  "status": "PASS"
+ },
+ {
+  "id": "I1",
+  "area": "Phone / Arabic",
+  "name": "Phone layout in Arabic",
+  "expected": "RTL, central Ask tab, assistant usable, no horizontal overflow",
+  "actual": "RTL homepage, Arabic patient home, 5-tab bar, Arabic assistant reply, overflow 0px",
+  "status": "PASS"
+ }
+]

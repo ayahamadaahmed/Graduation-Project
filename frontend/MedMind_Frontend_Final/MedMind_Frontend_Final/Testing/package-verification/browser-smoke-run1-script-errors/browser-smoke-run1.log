@@ -1,0 +1,19 @@
+PASS P1 Homepage loads with styles and self-hosted fonts - title "MedMind"; fonts loaded ['Alexandria', 'IBM Plex Mono', 'IBM Plex Sans', 'Noto Sans Arabic']; --forest-700 #1F4D42; 5 style sheets
+PASS P2 Guest opening a protected page is sent to sign-in - /login
+FAIL P3 Patient sign-in with a demo card; reload keeps the session - TimeoutError: Page.wait_for_url: Timeout 15000ms exceeded.
+=========================== logs ===========================
+waiting for navigation to "**/patient" until "load"
+============================================================
+FAIL P4 Patient books an in-person visit (request submitted, listed) - AssertionError: APT-20501 not listed in My appointments
+PASS P5 Assistant answers a question (simulated) - simulated reply: "Your next requested appointment (pending — the front desk has not confirmed it yet): 27 De"
+PASS P6 Arabic: right-to-left layout and Arabic font - dir=rtl, fonts ['Alexandria', 'IBM Plex Mono', 'IBM Plex Sans', 'Noto Sans Arabic']; switched back to English
+PASS P7 Sign-out - sign-out returns to /login; /patient then requires sign-in
+PASS S1 Front desk dashboard - /reception dashboard "Front desk"; the patient request APT-20501 is waiting in Requests
+PASS S2 Doctor dashboard - /doctor dashboard "Next clinic day"
+PASS S3 Laboratory dashboard - /lab dashboard "Lab"
+PASS S4 Provider admin dashboard - /provider dashboard "Overview"
+PASS S5 Platform admin dashboard - /admin dashboard "Overview"
+PASS M1 Phone viewport (390 px) - 390 x 844: no horizontal overflow on the homepage or the patient home
+PASS B1 Production build (vite preview): render, fonts, deep link, sign-in - FAIL B1 Production build (vite preview): render, fonts, deep link, sign-in - UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 134: character maps to <undefined>
+PASS N1 1174 responses; failed 0; HTTP>=400 0; console errors 0; page errors 0; woff2 fonts served [('alexandria-arabic.woff2', 200), ('alexandria-latin-9GNYQ01K.woff2', 304), ('alexandria-latin.woff2', 304), ('ibm-plex-mono-latin-400-B6RhGwqP.woff2', 304), ('ibm-plex-mono-latin-400.woff2', 304), ('ibm-plex-mono-latin-500-DCk7SIos.woff2', 304), ('ibm-plex-mono-latin-500.woff2', 304), ('ibm-plex-sans-latin-IvpUvPa2.woff2', 304), ('ibm-plex-sans-latin.woff2', 304), ('noto-sans-arabic-arabic-BhzieyvS.woff2', 304), ('noto-sans-arabic-arabic.woff2', 304)]
+=== 13 passed, 3 failed of 16

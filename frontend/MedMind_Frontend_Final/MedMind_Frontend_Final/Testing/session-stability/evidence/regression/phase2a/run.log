@@ -1,0 +1,18 @@
+PASS  1 · assistant renders greeting, report, medication, booking, appointments, discovery, fallback and escalation replies without a crash
+PASS  3 · report reply repeats the record values exactly and draws no clinical conclusion
+PASS  2 · an assistant action button navigates to its screen
+PASS  1b · demo attachment gets an honest "not uploaded or read" note
+PASS  5 · emergency input shows guidance, no number, no escalation, says it is not triage
+PASS  6/8 · patient creates one front-desk request (triple click → 1 record), sees ref and Open status
+PASS  6 · request appears in the reception queue and dashboard of the same facility; detail has no clinical data
+PASS  7 · Open → Assigned → Resolved at reception is reflected on the patient side; resolve needs a note
+PASS  9 · a request sent to another provider is not visible to this reception; patients see only their own
+PASS  8b · demo reset (cleared storage) restores the seed queue
+PASS  10 · approval needs 4 section checks + attestation, nothing pre-filled; approved draft is locked
+PASS  10b · rejection needs a reason; rejected draft shows a banner and cannot be approved
+PASS  11 · controlled render error shows a recovery screen (portal and app level, EN/AR) and recovery works
+PASS  12 · all six portals open for their demo roles
+PASS  13 · changed screens at 390 px: no overflow, RTL in Arabic, Arabic assistant reply
+PASS  13b · Arabic desktop renders of the assistant and reception queue, no overflow
+
+=== 16 passed, 0 failed; console errors: 16 total, 0 unexpected ===

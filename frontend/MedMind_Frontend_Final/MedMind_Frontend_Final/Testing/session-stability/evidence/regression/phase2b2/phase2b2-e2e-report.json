@@ -1,0 +1,371 @@
+{
+ "base": "http://localhost:5182",
+ "run": {
+  "today": "2026-12-25",
+  "deskDay": "2026-12-27",
+  "R": {
+   "id": "APT-20501",
+   "kind": "doctor",
+   "patientId": "P-1002",
+   "patientName": "Marwan Mohamed",
+   "patientPhone": "+20 100 000 0002",
+   "providerId": "pr1",
+   "branch": "Maadi Main Branch",
+   "doctorId": "d1",
+   "specialty": "Dermatology",
+   "serviceName": null,
+   "visit": "In-person",
+   "date": "2026-12-27",
+   "time": "11:00",
+   "symptoms": "zz-visit-note-2b2 itchy rash",
+   "status": "Confirmed",
+   "source": "patient-app",
+   "requestedAt": "2026-12-25T20:16:21.778Z",
+   "encounter": "#ENC-1101",
+   "teleconsultRoom": null,
+   "history": [
+    {
+     "status": "Pending",
+     "at": "2026-12-25T20:16:21.778Z",
+     "by": "Patient",
+     "note": "Requested in the patient app"
+    },
+    {
+     "status": "Confirmed",
+     "at": "2026-12-25T20:16:23.274Z",
+     "by": "Reception 01 (Dalia Nabil)",
+     "role": "reception",
+     "note": "Confirmed by the front desk"
+    },
+    {
+     "status": "Confirmed",
+     "at": "2026-12-25T20:16:30.011Z",
+     "by": "Reception 01 (Dalia Nabil)",
+     "role": "reception",
+     "note": "Rescheduled by the front desk from 2026-12-27 10:00 · Patient asked for the clinic day"
+    }
+   ],
+   "rescheduledFrom": {
+    "date": "2026-12-27",
+    "time": "10:00",
+    "status": "Confirmed"
+   }
+  },
+  "online": {
+   "id": "APT-20472",
+   "patientId": "P-1002",
+   "patientName": "Marwan Mohamed",
+   "providerId": "pr1",
+   "doctorId": "d1",
+   "date": "2026-12-27",
+   "time": "10:30",
+   "visit": "Online",
+   "specialty": "Dermatology",
+   "branch": "Maadi Main Branch",
+   "status": "Confirmed",
+   "symptoms": "Follow-up on topical steroid response for atopic eczema.",
+   "encounter": "#ENC-1022",
+   "teleconsultRoom": "room-medmind-tele-20472",
+   "recordingConsent": "Accepted",
+   "recordingStatus": "Ready"
+  },
+  "R2": {
+   "id": "APT-20502",
+   "kind": "doctor",
+   "patientId": "P-1002",
+   "patientName": "Marwan Mohamed",
+   "patientPhone": "+20 100 000 0002",
+   "providerId": "pr1",
+   "branch": "Maadi Main Branch",
+   "doctorId": "d1",
+   "specialty": "Dermatology",
+   "serviceName": null,
+   "visit": "In-person",
+   "date": "2026-12-27",
+   "time": "10:00",
+   "symptoms": "",
+   "status": "Cancelled",
+   "source": "patient-app",
+   "requestedAt": "2026-12-25T20:16:45.139Z",
+   "encounter": "#ENC-1102",
+   "teleconsultRoom": null,
+   "history": [
+    {
+     "status": "Pending",
+     "at": "2026-12-25T20:16:45.139Z",
+     "by": "Patient",
+     "note": "Requested in the patient app"
+    },
+    {
+     "status": "Cancelled",
+     "at": "2026-12-25T20:16:47.073Z",
+     "by": "Reception 01 (Dalia Nabil)",
+     "role": "reception",
+     "note": "Cancelled by the front desk · Doctor unavailable"
+    }
+   ],
+   "cancelReason": "doctor-unavailable",
+   "cancelNote": "",
+   "cancelledBy": "front-desk"
+  }
+ },
+ "passed": 21,
+ "failed": 1,
+ "results": [
+  {
+   "name": "1 · P-20 (updated): picker → valid slot → Continue opens Review with the same doctor, day and time",
+   "ok": true,
+   "detail": {
+    "time": "09:30",
+    "day": "27 Dec"
+   }
+  },
+  {
+   "name": "2 · reception dashboard counters equal the shared demo state (desk day + pending on all dates)",
+   "ok": true,
+   "detail": {
+    "Pending requests (all dates)": 2,
+    "Confirmed · not arrived": 2,
+    "Checked in · waiting": 1,
+    "Completed": 0,
+    "Walk-ins": 0
+   }
+  },
+  {
+   "name": "3 · pending requests on different dates are listed together in the request queue without browsing days",
+   "ok": true,
+   "detail": {
+    "pending": [
+     "APT-E2E-NEAR",
+     "APT-E2E-FAR"
+    ],
+    "dates": [
+     "2026-12-27",
+     "2027-01-03"
+    ]
+   }
+  },
+  {
+   "name": "4/21 · reception sees only its own provider’s requests (list, URL and board)",
+   "ok": true,
+   "detail": {
+    "hidden": "APT-E2E-PR2",
+    "provider": "pr2"
+   }
+  },
+  {
+   "name": "5/20 · a patient booking reaches the front desk, is confirmed there; the desk never sees the visit note",
+   "ok": true,
+   "detail": {
+    "id": "APT-20501",
+    "date": "2026-12-27",
+    "time": "10:00"
+   }
+  },
+  {
+   "name": "6 · the patient sees the confirmation in their appointments",
+   "ok": true,
+   "detail": "Confirmed"
+  },
+  {
+   "name": "7/21 · the correct doctor sees the confirmed visit; another doctor of the same provider does not",
+   "ok": false,
+   "detail": "another doctor sees the visit context"
+  },
+  {
+   "name": "9 · reschedule requires a reason, offers only valid free slots and keeps the confirmed status",
+   "ok": true,
+   "detail": {
+    "from": "2026-12-27 10:00",
+    "to": "2026-12-27 11:00",
+    "status": "Confirmed"
+   }
+  },
+  {
+   "name": "10 · the rescheduled time is reflected in the patient and doctor portals",
+   "ok": true,
+   "detail": {
+    "time": "11:00"
+   }
+  },
+  {
+   "name": "12 · check-in only for a confirmed in-person visit on the desk day; board shows Checked In",
+   "ok": true,
+   "detail": {
+    "status": "Checked In",
+    "futureDayHasNoCheckIn": false
+   }
+  },
+  {
+   "name": "13 · the doctor worklist leads with checked-in patients and offers the note action",
+   "ok": true,
+   "detail": {
+    "checkedIn": [
+     "APT-20470",
+     "APT-20501"
+    ]
+   }
+  },
+  {
+   "name": "17 · clinical note keeps the patient and encounter context (opened from the visit, no re-search)",
+   "ok": true,
+   "detail": {
+    "encounter": "#ENC-1101",
+    "options": [
+     "Select an encounter",
+     "#ENC-0975 (09 Dec 2026 - Online · Completed)",
+     "#ENC-1101 (27 Dec 2026 - In-person · Checked In)"
+    ]
+   }
+  },
+  {
+   "name": "14 · completion follows the demo workflow: desk completes the checked-in visit; doctor ends own video visit",
+   "ok": true,
+   "detail": {
+    "inPerson": {
+     "status": "Completed",
+     "at": "2026-12-25T20:16:39.607Z",
+     "by": "Reception 01 (Dalia Nabil)",
+     "role": "reception",
+     "note": "Visit completed (recorded at the front desk)"
+    },
+    "online": "APT-20472"
+   }
+  },
+  {
+   "name": "15 · the completed visit appears in the patient’s past visits with its full history",
+   "ok": true,
+   "detail": [
+    "Pending · front desk to confirm · 2026-12-25 20:16 · Patient — Requested in the patient app",
+    "Confirmed · 2026-12-25 20:16 · Reception 01 (Dalia Nabil) — Confirmed by the front desk",
+    "Confirmed · 2026-12-25 20:16 · Reception 01 (Dalia Nabil) — Rescheduled by the front desk from 2026-12-27 10:00 · Patient asked for the clinic day",
+    "Checked in · 2026-12-25 20:16 · Reception 01 (Dalia Nabil) — Patient arrived · checked in at the front desk",
+    "Completed · 2026-12-25 20:16 · Reception 01 (Dalia Nabil) — Visit completed (recorded at the front desk)"
+   ]
+  },
+  {
+   "name": "8/11 · cancellation needs a reason, leaves every active list; a cancelled request cannot be confirmed",
+   "ok": true,
+   "detail": {
+    "id": "APT-20502",
+    "reason": "doctor-unavailable"
+   }
+  },
+  {
+   "name": "16 · schedule: blocking a day with visits is refused (visits kept); blocking a free day removes it from booking",
+   "ok": true,
+   "detail": {
+    "refused": "2026-12-27",
+    "blockedAndReleased": "2026-12-28"
+   }
+  },
+  {
+   "name": "18 · AI draft reachable from its encounter; approval still needs attestation; patient cannot see it",
+   "ok": true,
+   "detail": "draft linked; attestation still required; hidden from patient"
+  },
+  {
+   "name": "19 · 2A escalation: Open → Assigned → Resolved reaches the patient; resolving changes no appointment",
+   "ok": true,
+   "detail": {
+    "ref": "ESC-01003"
+   }
+  },
+  {
+   "name": "D · walk-in without a profile gets its own WI- number (never the demo patient); doctor schedule handles it",
+   "ok": true,
+   "detail": {
+    "id": "APT-20501",
+    "patientId": "WI-0001"
+   }
+  },
+  {
+   "name": "22 · all six portals open for their demo roles; reception cannot open the doctor portal",
+   "ok": true,
+   "detail": {
+    "patient": "Marwan",
+    "doctor": "Next clinic day",
+    "reception": "Front desk",
+    "provider": "Overview",
+    "lab": "Lab",
+    "admin": "Overview"
+   }
+  },
+  {
+   "name": "23/24 · changed desk and doctor screens at 390 px in English and Arabic: no overflow, RTL",
+   "ok": true,
+   "detail": {
+    "en": {
+     "reception": 0,
+     "reception-requests": 0,
+     "reception-escalations": 0,
+     "doctor-today": 0,
+     "doctor-schedule": 0,
+     "doctor-chart": 0,
+     "doctor-patients": 0
+    },
+    "ar": {
+     "reception": 0,
+     "reception-requests": 0,
+     "reception-escalations": 0,
+     "doctor-today": 0,
+     "doctor-schedule": 0,
+     "doctor-chart": 0,
+     "doctor-patients": 0
+    }
+   }
+  },
+  {
+   "name": "24 · changed desk and doctor screens at 1440 px in Arabic: no overflow, RTL",
+   "ok": true,
+   "detail": {
+    "reception": 0,
+    "reception-requests": 0,
+    "reception-escalations": 0,
+    "doctor-today": 0,
+    "doctor-schedule": 0,
+    "doctor-chart": 0,
+    "doctor-patients": 0
+   }
+  }
+ ],
+ "console_errors_total": 0,
+ "console_errors_unexpected": [],
+ "screenshots": [
+  "reception-dashboard__en__1440.png",
+  "reception-requests__pending__en__1440.png",
+  "reception-request-details__en__1440.png",
+  "reception-requests__confirmed-toast__en__1440.png",
+  "patient-appointment__confirmed__en__1440.png",
+  "reception-reschedule__en__1440.png",
+  "reception-board__checked-in__en__1440.png",
+  "doctor-today__checked-in__en__1440.png",
+  "doctor-chart__note-saved__en__1440.png",
+  "patient-appointments__past__en__1440.png",
+  "reception-cancel__en__1440.png",
+  "doctor-schedule__blocked__en__1440.png",
+  "doctor-schedule__day__en__1440.png",
+  "reception-escalation__bookings__en__1440.png",
+  "reception__en__390.png",
+  "reception-requests__en__390.png",
+  "reception-escalations__en__390.png",
+  "doctor-today__en__390.png",
+  "doctor-schedule__en__390.png",
+  "doctor-chart__en__390.png",
+  "doctor-patients__en__390.png",
+  "reception__ar__390.png",
+  "reception-requests__ar__390.png",
+  "reception-escalations__ar__390.png",
+  "doctor-today__ar__390.png",
+  "doctor-schedule__ar__390.png",
+  "doctor-chart__ar__390.png",
+  "doctor-patients__ar__390.png",
+  "reception__ar__1440.png",
+  "reception-requests__ar__1440.png",
+  "reception-escalations__ar__1440.png",
+  "doctor-today__ar__1440.png",
+  "doctor-schedule__ar__1440.png",
+  "doctor-chart__ar__1440.png",
+  "doctor-patients__ar__1440.png"
+ ]
+}

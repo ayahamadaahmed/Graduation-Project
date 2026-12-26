@@ -1,0 +1,36 @@
+--- final-phase/acceptance_extra_final.py
++++ session-patch/acceptance_extra_final.py
+@@ -298,6 +298,33 @@
+         c.close(); return f'bar bottom {round(bar["y"] + bar["height"])} ≤ tab bar top {round(tab["y"])}; Continue clickable'
+     chk('X16', 'Arabic / responsive', 'Phone booking bar sits above the tab bar (live viewport)', 'Continue visible and clickable, not covered', x16)
+ 
++    # ---------------------------------------------------------------- session stability patch (added 2026-12-25)
++    def x17():
++        # Two tabs of one browser profile (one context): sign in once with "Remember me", open a second tab,
++        # sign out in the first, then make an ordinary saved change (the language) in the second tab.
++        c = br.new_context(viewport={'width': 1280, 'height': 800}); t1 = c.new_page(); t2 = c.new_page()
++        go(t1, '/login')
++        d = t1.locator('details.disclosure')
++        if d.count() and not d.first.evaluate('e => e.open'):
++            d.first.locator('summary').click(); t1.wait_for_timeout(200)
++        t1.locator('.demo-acc', has_text='marwan@demo.med').first.click()
++        rm = t1.get_by_label('Remember me on this browser')
++        if rm.count() and not rm.is_checked(): rm.click()
++        t1.locator('form button[type=submit]').first.click(); t1.wait_for_url('**/patient', timeout=15000); settle(t1)
++        go(t2, '/patient')
++        must('/patient' in t2.url and t2.locator('.sb-user:visible').count(), f'second tab not signed in: {t2.url.replace(BASE, "")}')
++        t1.locator('.sb-user').first.click(); t1.wait_for_timeout(150)
++        t1.get_by_role('menu').get_by_role('button', name='Sign out').click(); t1.wait_for_url('**/login', timeout=8000)
++        t2.wait_for_url('**/login*', timeout=6000)          # the open tab follows by itself (no reload)
++        t2.screenshot(path=os.path.join(OUT, 'two_tabs_tab2_after_sign_out_in_tab1.png'))
++        t2.get_by_role('button', name='العربية').first.click(); t2.wait_for_timeout(500)
++        t2.get_by_role('button', name='English').first.click(); t2.wait_for_timeout(500)
++        go(t1, '/patient'); go(t2, '/patient/appointments')
++        must('/login' in t1.url and '/login' in t2.url, f'session came back: tab1 {t1.url.replace(BASE, "")}, tab2 {t2.url.replace(BASE, "")}')
++        c.close(); return 'tab 2 moved to sign-in when tab 1 signed out; after a saved change in tab 2 both tabs still go to sign-in'
++    chk('X17', 'Session', 'Two tabs: signing out in one signs out the other; a later change cannot restore the session',
++        'Tab 2 goes to sign-in by itself; protected pages stay closed in both tabs', x17)
++
+     br.close()
+ 
+ json.dump(RES, open(os.path.join(OUT, 'extra_results.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

@@ -1,0 +1,22 @@
+PASS  Sign-in validates e-mail and shows the ST-09-error banner
+PASS  Password visibility toggle is a pressed-state button
+PASS  Forgot password: staff guidance, patient validation, Esc closes
+PASS  Demo account fills the form and signs in to the provider console
+PASS  A-01 period control switches the window
+PASS  Provider sidebar reaches every section and marks it active
+PASS  Add branch dialog adds a branch card
+PASS  Language switch flips dir=rtl, Arabic nav labels, and back
+PASS  Role guard shows the 403 pattern for another portal
+PASS  PA-01: paging, search and whole-row navigation to PA-03
+PASS  PA-03: suspend requires a reason; activate restores Active
+PASS  PA-02 create provider validates, creates and opens the detail
+PASS  Front desk: check in updates the chip; cancel confirm names the patient
+PASS  Lab: result table renders; queue opens a review
+PASS  Doctor: next patient opens the chart; note form validates
+PASS  Patient: cancel asks for confirmation; no ratings in Find care
+PASS  P-11: provider tabs switch; a doctor card opens booking for that doctor
+PASS  P-20: picker lands on a day with free slots; picking a slot enables Continue; Continue opens Review with the same doctor, day and time
+PASS  Register: typing keeps focus (no remount per keystroke)
+PASS  390 px: tab bar + Me sheet navigate; no horizontal overflow
+
+=== 20 passed, 0 failed; console errors: 0 ===

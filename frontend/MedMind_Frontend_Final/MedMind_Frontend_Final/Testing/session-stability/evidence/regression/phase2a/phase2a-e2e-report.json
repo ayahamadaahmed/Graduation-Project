@@ -1,0 +1,240 @@
+{
+ "base": "http://localhost:5182",
+ "passed": 16,
+ "failed": 0,
+ "results": [
+  {
+   "name": "1 · assistant renders greeting, report, medication, booking, appointments, discovery, fallback and escalation replies without a crash",
+   "ok": true,
+   "detail": {
+    "hello": {
+     "text": "Hello. In this demo I can repeat what your released reports say (without interpreting them), list your upcoming appointments, help you find care, start a bookin",
+     "links": 0,
+     "escalate": 0
+    },
+    "What does my latest CBC report say?": {
+     "text": "Here is what your released report \"Complete Blood Count (CBC)\" (24 Dec 2026) states:\n• Hemoglobin: 14.2 g/dL (range printed on the report: 13.0 - 17.5)\n• White ",
+     "links": 1,
+     "escalate": 0
+    },
+    "What medications are in my record?": {
+     "text": "Medications listed in your demo record: Hydrocortisone 1% Topical (BD), Cetirizine 10mg (Nocte), Vitamin D3 2000 IU (Daily).\nRecorded allergies: Penicillin (Mod",
+     "links": 1,
+     "escalate": 0
+    },
+    "Book an appointment": {
+     "text": "You can choose a provider, doctor, visit type and time in the booking flow. In this release a booking request made in the app is handed to the provider's front ",
+     "links": 2,
+     "escalate": 0
+    },
+    "show my appointments": {
+     "text": "Your next appointment in the demo record: 27 Dec 2026 at 10:30 with Dr. Salma Hassan (Online). You have 2 upcoming in total: 2 confirmed, 0 pending front-desk c",
+     "links": 1,
+     "escalate": 0
+    },
+    "find a doctor in Giza": {
+     "text": "The demo directory lists 22 sample providers, 6 of them in Giza. You can filter them by governorate, specialty and facility type in Find care. These are sample ",
+     "links": 1,
+     "escalate": 0
+    },
+    "what is the weather": {
+     "text": "I'm not sure I can help with that in this demo. I can repeat what a released report says, show your appointments, help you find care or start a booking request.",
+     "links": 0,
+     "escalate": 1
+    },
+    "Ask the front desk for help": {
+     "text": "I can add a request to the provider's front-desk queue so a staff member can follow up. In this demo the request is saved in the demo queue only — no message, c",
+     "links": 0,
+     "escalate": 1
+    }
+   }
+  },
+  {
+   "name": "3 · report reply repeats the record values exactly and draws no clinical conclusion",
+   "ok": true,
+   "detail": {
+    "values_read_back": [
+     "14.2",
+     "6.8",
+     "265",
+     "4.9",
+     "42.5"
+    ]
+   }
+  },
+  {
+   "name": "2 · an assistant action button navigates to its screen",
+   "ok": true,
+   "detail": "http://localhost:5182/patient/book"
+  },
+  {
+   "name": "1b · demo attachment gets an honest \"not uploaded or read\" note",
+   "ok": true,
+   "detail": "attachment note shown"
+  },
+  {
+   "name": "5 · emergency input shows guidance, no number, no escalation, says it is not triage",
+   "ok": true,
+   "detail": "Possible emergency\nNot a triage service\nThis assistant is a demo. It can't assess symptoms and it isn't an emergency or triage service.\n\nIf this might be an emergency, call your local emergency number"
+  },
+  {
+   "name": "6/8 · patient creates one front-desk request (triple click → 1 record), sees ref and Open status",
+   "ok": true,
+   "detail": {
+    "ref": "ESC-01003",
+    "tenant": "pr1",
+    "fields": [
+     "assignee",
+     "channel",
+     "createdAt",
+     "history",
+     "id",
+     "lang",
+     "note",
+     "patientId",
+     "patientName",
+     "providerName",
+     "ref",
+     "resolution",
+     "status",
+     "tenantId",
+     "topic",
+     "updatedAt"
+    ]
+   }
+  },
+  {
+   "name": "6 · request appears in the reception queue and dashboard of the same facility; detail has no clinical data",
+   "ok": true,
+   "detail": "visible on queue and dashboard; detail shows note only"
+  },
+  {
+   "name": "7 · Open → Assigned → Resolved at reception is reflected on the patient side; resolve needs a note",
+   "ok": true,
+   "detail": [
+    "Open",
+    "Assigned",
+    "Resolved"
+   ]
+  },
+  {
+   "name": "9 · a request sent to another provider is not visible to this reception; patients see only their own",
+   "ok": true,
+   "detail": {
+    "pr2_ref": "ESC-01003",
+    "pr1_rows_visible": 2
+   }
+  },
+  {
+   "name": "8b · demo reset (cleared storage) restores the seed queue",
+   "ok": true,
+   "detail": "demo reset restores the seed queue"
+  },
+  {
+   "name": "10 · approval needs 4 section checks + attestation, nothing pre-filled; approved draft is locked",
+   "ok": true,
+   "detail": {
+    "history": [
+     {
+      "status": "Approved",
+      "at": "2026-12-25T20:14:12.280Z",
+      "by": "Dr. Salma Hassan",
+      "version": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "10b · rejection needs a reason; rejected draft shows a banner and cannot be approved",
+   "ok": true,
+   "detail": [
+    {
+     "status": "Rejected",
+     "at": "2026-12-25T20:14:15.179Z",
+     "by": "Dr. Salma Hassan",
+     "version": 1,
+     "note": "Sections do not match the consultation."
+    }
+   ]
+  },
+  {
+   "name": "11 · controlled render error shows a recovery screen (portal and app level, EN/AR) and recovery works",
+   "ok": true,
+   "detail": "portal + app boundaries recover; 403/404 intact"
+  },
+  {
+   "name": "12 · all six portals open for their demo roles",
+   "ok": true,
+   "detail": {
+    "patient": "Marwan",
+    "doctor": "Next clinic day",
+    "reception": "Front desk",
+    "provider": "Overview",
+    "lab": "Lab",
+    "admin": "Overview"
+   }
+  },
+  {
+   "name": "13 · changed screens at 390 px: no overflow, RTL in Arabic, Arabic assistant reply",
+   "ok": true,
+   "detail": {
+    "patient-en": {
+     "overflow": 0,
+     "dir": "ltr"
+    },
+    "patient-ar": {
+     "overflow": 0,
+     "dir": "rtl"
+    },
+    "reception-en": {
+     "overflow": 0,
+     "dir": "ltr"
+    },
+    "reception-ar": {
+     "overflow": 0,
+     "dir": "rtl"
+    },
+    "doctor-en": {
+     "overflow": 0,
+     "dir": "ltr"
+    },
+    "doctor-ar": {
+     "overflow": 0,
+     "dir": "rtl"
+    }
+   }
+  },
+  {
+   "name": "13b · Arabic desktop renders of the assistant and reception queue, no overflow",
+   "ok": true,
+   "detail": "ok"
+  }
+ ],
+ "console_errors_total": 16,
+ "console_errors_unexpected": [],
+ "screenshots": [
+  "assistant__reply-types__en__1440.png",
+  "assistant__emergency__en__1440.png",
+  "assistant__escalation-confirm__en__1440.png",
+  "assistant__escalation-created__en__1440.png",
+  "reception__escalation-detail__en__1440.png",
+  "reception__escalations-queue__en__1440.png",
+  "assistant__my-requests-resolved__en__1440.png",
+  "doctor__ai-draft-review__en__1440.png",
+  "doctor__approve-dialog__en__1440.png",
+  "doctor__ai-draft-approved__en__1440.png",
+  "doctor__ai-draft-rejected__en__1440.png",
+  "error-boundary__portal__en__1440.png",
+  "error-boundary__app__en__1440.png",
+  "error-boundary__portal__ar__1440.png",
+  "patient-assistant__en__390.png",
+  "patient-assistant__ar__390.png",
+  "reception-escalations__en__390.png",
+  "reception-escalations__ar__390.png",
+  "doctor-ai-reports-REP-AI-802__en__390.png",
+  "doctor-ai-reports-REP-AI-802__ar__390.png",
+  "assistant__ar-reply__390.png",
+  "patient-assistant__ar__1440.png",
+  "reception-escalations__ar__1440.png"
+ ]
+}

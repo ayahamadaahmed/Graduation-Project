@@ -1,0 +1,32 @@
+{
+ "S1_logout_resurrection": {
+  "tab2_signed_in_at_start": "MM / Marwan Mohamed / Patient",
+  "stored_after_tab1_signout": null,
+  "tab2_after_tab1_signout_(no_reload)": {
+   "url": "/login",
+   "who": null
+  },
+  "stored_after_tab2_action": null,
+  "tab1_opens_/patient_after_reload": {
+   "url": "/login",
+   "who": null
+  },
+  "DEFECT": false
+ },
+ "S2_newer_session_overwritten": {
+  "stored_after_tab2_signin": "marwan@demo.med",
+  "tab1_action": "guest tab switched the sign-in page to Arabic",
+  "stored_after_tab1_action": "marwan@demo.med",
+  "tab2_after_reload": {
+   "url": "/patient",
+   "who": "MM / Marwan Mohamed / مريض"
+  },
+  "DEFECT": false
+ },
+ "S3_stale_records_overwritten": {
+  "stored_conversation_messages_before": 0,
+  "after_tab1_message": 1,
+  "after_tab2_unrelated_action": 1,
+  "DEFECT": false
+ }
+}

@@ -1,0 +1,313 @@
+/* ==========================================================================
+   MedMind — Phase 4 final refinement layer
+   Loaded after global.css and evolved.css. Corrections only: the "Living Light, evolved" tokens,
+   components and decisions are unchanged. Each block names the screen it refines.
+   ========================================================================== */
+
+/* Layering fix (all portals). The page entry animation used fill-mode "both", which left a transform on
+   .page-transition after it ended. A transformed ancestor becomes the containing block for position:fixed
+   descendants, so every modal, confirm dialog and sheet rendered inside a page was sized and positioned
+   against the page column instead of the viewport (it did not cover the sidebar or app bar, and on a
+   scrolled page it was not centred). The animation is unchanged; it simply no longer persists. */
+.page-transition { animation-fill-mode: backwards; }
+
+/* Route-level code splitting: placeholder while a page chunk loads (PortalLayout · PageLoading) */
+.page-loading { min-height: 220px; }
+.page-loading.card { display: grid; gap: 12px; align-content: start; padding: 24px; }
+
+/* Notification centre (web popover). The settled panel was already opaque; the Phase 3B capture caught
+   its opacity fade-in. The entry is now movement-only, so the panel is never see-through, and a hairline
+   border separates it from busy content beneath. Layering: z-index 60 in the root stacking context. */
+.nc-pop {
+  border: 1px solid var(--border-subtle);
+  animation: ncIn var(--dur-quick) var(--ease-enter) both;
+  overscroll-behavior: contain;
+}
+@keyframes ncIn { from { transform: translateY(-4px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nc-pop { animation: none; } }
+
+/* RTL fields that hold left-to-right values (e-mail, password, phone). Logical padding follows the
+   INPUT's own direction, while the icon or toggle follows the page's direction, so in Arabic the
+   password dots ran under the visibility toggle. The padding is now placed on the side the control sits. */
+[dir="rtl"] .field-box > input[dir="ltr"]:has(~ .trail),
+[dir="rtl"] .field-box > .trail ~ input[dir="ltr"] { padding-inline-end: 14px; padding-inline-start: 52px; }
+[dir="rtl"] .field-box > svg.lead ~ input[dir="ltr"],
+[dir="rtl"] .field-box > .lead ~ input[dir="ltr"] { padding-inline-start: 14px; padding-inline-end: 42px; }
+
+/* ==========================================================================
+   Online consultations (TeleconsultPages)
+   ========================================================================== */
+/* Three consent states, each with its own icon and words; colour only reinforces them. */
+.tc-cons { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font: 500 12.5px/18px var(--font-body); border: 1px solid transparent; white-space: nowrap; }
+.tc-cons svg { flex: none; }
+.tc-cons[data-state="given"] { background: var(--forest-50); color: var(--forest-800); border-color: rgba(31, 77, 66, .18); }
+.tc-cons[data-state="declined"] { background: var(--limestone-150, #EFE9E0); color: var(--text-primary); border-color: var(--border-default); }
+.tc-cons[data-state="pending"] { background: var(--warning-bg); color: var(--warning); border-color: rgba(122, 74, 18, .22); border-style: dashed; }
+.tc-cons.on-dark { background: rgba(8, 18, 14, .32); color: #F4F0E8; border-color: rgba(244, 240, 232, .22); }
+.tc-cons.on-dark[data-state="pending"] { border-style: dashed; }
+.tc-next-consent { background: none; padding: 0; }
+.tc-consent-now { display: flex; }
+.tc-decline { justify-self: start; }
+.tc-pill.consent[data-state="pending"] { border-style: dashed; }
+
+/* Upcoming sessions: time · who and tags · action. Wraps into a stacked card on phones. */
+.tc-item { display: grid; grid-template-columns: minmax(118px, auto) minmax(0, 1fr) auto; align-items: center; gap: 8px 16px; }
+.tc-item-time { min-width: 0; }
+.tc-item-time small { white-space: nowrap; }
+.tc-item-main { gap: 6px; }
+.tc-item-main b { font-size: 15px; line-height: 21px; }
+.tc-item-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tc-item-tags .badge { white-space: nowrap; }
+@media (max-width: 767px) {
+  .tc-item { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; gap: 10px; }
+  .tc-item-time { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .tc-item-time bdi { font-size: 17px; }
+  .tc-item-go { width: 100%; justify-content: center; }
+  .tc-cons { white-space: normal; }
+  /* Past consultations become labelled cards (table.cards); the action spans the card. */
+  .tc-past table.cards td { grid-template-columns: minmax(96px, 38%) minmax(0, 1fr); }
+  .tc-past table.cards td.tc-past-go { grid-template-columns: 1fr; padding-top: 8px; }
+  .tc-past table.cards td.tc-past-go:empty { display: none; }
+  .tc-past table.cards td.tc-past-go .btn { width: 100%; justify-content: center; }
+  .tc-past table.cards .badge { white-space: normal; text-align: start; }
+}
+
+/* Lost connection: the message sits on an opaque, blurred scrim and the call content beneath is hidden,
+   so nothing competes with it. Reconnect receives focus when it appears. */
+.tc-lost { background: rgba(9, 18, 14, .93); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.tc-lost b { font: 600 18px/24px var(--font-display); }
+.tc-lost svg { color: #FFD3D3; }
+.tc-stage.is-lost .tc-remote, .tc-stage.is-lost .tc-pip, .tc-stage.is-lost .tc-banner, .tc-stage.is-lost .tc-ctrls { visibility: hidden; }
+
+/* ==========================================================================
+   AI assistant (AIChatInterface)
+   ========================================================================== */
+/* Starter questions for a new conversation: full-width rows with an icon (≥ 48 px targets). */
+.asst-starters { display: grid; gap: 8px; align-self: stretch; max-width: 560px; margin-inline-start: 38px; }
+.asst-starters-h { margin: 0 0 2px; font: 500 12.5px/16px var(--font-body); color: var(--text-tertiary); }
+.asst-starters button {
+  display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; border-radius: 14px;
+  border: 1px solid var(--border-subtle); background: var(--surface); color: var(--text-primary);
+  font: 500 14px/20px var(--font-body); text-align: start; cursor: pointer;
+  transition: border-color var(--dur-quick) var(--ease), background var(--dur-quick) var(--ease);
+}
+.asst-starters button > svg:first-child { color: var(--terracotta-600); flex: none; }
+.asst-starters button > span { flex: 1; min-width: 0; }
+.asst-starters button > svg:last-child { color: var(--text-tertiary); flex: none; }
+.asst-starters button:hover { border-color: var(--border-default); background: var(--bg-secondary); }
+.asst-suggest .lbl { font-family: var(--font-body); letter-spacing: 0; text-transform: none; font-size: 12px; }
+
+/* History button shows how many conversations are saved; delete stays visible on touch screens. */
+.asst-hist-btn { position: relative; }
+.asst-count { position: absolute; top: 4px; inset-inline-end: 3px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: var(--forest-700); color: #fff; font: 600 10.5px/17px var(--font-body); text-align: center; }
+@media (pointer: coarse) {
+  .asst-hist-del { opacity: 1; width: 44px; }
+  .asst-hist-open { min-height: 48px; }
+}
+
+/* "Your care" sheet (below 1180 px): the context cards in one column. */
+.asst-ctx-sheet .asst-ctx { position: static; display: grid; grid-template-columns: 1fr; gap: 12px; }
+.asst-ctx-sheet .asst-ctx-card { box-shadow: none; border: 1px solid var(--border-subtle); }
+
+/* Tablets and phones: a full-height chat workspace. The page does not scroll; the conversation fills the
+   space between the app bar and the tab bar, and the composer sits directly above the tab bar. */
+@media (max-width: 1023px) {
+  .main.main-asst {
+    flex: none; height: calc(100dvh - var(--asst-kb, 0px)); min-height: 0; overflow: hidden;
+    padding-bottom: calc(86px + env(safe-area-inset-bottom));
+  }
+  .main-asst .main-inner { flex: 1; min-height: 0; gap: 8px; }
+  .main-asst .console-foot { display: none; }
+  .main-asst .page-transition { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .main-asst .page-enter { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  /* The workspace header names the screen; the page title stays for assistive technology. */
+  .main-asst .ph { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; padding: 0; }
+  .main-asst .asst { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .main-asst .asst-conv { width: 100%; min-width: 0; }
+  .main-asst .asst-conv { flex: 1; min-height: 0; height: auto; max-height: none; }
+  .main-asst .asst-msgs { max-height: none; min-height: 0; }
+}
+@media (max-width: 767px) {
+  .main-asst .asst-head { padding: 10px 10px 8px 12px; gap: 10px; }
+  [dir="rtl"] .main-asst .asst-head { padding: 10px 12px 8px 10px; }
+  .main-asst .asst-head .ember.l { --e: 34px; box-shadow: 0 0 0 4px rgba(228, 162, 127, .14); }
+  .main-asst .asst-head-t h2 { font-size: 16px; line-height: 22px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .main-asst .asst-head-t p { font-size: 12px; }
+  .main-asst .asst-head-a { gap: 2px; }
+  .main-asst .asst-head-a .icon-btn { width: 40px; height: 40px; }
+  .main-asst .asst-limits { margin: 0 12px 6px; font-size: 12px; line-height: 17px; }
+  .main-asst .asst-limits summary { padding: 6px 10px; }
+  .asst-starters { margin-inline-start: 0; }
+  .asst-suggest { padding: 8px 12px; }
+}
+/* While typing on a touch screen the tab bar steps aside, so the keyboard, composer and conversation
+   share the screen (common chat pattern). It returns as soon as the field loses focus. */
+@media (max-width: 1023px) and (pointer: coarse) {
+  body:has(.asst-input:focus) .tabbar { display: none; }
+  body:has(.asst-input:focus) .main-asst { padding-bottom: calc(8px + env(safe-area-inset-bottom)); padding-top: 8px; }
+  /* More room for the conversation while the keyboard is up; the Demo badge and limits line stay. */
+  body:has(.asst-input:focus) .main-asst .m-appbar,
+  body:has(.asst-input:focus) .main-asst .asst-suggest { display: none; }
+}
+
+/* The Demo badge sits with the conversation title, so the heading never collides with the header actions. */
+.asst-head-t p { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.asst-head-t p .badge { flex: none; }
+.asst-head-t p .asst-conv-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 767px) {
+  .main.main-asst { padding-inline: 12px; }
+}
+
+/* Booking selection bar (TimePicker): on narrow phones the day-part chip moves under the date, so the
+   date and time stay on one line beside Continue. Clearance above the tab bar was measured live and
+   is unchanged (last slot and last control stay above the bar and the tab bar at full scroll). */
+@media (max-width: 480px) {
+  .tp-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; row-gap: 4px; align-items: center; }
+  .tp-bar > div { grid-column: 1; grid-row: 1; }
+  .tp-bar .dp-chip { grid-column: 1; grid-row: 2; justify-self: start; }
+  .tp-bar .btn { grid-column: 2; grid-row: 1 / span 2; }
+  .tp-bar b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+/* Safe areas: the tab bar grows by the device's bottom inset (home indicator), so everything that sits
+   above it must too. The booking bar also needs the offset on tablets (768–1023 px), where the tab bar is
+   shown but the bar used to stick at bottom: 0, i.e. underneath it on a long page. */
+@media (max-width: 1023px) {
+  .main { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
+  .tp-bar { bottom: calc(92px + env(safe-area-inset-bottom)); }
+}
+
+/* ==========================================================================
+   Public homepage (Home)
+   ========================================================================== */
+/* Search results: why each provider is listed, and access to every match (not just the first four). */
+.hx-prov-match { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-size: 12.5px; color: var(--text-secondary); }
+.hx-prov-match > span { font-weight: 500; }
+.hx-prov-match .dc-tag.m-doctor { background: var(--forest-50); color: var(--forest-800); }
+.hx-prov-match .dc-tag.m-service { background: var(--bg-tonal); }
+.hx-results-more { display: flex; justify-content: center; margin-top: 16px; }
+
+/* Phones: tighter rhythm and less repetition. Every section and statement stays; the desktop layout
+   is unchanged. */
+@media (max-width: 767px) {
+  .hx-sect { padding: 36px 16px; }
+  /* Day-part examples: a swipeable row (one card and the next one peeking) instead of three stacked cards. */
+  .hx-dp-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 22px -16px 0; padding: 4px 16px 10px; scrollbar-width: none; }
+  .hx-dp-row::-webkit-scrollbar { display: none; }
+  .hx-dp-row .hx-visit { flex: 0 0 84%; scroll-snap-align: center; min-height: 0; }
+  .hx-dp-row:focus-visible { outline: 2px solid var(--forest-500); outline-offset: 2px; border-radius: 12px; }
+  .hx-help { margin-top: 22px; gap: 14px; }
+  /* Getting started: a compact numbered list beside its call to action. */
+  .hx-acc { margin-top: 20px; gap: 12px; text-align: start; }
+  .hx-acc li { grid-template-columns: 36px minmax(0, 1fr); justify-items: start; column-gap: 12px; row-gap: 2px; padding: 0; }
+  .hx-acc li .num { grid-row: span 2; width: 36px; height: 36px; }
+  .hx-acc-cta { margin-top: 18px; }
+  /* Staff preview: one column of the sample board is enough to show the idea on a phone. */
+  .hx-board > :nth-child(n+2) { display: none; }
+  /* Safety: icon beside the text, so four statements read as one compact list. */
+  .hx-safe { margin-top: 20px; gap: 10px; }
+  .hx-safe-card { grid-template-columns: 38px minmax(0, 1fr); column-gap: 12px; row-gap: 2px; padding: 14px 16px; }
+  .hx-safe-card .ic { grid-row: span 2; margin: 0; }
+  .hx-close { padding: 12px 16px 44px; }
+}
+.hx-results-h h2 { scroll-margin-top: 84px; }
+.hx-results-h h2:focus { outline: none; }
+.hx-results-h h2:focus-visible { outline: 2px solid var(--forest-500); outline-offset: 4px; border-radius: 6px; }
+
+/* ==========================================================================
+   Phase 4 · Role dashboards — compact operational strips
+   One bordered strip of counters (each a filter or a link) instead of large
+   navigation tiles plus a second row of KPI cards repeating the same counts.
+   ========================================================================== */
+.desk-strip-wrap { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; }
+.desk-strip {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 16px; overflow: hidden;
+}
+.desk-strip .kpi.desk-stat {
+  border: 0; border-radius: 0; box-shadow: none; background: transparent; padding: 12px 16px; gap: 4px;
+  text-align: start; font: inherit; color: inherit; text-decoration: none; cursor: pointer; min-height: 72px;
+  border-inline-end: 1px solid var(--border-subtle);
+}
+.desk-strip .kpi.desk-stat:last-child { border-inline-end: 0; }
+.desk-strip .kpi.desk-stat b { font-size: 24px; }
+.desk-strip .kpi.desk-stat .mu { font-size: 12.5px; line-height: 16px; }
+.desk-strip .kpi.desk-stat.is-static { cursor: default; }
+.desk-strip .kpi.desk-stat:not(.is-static):hover { background: var(--forest-50); }
+.desk-strip .kpi.desk-stat:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -3px; }
+.desk-strip .kpi.desk-stat[aria-pressed="true"] { background: var(--forest-50); box-shadow: inset 0 -3px 0 var(--forest-700); }
+.desk-strip .kpi.desk-stat.is-due { background: var(--warning-bg); }
+.desk-strip .kpi.desk-stat.is-due .mu, .desk-strip .kpi.desk-stat.is-due b { color: var(--warning); }
+.desk-esc-link {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 16px; max-width: 240px;
+  border: 1px solid var(--border-subtle); background: var(--surface); color: var(--text-secondary);
+  font-size: 13px; line-height: 18px; font-weight: 500; text-decoration: none;
+}
+.desk-esc-link b, .desk-esc-link .tn { font-weight: 700; }
+.desk-esc-link.is-due { background: var(--warning-bg); color: var(--warning); border-color: transparent; }
+.desk-esc-link:hover { box-shadow: var(--elev-2); }
+.desk-esc-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.desk-day-note { grid-column: 1 / -1; margin: 0; }
+.desk-note {
+  display: inline-flex; align-items: flex-start; gap: 8px; max-width: 420px; padding: 8px 12px; border-radius: 12px;
+  background: var(--surface-sunken); color: var(--text-secondary); font-size: 12.5px; line-height: 18px;
+}
+.desk-note svg { flex: none; margin-top: 1px; }
+@media (max-width: 767px) {
+  .desk-strip-wrap { grid-template-columns: 1fr; }
+  .desk-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .desk-strip .kpi.desk-stat { border-bottom: 1px solid var(--border-subtle); padding: 10px 12px; min-height: 64px; }
+  .desk-strip .kpi.desk-stat:nth-child(3n) { border-inline-end: 0; }
+  .desk-strip .kpi.desk-stat b { font-size: 20px; }
+  .desk-strip .kpi.desk-stat .mu { font-size: 12px; }
+  .desk-esc-link { max-width: none; }
+}
+
+/* Laboratory: specimens → results pipeline (one row on desktop, 3 + 3 on phones) */
+.focus-panel.lab-pipe { flex-direction: row; flex-wrap: wrap; gap: 14px 22px; padding: 16px 18px; align-items: stretch; }
+.lab-pipe .lp-group { flex: 1 1 300px; display: grid; gap: 8px; min-width: 0; }
+.lab-pipe .lp-group + .lp-group { border-inline-start: 1px solid rgba(244, 240, 232, .14); padding-inline-start: 22px; }
+.lab-pipe .lp-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.lab-pipe .lp-stat {
+  display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; min-width: 0;
+  background: rgba(244, 240, 232, .07); color: var(--text-on-dark); text-decoration: none;
+}
+.focus-panel a.lp-stat { color: var(--text-on-dark); }
+.lab-pipe .lp-stat b { font: 600 22px/1.15 var(--font-display); font-variant-numeric: tabular-nums lining-nums; }
+.lab-pipe .lp-stat span { font-size: 12px; line-height: 16px; color: var(--text-on-dark-secondary); }
+.lab-pipe .lp-stat:hover { background: rgba(244, 240, 232, .14); }
+.lab-pipe .lp-stat.is-due { box-shadow: inset 0 0 0 1px var(--terracotta-300); }
+.lab-pipe .lp-stat.is-due b { color: var(--terracotta-200); }
+.lab-queue-card { display: grid; gap: 4px; align-content: start; }
+.lab-queue-card .section-head { margin-bottom: 4px; }
+.lab-latest { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-subtle); display: grid; gap: 2px; }
+.lab-latest-values { margin-top: 6px; }
+.lab-latest-values > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--forest-700); padding-inline: 4px; border-radius: 8px; }
+.lab-latest-values > summary:focus-visible { outline: 2px solid var(--forest-500); outline-offset: 2px; }
+.lab-latest-values[open] > summary { margin-bottom: 8px; }
+.lab-latest-values .tw { box-shadow: none; }
+@media (max-width: 767px) {
+  .lab-pipe .lp-group + .lp-group { border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid rgba(244, 240, 232, .14); padding-top: 12px; }
+  .lab-pipe .lp-stat { padding: 8px 10px; }
+  .lab-pipe .lp-stat b { font-size: 20px; }
+}
+
+/* Provider overview chart: round HTML dots centred on each day column */
+.fac-dot { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #B8D5C9; pointer-events: none; }
+.hbars-plain .hbar .k { font-family: var(--font-body); font-size: 13.5px; }
+
+/* Provider overview: status counts that add up to the total; attention + status side card */
+.prov-stats { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.prov-stats .fp-stat b { font-size: 20px; line-height: 26px; }
+.prov-side { display: flex; flex-direction: column; gap: 8px; }
+.prov-side-h { font-size: 14.5px; line-height: 20px; }
+.prov-side-h .mu { font-weight: 400; font-size: 13px; }
+.prov-att { min-height: 48px; padding: 6px 0; }
+.prov-side-sect { margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--border-subtle); display: grid; gap: 10px; }
+
+/* Platform overview: network strip, audit as the main column, review list beside it */
+.admin-strip .kpi.desk-stat .helper { order: 3; font-size: 12px; line-height: 16px; color: var(--text-tertiary); }
+.admin-strip .kpi.desk-stat.is-due .helper { color: var(--warning); }
+.admin-ov-grid { display: grid; gap: 20px; grid-template-columns: minmax(0, 2.2fr) minmax(260px, 1fr); align-items: start; }
+.admin-review { display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 1023px) { .admin-ov-grid { grid-template-columns: 1fr; } .admin-review { order: -1; } }
+@media (max-width: 767px) { .admin-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .admin-strip .kpi.desk-stat:nth-child(3n) { border-inline-end: 1px solid var(--border-subtle); } .admin-strip .kpi.desk-stat:nth-child(2n) { border-inline-end: 0; } }

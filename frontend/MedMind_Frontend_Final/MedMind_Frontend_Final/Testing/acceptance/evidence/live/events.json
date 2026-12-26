@@ -1,0 +1,2455 @@
+{
+ "base": "http://localhost:5182",
+ "started": 1798231190.3375409,
+ "desk_day": "2026-12-27",
+ "values": {
+  "time": "17:30",
+  "ref": "APT-20501",
+  "otime": "09:00",
+  "oref": "APT-20502",
+  "test": "CBC & Hematology",
+  "labtime": "07:00",
+  "labref": "APT-20503",
+  "esc_default_note": "destination chosen explicitly: Al Salam International Hospital (pr1)",
+  "esc": "ESC-01003",
+  "rid": "LR-103"
+ },
+ "events": [
+  {
+   "t": 1798231191.2000446,
+   "kind": "rec_start",
+   "tag": "desk"
+  },
+  {
+   "t": 1798231191.2000494,
+   "kind": "scene",
+   "key": "public",
+   "title": "Public website",
+   "sub": "Homepage · search · language · registration · sign-in"
+  },
+  {
+   "t": 1798231192.9643345,
+   "kind": "cap",
+   "text": "The public MedMind homepage (sample data, prototype)"
+  },
+  {
+   "t": 1798231192.964405,
+   "kind": "step_start",
+   "id": "A1"
+  },
+  {
+   "t": 1798231192.964408,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231195.3451514,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231199.769816,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231201.9721172,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231206.3394628,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231208.541806,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231212.0444317,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231214.2573378,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231214.257344,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798231215.1640368,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798231215.1641521,
+   "kind": "step_end",
+   "id": "A1",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231215.164158,
+   "kind": "step_start",
+   "id": "A2"
+  },
+  {
+   "t": 1798231215.1641617,
+   "kind": "cap",
+   "text": "Section navigation in the header"
+  },
+  {
+   "t": 1798231218.1771264,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231220.388227,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231220.3953578,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798231221.1512654,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798231221.1611707,
+   "kind": "step_end",
+   "id": "A2",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231221.161175,
+   "kind": "step_start",
+   "id": "A3"
+  },
+  {
+   "t": 1798231221.1611774,
+   "kind": "cap",
+   "text": "Guest search: specialty with total vs shown count"
+  },
+  {
+   "t": 1798231227.7796514,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231230.1639278,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231233.1555185,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231235.356396,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231235.5511694,
+   "kind": "step_end",
+   "id": "A3",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231235.5511754,
+   "kind": "step_start",
+   "id": "A4"
+  },
+  {
+   "t": 1798231235.5511777,
+   "kind": "cap",
+   "text": "Search by doctor name: the match is shown on the card"
+  },
+  {
+   "t": 1798231241.8473165,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231244.0722268,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231244.082355,
+   "kind": "step_end",
+   "id": "A4",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231244.0823617,
+   "kind": "step_start",
+   "id": "A5"
+  },
+  {
+   "t": 1798231244.0823667,
+   "kind": "cap",
+   "text": "Language switch: Arabic, right-to-left"
+  },
+  {
+   "t": 1798231244.082416,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798231244.6954925,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798231248.7031462,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231251.4276497,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231255.23433,
+   "kind": "step_end",
+   "id": "A5",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231255.234337,
+   "kind": "step_start",
+   "id": "A6"
+  },
+  {
+   "t": 1798231255.2343404,
+   "kind": "cap",
+   "text": "Booking from public search requires sign-in"
+  },
+  {
+   "t": 1798231264.5686114,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231266.774577,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231266.78205,
+   "kind": "step_end",
+   "id": "A6",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231266.7820537,
+   "kind": "step_start",
+   "id": "A7"
+  },
+  {
+   "t": 1798231266.7820551,
+   "kind": "cap",
+   "text": "Registration with fictional demo data (validation first)"
+  },
+  {
+   "t": 1798231269.4006479,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231271.6081388,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231277.6510222,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231279.852924,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231316.4929378,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231319.2273452,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231319.348416,
+   "kind": "step_end",
+   "id": "A7",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231319.3484204,
+   "kind": "step_start",
+   "id": "A8"
+  },
+  {
+   "t": 1798231319.3484223,
+   "kind": "cap",
+   "text": "Sign out, then sign in with the patient demo account"
+  },
+  {
+   "t": 1798231319.3484416,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798231325.119712,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798231325.1314623,
+   "kind": "cap",
+   "text": "A wrong password is refused (the form is no longer a length-only check)"
+  },
+  {
+   "t": 1798231336.3682046,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231338.7536888,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231339.0055685,
+   "kind": "signin_start",
+   "email": "marwan@demo.med",
+   "show": true
+  },
+  {
+   "t": 1798231343.6385252,
+   "kind": "signin_end",
+   "email": "marwan@demo.med"
+  },
+  {
+   "t": 1798231344.3993857,
+   "kind": "step_end",
+   "id": "A8",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231344.3993902,
+   "kind": "scene",
+   "key": "patient",
+   "title": "Patient",
+   "sub": "Booking (in-person and online) · appointments · records · upload · assistant"
+  },
+  {
+   "t": 1798231344.3994012,
+   "kind": "step_start",
+   "id": "B1"
+  },
+  {
+   "t": 1798231344.3994029,
+   "kind": "cap",
+   "text": "Patient home: next visit, requests, results"
+  },
+  {
+   "t": 1798231344.3994105,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231346.9624622,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231348.66591,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231350.87596,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231350.875987,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798231351.333204,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798231351.3363972,
+   "kind": "step_end",
+   "id": "B1",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231351.336401,
+   "kind": "step_start",
+   "id": "B2"
+  },
+  {
+   "t": 1798231351.3364024,
+   "kind": "cap",
+   "text": "Find care: search a doctor, open the facility"
+  },
+  {
+   "t": 1798231358.6883404,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231360.9034185,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231363.5558913,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231365.7577636,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231368.2804413,
+   "kind": "step_end",
+   "id": "B2",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231368.2804453,
+   "kind": "step_start",
+   "id": "B3"
+  },
+  {
+   "t": 1798231368.2804475,
+   "kind": "cap",
+   "text": "Visit type: in-person (fee shown)"
+  },
+  {
+   "t": 1798231371.1325197,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231373.3403995,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231376.267634,
+   "kind": "cap",
+   "text": "Date: the clinic day Sun 27 Dec; times in morning, afternoon and evening light"
+  },
+  {
+   "t": 1798231383.5194523,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231386.074571,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231389.6920757,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231392.2443638,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231395.8617072,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231398.4143987,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231398.5058537,
+   "kind": "step_end",
+   "id": "B3",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231398.5058584,
+   "kind": "step_start",
+   "id": "B4"
+  },
+  {
+   "t": 1798231398.50586,
+   "kind": "cap",
+   "text": "Review and submit: the request is Pending until the front desk confirms"
+  },
+  {
+   "t": 1798231401.374984,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231403.5886278,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231405.8222888,
+   "kind": "cap",
+   "text": "Request APT-20501 sent: status Pending — not confirmed until the front desk confirms it"
+  },
+  {
+   "t": 1798231405.8244267,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231408.8988967,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231408.9599097,
+   "kind": "step_end",
+   "id": "B4",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231408.9599144,
+   "kind": "step_start",
+   "id": "B4b"
+  },
+  {
+   "t": 1798231408.9599168,
+   "kind": "cap",
+   "text": "Second request: an online consultation — this provider asks for advance payment before joining"
+  },
+  {
+   "t": 1798231408.9599361,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798231425.288666,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798231427.465864,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231430.2010245,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231432.45655,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231434.83983,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231434.9163342,
+   "kind": "step_end",
+   "id": "B4b",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231434.916339,
+   "kind": "step_start",
+   "id": "B5"
+  },
+  {
+   "t": 1798231434.9163413,
+   "kind": "cap",
+   "text": "Appointments → Requests: the new request is Pending"
+  },
+  {
+   "t": 1798231441.207976,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231443.6023574,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231443.602405,
+   "kind": "step_end",
+   "id": "B5",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231443.602409,
+   "kind": "step_start",
+   "id": "B6"
+  },
+  {
+   "t": 1798231443.602411,
+   "kind": "cap",
+   "text": "Cancelling needs a reason (kept here); rescheduling refuses the same time"
+  },
+  {
+   "t": 1798231452.148545,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231454.3497267,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231466.456094,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231468.6573308,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231469.423623,
+   "kind": "step_end",
+   "id": "B6",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231469.4236262,
+   "kind": "step_start",
+   "id": "B7"
+  },
+  {
+   "t": 1798231469.4236276,
+   "kind": "cap",
+   "text": "Lab test booking at Nile Diagnostic Labs (for the laboratory journey)"
+  },
+  {
+   "t": 1798231493.2173722,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231495.4235468,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231495.42362,
+   "kind": "step_end",
+   "id": "B7",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231495.4236264,
+   "kind": "step_start",
+   "id": "B8"
+  },
+  {
+   "t": 1798231495.4236324,
+   "kind": "cap",
+   "text": "Medical record and a released report"
+  },
+  {
+   "t": 1798231498.94831,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231501.1624842,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231504.0946648,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231506.3093681,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231509.7754228,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231511.9805028,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231514.4908028,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231517.056454,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231517.0598114,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798231517.6786287,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798231517.6787,
+   "kind": "step_end",
+   "id": "B8",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231517.6787047,
+   "kind": "step_start",
+   "id": "B9"
+  },
+  {
+   "t": 1798231517.6787074,
+   "kind": "cap",
+   "text": "Upload a synthetic sample report through the interface"
+  },
+  {
+   "t": 1798231533.782403,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231536.1630502,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231536.2785583,
+   "kind": "step_end",
+   "id": "B9",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231536.2785628,
+   "kind": "step_start",
+   "id": "B10"
+  },
+  {
+   "t": 1798231536.2785652,
+   "kind": "cap",
+   "text": "Notification centre (in-app only; nothing is sent by SMS or e-mail)"
+  },
+  {
+   "t": 1798231539.204669,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231541.9395003,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231542.5676513,
+   "kind": "step_end",
+   "id": "B10",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231542.5676556,
+   "kind": "step_start",
+   "id": "B11"
+  },
+  {
+   "t": 1798231542.5676575,
+   "kind": "cap",
+   "text": "Assistant (simulated): next appointment"
+  },
+  {
+   "t": 1798231550.0899298,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231552.3070655,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231558.9435687,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231561.6764436,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231561.6764493,
+   "kind": "cap",
+   "text": "Assistant: latest released results (quoted exactly, no interpretation)"
+  },
+  {
+   "t": 1798231567.6856182,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231570.4097724,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231570.4097798,
+   "kind": "cap",
+   "text": "Assistant: finding care"
+  },
+  {
+   "t": 1798231577.011129,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231579.4006605,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231579.408634,
+   "kind": "step_end",
+   "id": "B11",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231579.4086373,
+   "kind": "step_start",
+   "id": "B12"
+  },
+  {
+   "t": 1798231579.4086387,
+   "kind": "cap",
+   "text": "Assistant → front desk: create an escalation request"
+  },
+  {
+   "t": 1798231605.9481525,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231608.3309476,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231608.341736,
+   "kind": "step_end",
+   "id": "B12",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231608.341744,
+   "kind": "step_start",
+   "id": "B13"
+  },
+  {
+   "t": 1798231608.341748,
+   "kind": "cap",
+   "text": "Conversation history: start a new chat, restore the earlier one"
+  },
+  {
+   "t": 1798231614.9386177,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231617.1423762,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231620.0437694,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231622.2572691,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231622.26143,
+   "kind": "step_end",
+   "id": "B13",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231622.2614355,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798231628.0122344,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798231628.0122416,
+   "kind": "scene",
+   "key": "reception",
+   "title": "Front desk (Receptionist)",
+   "sub": "Confirm · preparation summary · search · walk-in · escalation"
+  },
+  {
+   "t": 1798231628.0123482,
+   "kind": "step_start",
+   "id": "C1"
+  },
+  {
+   "t": 1798231628.012354,
+   "kind": "signin_start",
+   "email": "rec1@demo.med",
+   "show": false
+  },
+  {
+   "t": 1798231632.5650353,
+   "kind": "signin_end",
+   "email": "rec1@demo.med"
+  },
+  {
+   "t": 1798231633.3302348,
+   "kind": "cap",
+   "text": "Front-desk home: counters for the clinic day and pending requests"
+  },
+  {
+   "t": 1798231633.3302963,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231635.8902721,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231635.8969371,
+   "kind": "step_end",
+   "id": "C1",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231635.896945,
+   "kind": "step_start",
+   "id": "C2"
+  },
+  {
+   "t": 1798231635.896952,
+   "kind": "cap",
+   "text": "Front desk: the patient’s request APT-20501 is waiting — find it by its reference and confirm it"
+  },
+  {
+   "t": 1798231643.5716538,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231645.7755268,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231648.7206643,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231651.454685,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231651.5463989,
+   "kind": "step_end",
+   "id": "C2",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231651.5464034,
+   "kind": "step_start",
+   "id": "C2b"
+  },
+  {
+   "t": 1798231651.5464072,
+   "kind": "cap",
+   "text": "Confirm the online request APT-20502: the desk sees a preparation summary (step states and payment status only)"
+  },
+  {
+   "t": 1798231658.5163844,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798231660.0049021,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798231661.6400373,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231664.7086403,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231665.4280608,
+   "kind": "step_end",
+   "id": "C2b",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231665.4280705,
+   "kind": "step_start",
+   "id": "C3"
+  },
+  {
+   "t": 1798231665.4280798,
+   "kind": "cap",
+   "text": "Patient search by name"
+  },
+  {
+   "t": 1798231672.4334538,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231674.63885,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231674.638855,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798231677.507689,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798231677.5077963,
+   "kind": "step_end",
+   "id": "C3",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231677.5078,
+   "kind": "step_start",
+   "id": "C5"
+  },
+  {
+   "t": 1798231677.5078025,
+   "kind": "cap",
+   "text": "Register a walk-in (no MedMind profile)"
+  },
+  {
+   "t": 1798231697.4798741,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231699.861217,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231699.8612733,
+   "kind": "step_end",
+   "id": "C5",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231699.8612773,
+   "kind": "step_start",
+   "id": "C6"
+  },
+  {
+   "t": 1798231699.8612814,
+   "kind": "cap",
+   "text": "Escalation ESC-01003 from the patient’s assistant chat: assign, review, resolve with a note"
+  },
+  {
+   "t": 1798231703.3501592,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231705.5593402,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231711.3872075,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231713.6002386,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231727.37011,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231729.5736635,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231732.3742442,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231734.7564762,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231734.7566006,
+   "kind": "step_end",
+   "id": "C6",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231734.7566104,
+   "kind": "step_start",
+   "id": "C7"
+  },
+  {
+   "t": 1798231734.7566159,
+   "kind": "cap",
+   "text": "Permission check: the front desk cannot open the doctor workspace"
+  },
+  {
+   "t": 1798231736.1937463,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231738.4130003,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231738.4130092,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798231739.1027627,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798231739.1028214,
+   "kind": "step_end",
+   "id": "C7",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231739.1028256,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798231744.8628402,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798231744.8628433,
+   "kind": "scene",
+   "key": "prepare",
+   "title": "Visit preparation & arrival",
+   "sub": "Prepare for your visit · simulated payment · readiness · check-in"
+  },
+  {
+   "t": 1798231744.8629196,
+   "kind": "step_start",
+   "id": "P1"
+  },
+  {
+   "t": 1798231744.8629224,
+   "kind": "signin_start",
+   "email": "marwan@demo.med",
+   "show": false
+  },
+  {
+   "t": 1798231749.3556514,
+   "kind": "signin_end",
+   "email": "marwan@demo.med"
+  },
+  {
+   "t": 1798231750.1148522,
+   "kind": "cap",
+   "text": "Patient: APT-20501 is now confirmed — the patient is asked to prepare for the visit"
+  },
+  {
+   "t": 1798231750.1149533,
+   "kind": "cap",
+   "text": "Notification centre: the front desk’s confirmation arrived (in-app only)"
+  },
+  {
+   "t": 1798231754.5843112,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231757.6520665,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231759.9421763,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231762.158381,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231767.973408,
+   "kind": "cap",
+   "text": "APT-20501 · in-person: the fee is paid at the facility; read the clinic’s instructions"
+  },
+  {
+   "t": 1798231767.9804764,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231770.3693247,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231776.1816301,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231778.9179008,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231779.000759,
+   "kind": "step_end",
+   "id": "P1",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231779.0007665,
+   "kind": "step_start",
+   "id": "P2"
+  },
+  {
+   "t": 1798231779.0007715,
+   "kind": "cap",
+   "text": "APT-20502 · online consultation: joining waits for the required advance payment"
+  },
+  {
+   "t": 1798231784.8817022,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231787.4414232,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231789.8786423,
+   "kind": "cap",
+   "text": "Confirm contact details and the short visit form"
+  },
+  {
+   "t": 1798231801.6010718,
+   "kind": "cap",
+   "text": "Simulated advance payment — no card details; the first attempt is declined"
+  },
+  {
+   "t": 1798231804.53649,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231807.0892005,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231810.090911,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231812.6494477,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231812.6494534,
+   "kind": "cap",
+   "text": "Retry: the simulated payment succeeds and the visit is ready"
+  },
+  {
+   "t": 1798231820.6640964,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231823.7354872,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231823.8312445,
+   "kind": "step_end",
+   "id": "P2",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231823.8312495,
+   "kind": "step_start",
+   "id": "B14"
+  },
+  {
+   "t": 1798231823.8312519,
+   "kind": "cap",
+   "text": "Waiting room: join is open; recording consent not yet given → declined → given"
+  },
+  {
+   "t": 1798231823.8312676,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798231824.528365,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798231825.318894,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231827.5341222,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231830.4283042,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231832.6418593,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231835.5535173,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231837.7569208,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231837.7657814,
+   "kind": "cap",
+   "text": "Join, open the demo controls and keep them open at human pace (D-1 retest, no waiting workaround)"
+  },
+  {
+   "t": 1798231844.4437308,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231849.4510233,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231852.2869632,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231854.6810267,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231861.7198944,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231863.9447176,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231863.9556322,
+   "kind": "step_end",
+   "id": "B14",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231863.9556427,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798231869.5973756,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798231869.597399,
+   "kind": "step_start",
+   "id": "C4"
+  },
+  {
+   "t": 1798231869.5974014,
+   "kind": "signin_start",
+   "email": "rec1@demo.med",
+   "show": false
+  },
+  {
+   "t": 1798231874.0817273,
+   "kind": "signin_end",
+   "email": "rec1@demo.med"
+  },
+  {
+   "t": 1798231874.8352275,
+   "kind": "cap",
+   "text": "Front desk: the patient arrives for APT-20501 on Sun 27 Dec and is checked in"
+  },
+  {
+   "t": 1798231884.6169677,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231887.3436105,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231887.425789,
+   "kind": "step_end",
+   "id": "C4",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231887.4257941,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798231893.0981157,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798231893.0981197,
+   "kind": "scene",
+   "key": "doctor",
+   "title": "Doctor",
+   "sub": "Worklist · chart · note · AI documentation review · video clinic"
+  },
+  {
+   "t": 1798231893.0981724,
+   "kind": "step_start",
+   "id": "D1"
+  },
+  {
+   "t": 1798231893.0981748,
+   "kind": "signin_start",
+   "email": "salma@demo.med",
+   "show": false
+  },
+  {
+   "t": 1798231897.7340593,
+   "kind": "signin_end",
+   "email": "salma@demo.med"
+  },
+  {
+   "t": 1798231898.4914532,
+   "kind": "cap",
+   "text": "Doctor: the checked-in patient (APT-20501) leads the worklist"
+  },
+  {
+   "t": 1798231898.4915905,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231901.0517585,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231901.0691195,
+   "kind": "step_end",
+   "id": "D1",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231901.0691278,
+   "kind": "step_start",
+   "id": "D2"
+  },
+  {
+   "t": 1798231901.0691316,
+   "kind": "cap",
+   "text": "Schedule (day view of the clinic day)"
+  },
+  {
+   "t": 1798231904.5494115,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231906.7509937,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231910.522829,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231912.7312937,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231912.7340887,
+   "kind": "step_end",
+   "id": "D2",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231912.7340927,
+   "kind": "step_start",
+   "id": "D3"
+  },
+  {
+   "t": 1798231912.7340946,
+   "kind": "cap",
+   "text": "Open the chart from the visit and write a note"
+  },
+  {
+   "t": 1798231918.7466547,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231920.9587154,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231939.3366563,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231941.5468338,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231941.5468373,
+   "kind": "cap",
+   "text": "Release the note to the patient (locks it)"
+  },
+  {
+   "t": 1798231947.302626,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231949.6848755,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231949.7309651,
+   "kind": "step_end",
+   "id": "D3",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231949.7309697,
+   "kind": "step_start",
+   "id": "D4"
+  },
+  {
+   "t": 1798231949.7309713,
+   "kind": "cap",
+   "text": "AI documentation review: attest each section, approve, then release separately"
+  },
+  {
+   "t": 1798231953.149034,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231955.3540866,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231957.8052747,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231960.0150368,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231972.5695555,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231974.7838066,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231977.7021587,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231979.9066024,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231985.6525507,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231988.0492485,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231988.0532496,
+   "kind": "step_end",
+   "id": "D4",
+   "status": "PASS"
+  },
+  {
+   "t": 1798231988.0532537,
+   "kind": "step_start",
+   "id": "D5"
+  },
+  {
+   "t": 1798231988.0532572,
+   "kind": "cap",
+   "text": "Before the online visit APT-20502: the patient’s pre-visit answers — no payment details for clinicians"
+  },
+  {
+   "t": 1798231988.0532732,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798231989.510534,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798231991.0396004,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231993.5970693,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798231993.5970786,
+   "kind": "cap",
+   "text": "Video clinic (simulated): consent is read-only for the doctor; ending the call completes the online visit"
+  },
+  {
+   "t": 1798231997.094574,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798231999.3074682,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232001.8260577,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232004.0460503,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232006.9191902,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232009.4830806,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232012.3377917,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232014.8979704,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232014.8980339,
+   "kind": "step_end",
+   "id": "D5",
+   "status": "PASS"
+  },
+  {
+   "t": 1798232014.8980374,
+   "kind": "step_start",
+   "id": "D6"
+  },
+  {
+   "t": 1798232014.898039,
+   "kind": "cap",
+   "text": "Permission check: the doctor cannot open the platform console"
+  },
+  {
+   "t": 1798232016.3403192,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232018.552223,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232018.5522318,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798232019.2141106,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798232019.2142103,
+   "kind": "step_end",
+   "id": "D6",
+   "status": "PASS"
+  },
+  {
+   "t": 1798232019.2142184,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798232025.0118139,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798232025.0118177,
+   "kind": "step_start",
+   "id": "D7"
+  },
+  {
+   "t": 1798232025.011821,
+   "kind": "cap",
+   "text": "Front desk completes the checked-in visit APT-20501"
+  },
+  {
+   "t": 1798232025.0118575,
+   "kind": "signin_start",
+   "email": "rec1@demo.med",
+   "show": false
+  },
+  {
+   "t": 1798232029.477687,
+   "kind": "signin_end",
+   "email": "rec1@demo.med"
+  },
+  {
+   "t": 1798232039.9797904,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232042.375663,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232042.3757544,
+   "kind": "step_end",
+   "id": "D7",
+   "status": "PASS"
+  },
+  {
+   "t": 1798232042.3757598,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798232048.078838,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798232048.078841,
+   "kind": "scene",
+   "key": "lab",
+   "title": "Laboratory",
+   "sub": "Lab desk confirms & checks in · specimen · results · independent review · release"
+  },
+  {
+   "t": 1798232048.0788743,
+   "kind": "step_start",
+   "id": "E1"
+  },
+  {
+   "t": 1798232048.0788763,
+   "kind": "signin_start",
+   "email": "labdesk@demo.med",
+   "show": false
+  },
+  {
+   "t": 1798232052.5759254,
+   "kind": "signin_end",
+   "email": "labdesk@demo.med"
+  },
+  {
+   "t": 1798232053.328966,
+   "kind": "cap",
+   "text": "Lab front desk: confirm the lab request APT-20503 and check the patient in"
+  },
+  {
+   "t": 1798232063.7328987,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232065.941459,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232065.9414632,
+   "kind": "cap",
+   "text": "The patient has not read the lab’s instructions yet — preparation never blocks check-in or lab work"
+  },
+  {
+   "t": 1798232065.941529,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798232067.4233344,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798232068.9666593,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232071.5191257,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232085.3443754,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232087.5581138,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232087.558209,
+   "kind": "step_end",
+   "id": "E1",
+   "status": "PASS"
+  },
+  {
+   "t": 1798232087.5582187,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798232093.3423932,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798232093.3423996,
+   "kind": "step_start",
+   "id": "E2"
+  },
+  {
+   "t": 1798232093.3424046,
+   "kind": "signin_start",
+   "email": "lab2@demo.med",
+   "show": false
+  },
+  {
+   "t": 1798232097.9129617,
+   "kind": "signin_end",
+   "email": "lab2@demo.med"
+  },
+  {
+   "t": 1798232098.679595,
+   "kind": "cap",
+   "text": "Lab staff: specimens → results pipeline; collect the specimen (barcode required)"
+  },
+  {
+   "t": 1798232098.6797032,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232101.0760343,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232109.2111104,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232111.4269805,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232120.5054314,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232122.7125745,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232122.7126288,
+   "kind": "step_end",
+   "id": "E2",
+   "status": "PASS"
+  },
+  {
+   "t": 1798232122.7126324,
+   "kind": "step_start",
+   "id": "E3"
+  },
+  {
+   "t": 1798232122.7126346,
+   "kind": "cap",
+   "text": "Enter results and submit for independent review"
+  },
+  {
+   "t": 1798232142.2395759,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232144.4463227,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232152.290161,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232155.0162268,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232155.0631366,
+   "kind": "step_end",
+   "id": "E3",
+   "status": "PASS"
+  },
+  {
+   "t": 1798232155.0631402,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798232160.7164078,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798232160.716411,
+   "kind": "step_start",
+   "id": "E4"
+  },
+  {
+   "t": 1798232160.7164142,
+   "kind": "signin_start",
+   "email": "labreview@demo.med",
+   "show": false
+  },
+  {
+   "t": 1798232165.1014395,
+   "kind": "signin_end",
+   "email": "labreview@demo.med"
+  },
+  {
+   "t": 1798232165.8561394,
+   "kind": "cap",
+   "text": "Different staff member (diagnostic reviewer) approves, then releases to the patient"
+  },
+  {
+   "t": 1798232165.856229,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232168.0660555,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232171.5360432,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232173.7518837,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232181.7312825,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232183.939634,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232190.3574588,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232192.9232605,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232192.9700725,
+   "kind": "step_end",
+   "id": "E4",
+   "status": "PASS"
+  },
+  {
+   "t": 1798232192.9700766,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798232198.6048572,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798232198.604859,
+   "kind": "scene",
+   "key": "provider",
+   "title": "Provider admin",
+   "sub": "Overview · management pages · branches · visit preparation settings"
+  },
+  {
+   "t": 1798232198.604901,
+   "kind": "step_start",
+   "id": "F1"
+  },
+  {
+   "t": 1798232198.6049025,
+   "kind": "signin_start",
+   "email": "padmin@demo.med",
+   "show": false
+  },
+  {
+   "t": 1798232203.0597847,
+   "kind": "signin_end",
+   "email": "padmin@demo.med"
+  },
+  {
+   "t": 1798232203.814564,
+   "kind": "cap",
+   "text": "Provider overview: status counts add up to the period total"
+  },
+  {
+   "t": 1798232203.8146622,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232206.5494606,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232209.9920416,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232212.1979501,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232215.6592314,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232217.8708448,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232221.3452275,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232223.5553687,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232226.9970229,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232229.2038255,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232229.2039292,
+   "kind": "step_end",
+   "id": "F1",
+   "status": "PASS"
+  },
+  {
+   "t": 1798232229.2039354,
+   "kind": "step_start",
+   "id": "F2"
+  },
+  {
+   "t": 1798232229.2039397,
+   "kind": "cap",
+   "text": "Branches: an in-use branch cannot be deactivated; add a new branch"
+  },
+  {
+   "t": 1798232238.3374522,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232240.5531337,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232254.6236784,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232257.1880019,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232257.264118,
+   "kind": "step_end",
+   "id": "F2",
+   "status": "PASS"
+  },
+  {
+   "t": 1798232257.2641227,
+   "kind": "step_start",
+   "id": "F4"
+  },
+  {
+   "t": 1798232257.2641249,
+   "kind": "cap",
+   "text": "Visit preparation settings: payment policy and steps per visit type (used for future confirmations)"
+  },
+  {
+   "t": 1798232260.6663055,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232263.0575347,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232263.1500473,
+   "kind": "step_end",
+   "id": "F4",
+   "status": "PASS"
+  },
+  {
+   "t": 1798232263.1500509,
+   "kind": "step_start",
+   "id": "F3"
+  },
+  {
+   "t": 1798232263.150052,
+   "kind": "cap",
+   "text": "Boundary: provider admins see report metadata only, never clinical content"
+  },
+  {
+   "t": 1798232264.6113791,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232267.0014796,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232268.2857985,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232270.488338,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232270.4884257,
+   "kind": "step_end",
+   "id": "F3",
+   "status": "PASS"
+  },
+  {
+   "t": 1798232270.4884331,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798232271.142257,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798232271.1422615,
+   "kind": "scene",
+   "key": "admin",
+   "title": "Platform admin",
+   "sub": "Providers · users · roles · analytics · audit log"
+  },
+  {
+   "t": 1798232271.1423163,
+   "kind": "step_start",
+   "id": "G1"
+  },
+  {
+   "t": 1798232271.142318,
+   "kind": "cap",
+   "text": "Separate platform operator sign-in"
+  },
+  {
+   "t": 1798232273.7657533,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232275.975637,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232281.124472,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232283.6866002,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232287.1735635,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232289.3845887,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232292.8952532,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232295.108695,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232298.583878,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232300.7960799,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232304.2245216,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232306.4318922,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232309.8588552,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232312.069662,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232312.0697696,
+   "kind": "step_end",
+   "id": "G1",
+   "status": "PASS"
+  },
+  {
+   "t": 1798232312.0697775,
+   "kind": "step_start",
+   "id": "G2"
+  },
+  {
+   "t": 1798232312.0697813,
+   "kind": "cap",
+   "text": "Suspend a user: a reason is required; then reactivate"
+  },
+  {
+   "t": 1798232321.2731369,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232323.4771252,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232331.3199406,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232333.7069705,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232339.4447598,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232341.6537564,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232341.65388,
+   "kind": "step_end",
+   "id": "G2",
+   "status": "PASS"
+  },
+  {
+   "t": 1798232341.6538904,
+   "kind": "step_start",
+   "id": "G3"
+  },
+  {
+   "t": 1798232341.6538959,
+   "kind": "cap",
+   "text": "Boundary: the platform admin cannot open patient charts"
+  },
+  {
+   "t": 1798232343.069611,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232345.2901807,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232345.2901866,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798232346.5925791,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798232346.5925841,
+   "kind": "cap",
+   "text": "Audit log: access decisions are recorded"
+  },
+  {
+   "t": 1798232346.5926516,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232348.975262,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232348.9753437,
+   "kind": "step_end",
+   "id": "G3",
+   "status": "PASS"
+  },
+  {
+   "t": 1798232348.97535,
+   "kind": "cut_start"
+  },
+  {
+   "t": 1798232354.8909793,
+   "kind": "cut_end"
+  },
+  {
+   "t": 1798232354.8909912,
+   "kind": "scene",
+   "key": "verify",
+   "title": "Cross-role verification",
+   "sub": "What the patient sees after the staff actions"
+  },
+  {
+   "t": 1798232354.8914154,
+   "kind": "step_start",
+   "id": "H1"
+  },
+  {
+   "t": 1798232354.8914313,
+   "kind": "signin_start",
+   "email": "marwan@demo.med",
+   "show": false
+  },
+  {
+   "t": 1798232359.512337,
+   "kind": "signin_end",
+   "email": "marwan@demo.med"
+  },
+  {
+   "t": 1798232360.268192,
+   "kind": "cap",
+   "text": "Patient: APT-20501 is now Completed, with its full history"
+  },
+  {
+   "t": 1798232366.6814604,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232369.0774174,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232369.0866408,
+   "kind": "step_end",
+   "id": "H1",
+   "status": "PASS"
+  },
+  {
+   "t": 1798232369.0866444,
+   "kind": "step_start",
+   "id": "H2"
+  },
+  {
+   "t": 1798232369.0866463,
+   "kind": "cap",
+   "text": "Patient: released lab result shows the value exactly as entered"
+  },
+  {
+   "t": 1798232374.9105072,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232377.644882,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232377.776382,
+   "kind": "step_end",
+   "id": "H2",
+   "status": "PASS"
+  },
+  {
+   "t": 1798232377.7763867,
+   "kind": "step_start",
+   "id": "H3"
+  },
+  {
+   "t": 1798232377.7763891,
+   "kind": "cap",
+   "text": "Patient: the doctor’s released note is in the record"
+  },
+  {
+   "t": 1798232384.1903877,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232386.4065652,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232386.4066565,
+   "kind": "step_end",
+   "id": "H3",
+   "status": "PASS"
+  },
+  {
+   "t": 1798232386.4066634,
+   "kind": "step_start",
+   "id": "H4"
+  },
+  {
+   "t": 1798232386.4066696,
+   "kind": "cap",
+   "text": "Patient: the front-desk request ESC-01003 shows Resolved"
+  },
+  {
+   "t": 1798232389.938549,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232392.502393,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232392.5026598,
+   "kind": "step_end",
+   "id": "H4",
+   "status": "PASS"
+  },
+  {
+   "t": 1798232392.5077274,
+   "kind": "rec_stop",
+   "tag": "desk"
+  },
+  {
+   "t": 1798232392.681769,
+   "kind": "rec_start",
+   "tag": "phone"
+  },
+  {
+   "t": 1798232392.681772,
+   "kind": "scene",
+   "key": "phone",
+   "title": "Phone · Arabic",
+   "sub": "Same product on a 375 px phone, right-to-left"
+  },
+  {
+   "t": 1798232392.6818187,
+   "kind": "step_start",
+   "id": "I1"
+  },
+  {
+   "t": 1798232395.1756923,
+   "kind": "cap",
+   "text": "Arabic homepage on a phone"
+  },
+  {
+   "t": 1798232395.1758258,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232397.7424037,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232398.6603048,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232400.8678021,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232403.7497787,
+   "kind": "cap",
+   "text": "Patient home in Arabic with the central Ask tab"
+  },
+  {
+   "t": 1798232403.7498574,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232406.1464665,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232406.9054976,
+   "kind": "cap",
+   "text": "Assistant on the phone: composer above the tab bar"
+  },
+  {
+   "t": 1798232409.4500725,
+   "kind": "hold_start"
+  },
+  {
+   "t": 1798232412.518523,
+   "kind": "hold_end"
+  },
+  {
+   "t": 1798232412.583825,
+   "kind": "step_end",
+   "id": "I1",
+   "status": "PASS"
+  },
+  {
+   "t": 1798232412.5846703,
+   "kind": "rec_stop",
+   "tag": "phone"
+  },
+  {
+   "t": 1798232412.613546,
+   "kind": "end"
+  }
+ ]
+}

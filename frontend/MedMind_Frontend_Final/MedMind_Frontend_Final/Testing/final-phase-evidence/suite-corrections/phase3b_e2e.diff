@@ -1,0 +1,21 @@
+--- phase-3b/evidence/phase3b_e2e.py (before)
++++ phase-3b/evidence/phase3b_e2e.py (final phase)
+@@ -104,11 +104,16 @@
+             cards = res.locator('.hx-prov')
+             n = cards.count()
+             must(n >= 1, 'no sample results for Dermatology')
++            # Final phase (documented correction of an outdated expectation): the guest's "Sign in to book" link now
++            # targets the provider's booking page, and the route guard sends the guest to /login first and back
++            # afterwards. Originally: a[href="/login"]. The checks themselves are unchanged.
++            book = 'a[data-testid="home-result-book"][href^="/patient/providers/"]'
+             for i in range(n):
+-                must(cards.nth(i).locator('a[href="/login"]').count() == 1, 'result without sign-in-to-book link')
++                link = cards.nth(i).locator(book)
++                must(link.count() == 1 and 'Sign in to book' in link.inner_text(), 'result without sign-in-to-book link')
+             must('sample directory' in res.inner_text(), 'results not labelled as sample directory')
+             snap(page, 'home-search__en__1440', full=False)
+-            cards.first.locator('a[href="/login"]').click()
++            cards.first.locator(book).click()
+             page.wait_for_load_state('networkidle')
+             must(page.url.rstrip('/').endswith('/login'), f'booking from the homepage bypassed sign-in: {page.url}')
+             must(not state(page).get('user'), 'guest was signed in by the homepage')

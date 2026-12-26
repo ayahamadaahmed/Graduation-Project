@@ -1,0 +1,48 @@
+PASS [L] remember me on: a second tab of the same browser opens signed in  {"tab2": "MM / Marwan Mohamed / Patient"}
+PASS [L] reloading both tabs keeps the valid session
+FAIL [L] L: scenario stopped by an exception  {"error": "TimeoutError: Page.wait_for_function: Timeout 6000ms exceeded."}
+Traceback (most recent call last):
+  File "C:\Users/ahmed elsadany/Desktop/MedMind_UI_Correction/docs/product-experience-implementation/final-phase/evidence\e2e_final.py", line 750, in run
+    errs = fn(br)
+  File "C:\Users/ahmed elsadany/Desktop/MedMind_UI_Correction/docs/product-experience-implementation/final-phase/evidence\e2e_final.py", line 430, in scenario_l
+    t2.pg.wait_for_function("n => document.querySelectorAll('[data-testid=conv-item]').length > n", arg=n0, timeout=6000)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ahmed elsadany\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py", line 21268, in wait_for_function
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.wait_for_function(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        )
+        ^
+    )
+    ^
+  File "C:\Users\ahmed elsadany\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\Users\ahmed elsadany\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\page.py", line 1609, in wait_for_function
+    return await self._main_frame.wait_for_function(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        expression=expression, arg=arg, timeout=timeout, polling=polling
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\ahmed elsadany\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\frame.py", line 1209, in wait_for_function
+    result = await self._channel.waitForFunction(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "C:\Users\ahmed elsadany\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "C:\Users\ahmed elsadany\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py", line 387, in finish
+    raise e from None
+  File "C:\Users\ahmed elsadany\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ahmed elsadany\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 6000ms exceeded.
+L: 2 passed, 1 failed

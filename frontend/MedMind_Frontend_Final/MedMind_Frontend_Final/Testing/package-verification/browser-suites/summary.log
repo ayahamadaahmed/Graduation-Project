@@ -1,0 +1,34 @@
+### phase2a
+=== 16 passed, 0 failed; console errors: 16 total, 0 unexpected ===
+documented: (16, 0) -> as documented
+### phase2b1
+=== 20 passed, 0 failed; console errors: 0 total, 0 unexpected ===
+documented: (20, 0) -> as documented
+### phase2b2
+=== 21 passed, 1 failed; console errors: 0 total, 0 unexpected ===
+documented: (21, 1) -> as documented  (check 7/21 fails by design: it forges a doctor identity in browser storage, which the session rules refuse; the same rule passes through a real sign-in in e2e_final scenario K)
+### phase2bfinal
+=== 30 passed, 1 failed; console errors: 0 total, 0 unexpected ===
+documented: (30, 1) -> as documented  (check B2 fails by design (same reason as phase2b2 7/21); covered by e2e_final scenario K)
+### phase3b
+=== 20 passed, 0 failed; console errors: 0 total, 0 unexpected ===
+documented: (20, 0) -> as documented
+### phase4
+=== 17 passed, 0 failed; console errors: 0 total, 0 unexpected ===
+documented: (17, 0) -> as documented
+### original
+=== 20 passed, 0 failed; console errors: 0 ===
+documented: (20, 0) -> as documented  (original visual-QA smoke test (delivery copy))
+### e2e_final
+=== 118 passed, 3 failed (193 s) ===
+documented: (121, 0) -> DIFFERS  (final-phase scenarios A-L)
+### visual_qa
+=== 558 passed, 0 failed ===
+documented: (558, 0) -> as documented  (EN/AR, 7 widths 360-1440 px)
+### extra
+=== 17 passed, 0 failed of 17
+documented: (17, 0) -> as documented  (supplementary acceptance checks X1-X17)
+### repro
+no defect reproduced
+documented: None -> as documented  (cross-tab reproduction S1-S3; passes when no scenario reports DEFECT)
+=== ALL AS DOCUMENTED: False

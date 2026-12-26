@@ -1,0 +1,14 @@
+{
+ "file": "<verification-dir>\\pkg-verify-1\\MedMind_Frontend_Final\\MedMind_Final_Workflow_Demo.mp4",
+ "size_bytes": 48436845,
+ "codec": "h264",
+ "width": 1920,
+ "height": 1080,
+ "pix_fmt": "yuv420p",
+ "fps": 25.0,
+ "container_duration_s": 589.88,
+ "decoded_frames": 14747,
+ "last_frame_pts_s": 589.84,
+ "decoded_duration_s": 589.88
+}
+contact sheets: 7

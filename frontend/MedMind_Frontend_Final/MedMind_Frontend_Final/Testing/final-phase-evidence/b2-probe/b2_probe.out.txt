@@ -1,0 +1,4 @@
+/doctor/ai-reports/REP-AI-801 -> /login | main: 0 | stored user: None
+   h1: Your workspace for appointments, patients and results.
+/doctor/patients/P-1002 -> /login | main: 0 | stored user: None
+   h1: Your workspace for appointments, patients and results.

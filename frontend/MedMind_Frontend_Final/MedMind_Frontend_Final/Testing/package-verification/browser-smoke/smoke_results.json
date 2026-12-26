@@ -1,0 +1,147 @@
+{
+ "dev": "http://localhost:5191",
+ "preview": "http://localhost:5192",
+ "results": [
+  {
+   "id": "P1",
+   "check": "Homepage loads with styles and self-hosted fonts",
+   "status": "PASS",
+   "detail": "title \"MedMind\"; fonts loaded ['Alexandria', 'IBM Plex Mono', 'IBM Plex Sans', 'Noto Sans Arabic']; --forest-700 #1F4D42; 5 style sheets",
+   "s": 1.6
+  },
+  {
+   "id": "P2",
+   "check": "Guest opening a protected page is sent to sign-in",
+   "status": "PASS",
+   "detail": "/login",
+   "s": 0.7
+  },
+  {
+   "id": "P3",
+   "check": "Patient sign-in with a demo card returns to the requested page; reload keeps the session",
+   "status": "PASS",
+   "detail": "demo card filled the form; signed in as Marwan and returned to the requested page /patient/appointments; reload keeps the session",
+   "s": 0.9
+  },
+  {
+   "id": "P4",
+   "check": "Patient books an in-person visit (request submitted, listed)",
+   "status": "PASS",
+   "detail": "request APT-20501 (Sun 27 Dec · 13 free slots 09:30) sent as \"Not confirmed yet\"; listed under My appointments → Requests as Pending",
+   "s": 2.1
+  },
+  {
+   "id": "P5",
+   "check": "Assistant answers a question (simulated)",
+   "status": "PASS",
+   "detail": "simulated reply: \"Your next requested appointment (pending — the front desk has not confirmed it yet): 27 De\"",
+   "s": 2.1
+  },
+  {
+   "id": "P6",
+   "check": "Arabic: right-to-left layout and Arabic font",
+   "status": "PASS",
+   "detail": "dir=rtl, fonts ['Alexandria', 'IBM Plex Mono', 'IBM Plex Sans', 'Noto Sans Arabic']; switched back to English",
+   "s": 0.9
+  },
+  {
+   "id": "P7",
+   "check": "Sign-out",
+   "status": "PASS",
+   "detail": "sign-out returns to /login; /patient then requires sign-in",
+   "s": 1.0
+  },
+  {
+   "id": "S1",
+   "check": "Front desk dashboard",
+   "status": "PASS",
+   "detail": "/reception dashboard \"Front desk\"; the patient request APT-20501 is waiting in Requests",
+   "s": 1.9
+  },
+  {
+   "id": "S2",
+   "check": "Doctor dashboard",
+   "status": "PASS",
+   "detail": "/doctor dashboard \"Next clinic day\"",
+   "s": 1.3
+  },
+  {
+   "id": "S3",
+   "check": "Laboratory dashboard",
+   "status": "PASS",
+   "detail": "/lab dashboard \"Lab\"",
+   "s": 1.2
+  },
+  {
+   "id": "S4",
+   "check": "Provider admin dashboard",
+   "status": "PASS",
+   "detail": "/provider dashboard \"Overview\"",
+   "s": 1.2
+  },
+  {
+   "id": "S5",
+   "check": "Platform admin dashboard",
+   "status": "PASS",
+   "detail": "/admin dashboard \"Overview\"",
+   "s": 1.1
+  },
+  {
+   "id": "M1",
+   "check": "Phone viewport (390 px)",
+   "status": "PASS",
+   "detail": "390 x 844: no horizontal overflow on the homepage or the patient home",
+   "s": 1.8
+  },
+  {
+   "id": "B1",
+   "check": "Production build (vite preview): render, fonts, deep link, sign-in",
+   "status": "PASS",
+   "detail": "production build renders; fonts ['Alexandria', 'IBM Plex Mono', 'IBM Plex Sans', 'Noto Sans Arabic']; deep link /patient/appointments → sign-in; doctor sign-in works",
+   "s": 2.1
+  },
+  {
+   "id": "N1",
+   "check": "No failed requests, HTTP errors, console errors or page errors (whole run)",
+   "status": "PASS",
+   "detail": "1181 responses; failed 0; HTTP>=400 0; console errors 0; page errors 0; woff2 fonts served [('alexandria-arabic.woff2', 200), ('alexandria-latin-9GNYQ01K.woff2', 304), ('alexandria-latin.woff2', 304), ('ibm-plex-mono-latin-400-B6RhGwqP.woff2', 304), ('ibm-plex-mono-latin-400.woff2', 304), ('ibm-plex-mono-latin-500-DCk7SIos.woff2', 304), ('ibm-plex-mono-latin-500.woff2', 304), ('ibm-plex-sans-latin-IvpUvPa2.woff2', 304), ('ibm-plex-sans-latin.woff2', 304), ('noto-sans-arabic-arabic-BhzieyvS.woff2', 304), ('noto-sans-arabic-arabic.woff2', 304)]"
+  }
+ ],
+ "network": {
+  "requests": 1181,
+  "failed": [],
+  "http_errors": [],
+  "fonts": {
+   "alexandria-latin.woff2": 304,
+   "ibm-plex-mono-latin-400.woff2": 304,
+   "ibm-plex-sans-latin.woff2": 304,
+   "ibm-plex-mono-latin-500.woff2": 304,
+   "noto-sans-arabic-arabic.woff2": 304,
+   "alexandria-arabic.woff2": 200,
+   "alexandria-latin-9GNYQ01K.woff2": 304,
+   "ibm-plex-sans-latin-IvpUvPa2.woff2": 304,
+   "ibm-plex-mono-latin-400-B6RhGwqP.woff2": 304,
+   "ibm-plex-mono-latin-500-DCk7SIos.woff2": 304,
+   "noto-sans-arabic-arabic-BhzieyvS.woff2": 304
+  },
+  "console_errors": [],
+  "page_errors": []
+ },
+ "state": {
+  "home_style": {
+   "loadedFamilies": [
+    "Alexandria",
+    "IBM Plex Mono",
+    "IBM Plex Sans",
+    "Noto Sans Arabic"
+   ],
+   "bodyFont": "\"IBM Plex Sans\", \"Noto Sans Arabic\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+   "bodyBg": "rgb(245, 241, 234)",
+   "token": "#1F4D42",
+   "sheets": 5,
+   "dir": "ltr",
+   "overflowX": 0
+  },
+  "ref": "APT-20501"
+ }
+}

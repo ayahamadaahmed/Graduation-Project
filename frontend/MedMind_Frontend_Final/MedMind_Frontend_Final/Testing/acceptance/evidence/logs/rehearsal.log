@@ -1,0 +1,151 @@
+
+=== Public website — Homepage · search · language · registration · sign-in
+  · The public MedMind homepage (sample data, prototype)
+PASS A1 Homepage sections and footer render
+  · Section navigation in the header
+PASS A2 Header section links scroll to their sections
+  · Guest search: specialty with total vs shown count
+PASS A3 Search counts and Show more
+  · Search by doctor name: the match is shown on the card
+PASS A4 Search by doctor name
+  · Language switch: Arabic, right-to-left
+PASS A5 Arabic / English switch
+  · Booking from public search requires sign-in
+PASS A6 Public search hands booking to authentication
+  · Registration with fictional demo data (validation first)
+PASS A7 Demo self-registration
+  · Sign out, then sign in with the patient demo account
+  · A wrong password is refused (the form is no longer a length-only check)
+PASS A8 Logout, wrong password, login
+
+=== Patient — Booking (in-person and online) · appointments · records · upload · assistant
+  · Patient home: next visit, requests, results
+PASS B1 Patient dashboard
+  · Find care: search a doctor, open the facility
+PASS B2 Find care → facility → doctor
+  · Visit type: in-person (fee shown)
+  · Date: the clinic day Sun 27 Dec; times in morning, afternoon and evening light
+PASS B3 Visit type, date and time with day-part atmosphere
+  · Review and submit: the request is Pending until the front desk confirms
+  · Request APT-20501 sent: status Pending — not confirmed until the front desk confirms it
+PASS B4 Submit appointment request
+  · Second request: an online consultation — this provider asks for advance payment before joining
+PASS B4b Online consultation request
+  · Appointments → Requests: the new request is Pending
+PASS B5 Request visible with Pending status
+  · Cancelling needs a reason (kept here); rescheduling refuses the same time
+PASS B6 Cancellation and reschedule safeguards
+  · Lab test booking at Nile Diagnostic Labs (for the laboratory journey)
+PASS B7 Lab test request
+  · Medical record and a released report
+PASS B8 Medical record and released reports
+  · Upload a synthetic sample report through the interface
+PASS B9 Upload a synthetic report
+  · Notification centre (in-app only; nothing is sent by SMS or e-mail)
+PASS B10 Notification centre
+  · Assistant (simulated): next appointment
+  · Assistant: latest released results (quoted exactly, no interpretation)
+  · Assistant: finding care
+PASS B11 Assistant answers appointment, results and find-care questions
+  · Assistant → front desk: create an escalation request
+PASS B12 Assistant escalation to the front desk
+  · Conversation history: start a new chat, restore the earlier one
+PASS B13 Conversation history
+
+=== Front desk (Receptionist) — Confirm · preparation summary · search · walk-in · escalation
+  · Front-desk home: counters for the clinic day and pending requests
+PASS C1 Front-desk dashboard
+  · Front desk: the patient’s request APT-20501 is waiting — find it by its reference and confirm it
+PASS C2 Confirm the patient’s request
+  · Confirm the online request APT-20502: the desk sees a preparation summary (step states and payment status only)
+PASS C2b Confirm the online request; preparation summary
+  · Patient search by name
+PASS C3 Patient search
+  · Register a walk-in (no MedMind profile)
+PASS C5 Walk-in registration
+  · Escalation ESC-01003 from the patient’s assistant chat: assign, review, resolve with a note
+PASS C6 Handle the assistant escalation
+  · Permission check: the front desk cannot open the doctor workspace
+PASS C7 Reception cannot open doctor workspace
+
+=== Visit preparation & arrival — Prepare for your visit · simulated payment · readiness · check-in
+  · Patient: APT-20501 is now confirmed — the patient is asked to prepare for the visit
+  · Notification centre: the front desk’s confirmation arrived (in-app only)
+  · APT-20501 · in-person: the fee is paid at the facility; read the clinic’s instructions
+PASS P1 Confirmation notice and in-person visit preparation (pay at the facility)
+  · APT-20502 · online consultation: joining waits for the required advance payment
+  · Confirm contact details and the short visit form
+  · Simulated advance payment — no card details; the first attempt is declined
+  · Retry: the simulated payment succeeds and the visit is ready
+PASS P2 Online consultation: required advance payment (simulated)
+  · Waiting room: join is open; recording consent not yet given → declined → given
+  · Join, open the demo controls and keep them open at human pace (D-1 retest, no waiting workaround)
+PASS B14 Video visit: consent states and demo controls at human pace (D-1 retest)
+  · Front desk: the patient arrives for APT-20501 on Sun 27 Dec and is checked in
+PASS C4 Check-in
+
+=== Doctor — Worklist · chart · note · AI documentation review · video clinic
+  · Doctor: the checked-in patient (APT-20501) leads the worklist
+PASS D1 Doctor worklist
+  · Schedule (day view of the clinic day)
+PASS D2 Doctor schedule
+  · Open the chart from the visit and write a note
+  · Release the note to the patient (locks it)
+PASS D3 Clinical note for the visit
+  · AI documentation review: attest each section, approve, then release separately
+PASS D4 AI documentation review
+  · Before the online visit APT-20502: the patient’s pre-visit answers — no payment details for clinicians
+  · Video clinic (simulated): consent is read-only for the doctor; ending the call completes the online visit
+PASS D5 Doctor: pre-visit information and video visit
+  · Permission check: the doctor cannot open the platform console
+PASS D6 Doctor cannot open admin console
+  · Front desk completes the checked-in visit APT-20501
+PASS D7 Desk completes the in-person visit
+
+=== Laboratory — Lab desk confirms & checks in · specimen · results · independent review · release
+  · Lab front desk: confirm the lab request APT-20503 and check the patient in
+  · The patient has not read the lab’s instructions yet — preparation never blocks check-in or lab work
+PASS E1 Lab desk confirms and checks in (preparation never blocks)
+  · Lab staff: specimens → results pipeline; collect the specimen (barcode required)
+PASS E2 Specimen collection
+  · Enter results and submit for independent review
+PASS E3 Result entry and submission
+  · Different staff member (diagnostic reviewer) approves, then releases to the patient
+PASS E4 Independent review and release
+
+=== Provider admin — Overview · management pages · branches · visit preparation settings
+  · Provider overview: status counts add up to the period total
+PASS F1 Provider admin pages
+  · Branches: an in-use branch cannot be deactivated; add a new branch
+PASS F2 Branch management
+  · Visit preparation settings: payment policy and steps per visit type (used for future confirmations)
+PASS F4 Visit preparation settings
+  · Boundary: provider admins see report metadata only, never clinical content
+PASS F3 Provider admin boundaries
+
+=== Platform admin — Providers · users · roles · analytics · audit log
+  · Separate platform operator sign-in
+PASS G1 Platform admin pages
+  · Suspend a user: a reason is required; then reactivate
+PASS G2 User suspension and reactivation
+  · Boundary: the platform admin cannot open patient charts
+  · Audit log: access decisions are recorded
+PASS G3 Platform admin cannot read medical records
+
+=== Cross-role verification — What the patient sees after the staff actions
+  · Patient: APT-20501 is now Completed, with its full history
+PASS H1 Patient sees both completed visits
+  · Patient: released lab result shows the value exactly as entered
+PASS H2 Patient sees the released lab result
+  · Patient: the doctor’s released note is in the record
+PASS H3 Patient sees the released doctor note
+  · Patient: the front-desk request ESC-01003 shows Resolved
+PASS H4 Patient sees the resolved escalation
+
+=== Phone · Arabic — Same product on a 375 px phone, right-to-left
+  · Arabic homepage on a phone
+  · Patient home in Arabic with the central Ask tab
+  · Assistant on the phone: composer above the tab bar
+PASS I1 Phone layout in Arabic
+
+=== 56 passed, 0 failed of 56 · 0 frames · 163 s

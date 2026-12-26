@@ -1,0 +1,18 @@
+PASS X1 Wrong password is refused
+PASS X2 Guests are sent to sign-in for every portal
+PASS X3 Patient cannot open staff portals
+PASS X4 Lab staff scope
+PASS X5 Front desk sees no clinical record
+PASS X6 Provider admin cannot open charts or other portals
+PASS X7 Platform admin cannot open medical records
+PASS X8 Non-operator accounts cannot use the platform console sign-in
+PASS X9 Reschedule and withdraw (completed)
+PASS X10 Footer and contact links
+PASS X11 Keyboard search on the homepage
+PASS X12 Arabic desktop (1280 px): all portals
+PASS X13 Arabic phone (375 px): all portals
+PASS X14 English phone (375 px): all portals
+PASS X15 English tablet (768 px): all portals
+PASS X16 Phone booking bar sits above the tab bar (live viewport)
+PASS X17 Two tabs: signing out in one signs out the other; a later change cannot restore the session
+=== 17 passed, 0 failed of 17

@@ -1,0 +1,17 @@
+--- phase-4/evidence/phase4_e2e.py (before)
++++ phase-4/evidence/phase4_e2e.py (final phase)
+@@ -259,8 +259,13 @@
+             while page.get_by_test_id('home-results-more').count():
+                 page.get_by_test_id('home-results-more').click(); page.wait_for_timeout(200)
+             must(page.get_by_test_id('home-result').count() == total, 'not every match is reachable')
++            # Final phase (documented correction of an outdated expectation): the guest's "Sign in to book" link now
++            # targets the provider's booking page and the route guard sends a guest to /login first (checked by
++            # Phase 3B H1). Originally: a[href="/login"].
++            book = 'a[data-testid="home-result-book"][href^="/patient/providers/"]'
+             for i in range(page.get_by_test_id('home-result').count()):
+-                must(page.get_by_test_id('home-result').nth(i).locator('a[href="/login"]').count() == 1, 'booking does not go through sign-in')
++                link = page.get_by_test_id('home-result').nth(i).locator(book)
++                must(link.count() == 1 and 'Sign in to book' in link.inner_text(), 'booking does not go through sign-in')
+             must('sample directory' in res.inner_text(), 'results not labelled as sample directory')
+             return {'total': total, 'first_page': shown}
+         check('S1 · search counts: "Showing X of N", "Show more" reaches every match, booking stays behind sign-in', t_counts)

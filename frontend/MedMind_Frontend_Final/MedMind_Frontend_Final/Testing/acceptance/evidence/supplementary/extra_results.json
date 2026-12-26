@@ -1,0 +1,138 @@
+[
+ {
+  "id": "X1",
+  "area": "Authentication",
+  "name": "Wrong password is refused",
+  "expected": "Error shown; stays on sign-in",
+  "actual": "refused with: We couldn't sign you in\nThe e-mail or password is incorrect. Check both and try again, or ",
+  "status": "PASS"
+ },
+ {
+  "id": "X2",
+  "area": "Permissions",
+  "name": "Guests are sent to sign-in for every portal",
+  "expected": "All protected routes redirect to /login",
+  "actual": "{'/patient': '/login', '/doctor': '/login', '/reception': '/login', '/lab': '/login', '/provider': '/login', '/admin': '/login?portal=admin', '/patient/reports/R-1': '/login'}",
+  "status": "PASS"
+ },
+ {
+  "id": "X3",
+  "area": "Permissions",
+  "name": "Patient cannot open staff portals",
+  "expected": "Every staff portal refused",
+  "actual": "{'/doctor': 'refused', '/reception': 'refused', '/lab': 'refused', '/provider': 'refused', '/admin': 'refused'}",
+  "status": "PASS"
+ },
+ {
+  "id": "X4",
+  "area": "Permissions",
+  "name": "Lab staff scope",
+  "expected": "No booking confirmation; other labs’ and AI reports refused; other portals refused",
+  "actual": "{'lab staff confirm buttons': 0, 'R-3': 'refused', 'REP-AI-801': 'refused'}",
+  "status": "PASS"
+ },
+ {
+  "id": "X5",
+  "area": "Permissions",
+  "name": "Front desk sees no clinical record",
+  "expected": "Chart route refused; request details are administrative only",
+  "actual": "{'reception→chart': 'refused', 'details opened from': '/reception', 'desk details clinical helper': True}",
+  "status": "PASS"
+ },
+ {
+  "id": "X6",
+  "area": "Permissions",
+  "name": "Provider admin cannot open charts or other portals",
+  "expected": "Refused",
+  "actual": "{'/doctor/patients/P-1002': 'refused', '/admin': 'refused', '/reception': 'refused'}",
+  "status": "PASS"
+ },
+ {
+  "id": "X7",
+  "area": "Permissions",
+  "name": "Platform admin cannot open medical records",
+  "expected": "Charts, reports and results refused",
+  "actual": "{'/doctor/patients/P-1002': 'refused', '/patient/reports/R-1': 'refused', '/lab/review/LR-101': 'refused', '/provider': 'refused'}",
+  "status": "PASS"
+ },
+ {
+  "id": "X8",
+  "area": "Permissions",
+  "name": "Non-operator accounts cannot use the platform console sign-in",
+  "expected": "Refused",
+  "actual": "refused: can’t open the platform console",
+  "status": "PASS"
+ },
+ {
+  "id": "X9",
+  "area": "Patient",
+  "name": "Reschedule and withdraw (completed)",
+  "expected": "Reschedule returns to Pending; withdrawal needs a reason and moves to Cancelled",
+  "actual": "{'reschedule': '10:30 → 09:30, back to Pending (Requests)', 'withdraw': 'reason required; listed under Cancelled'}",
+  "status": "PASS"
+ },
+ {
+  "id": "X10",
+  "area": "Public",
+  "name": "Footer and contact links",
+  "expected": "Every internal footer link opens a page (or sign-in for protected pages)",
+  "actual": "{'/login': '/login', '/patient/assistant': '/login', '/patient/book': '/login', '/patient/find-care': '/login', '/patient/record': '/login', '/patient/reports': '/login', '/patient/teleconsult': '/login'}",
+  "status": "PASS"
+ },
+ {
+  "id": "X11",
+  "area": "Accessibility",
+  "name": "Keyboard search on the homepage",
+  "expected": "Search field reachable with Tab; Enter searches",
+  "actual": "search reachable by Tab, Enter submits",
+  "status": "PASS"
+ },
+ {
+  "id": "X12",
+  "area": "Arabic / responsive",
+  "name": "Arabic desktop (1280 px): all portals",
+  "expected": "RTL, no horizontal overflow, no crash",
+  "actual": "21 screens OK",
+  "status": "PASS"
+ },
+ {
+  "id": "X13",
+  "area": "Arabic / responsive",
+  "name": "Arabic phone (375 px): all portals",
+  "expected": "RTL, no horizontal overflow, no crash",
+  "actual": "21 screens OK",
+  "status": "PASS"
+ },
+ {
+  "id": "X14",
+  "area": "Arabic / responsive",
+  "name": "English phone (375 px): all portals",
+  "expected": "LTR, no horizontal overflow, no crash",
+  "actual": "21 screens OK",
+  "status": "PASS"
+ },
+ {
+  "id": "X15",
+  "area": "Arabic / responsive",
+  "name": "English tablet (768 px): all portals",
+  "expected": "LTR, no horizontal overflow, no crash",
+  "actual": "21 screens OK",
+  "status": "PASS"
+ },
+ {
+  "id": "X16",
+  "area": "Arabic / responsive",
+  "name": "Phone booking bar sits above the tab bar (live viewport)",
+  "expected": "Continue visible and clickable, not covered",
+  "actual": "bar bottom 575 ≤ tab bar top 592; Continue clickable",
+  "status": "PASS"
+ },
+ {
+  "id": "X17",
+  "area": "Session",
+  "name": "Two tabs: signing out in one signs out the other; a later change cannot restore the session",
+  "expected": "Tab 2 goes to sign-in by itself; protected pages stay closed in both tabs",
+  "actual": "tab 2 moved to sign-in when tab 1 signed out; after a saved change in tab 2 both tabs still go to sign-in",
+  "status": "PASS"
+ }
+]

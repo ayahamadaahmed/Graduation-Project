@@ -1,0 +1,108 @@
+/* ==========================================================================
+   MedMind — pre-visit preparation, payment simulation and readiness (final frontend phase)
+   Imported by the preparation components only (loaded with the pages that use them).
+   Living Light tokens only; logical properties throughout so Arabic mirrors correctly.
+   ========================================================================== */
+
+/* Readiness meter — one segment per required step (same visual family as the password meter) */
+.prep-meter { display: flex; gap: 4px; height: 6px; min-width: 120px; }
+.prep-meter i { flex: 1; border-radius: 3px; background: var(--limestone-200); }
+.prep-meter i.on { background: var(--forest-500); }
+.prep-meter.warn i.on { background: var(--terracotta-500); }
+.prep-meter.empty { display: none; }
+
+/* Summary card at the top of "Prepare for your visit" */
+.prep-head { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+.prep-head .ph-appt { display: flex; gap: 14px; align-items: flex-start; min-width: 0; }
+.prep-head .ph-appt h2 { font: 600 18px/26px var(--font-display); margin: 0; overflow-wrap: anywhere; }
+.prep-head .ph-appt p { margin: 2px 0 0; color: var(--text-secondary); font-size: 14px; overflow-wrap: anywhere; }
+.prep-head .ph-ready { display: grid; gap: 8px; justify-items: end; min-width: 180px; }
+.prep-head .ph-ready small { color: var(--text-tertiary); font-size: 12.5px; }
+@media (max-width: 640px) {
+  .prep-head { grid-template-columns: 1fr; }
+  .prep-head .ph-ready { justify-items: start; min-width: 0; }
+}
+
+/* Checklist — a short path to the visit: a rail with one marker per step */
+.prep-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.prep-item { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; position: relative; padding-block-end: 18px; }
+.prep-item:last-child { padding-block-end: 0; }
+.prep-item::before { /* rail between markers */
+  content: ""; position: absolute; inset-inline-start: 15px; top: 32px; bottom: 0; width: 2px; background: var(--border-subtle);
+}
+.prep-item:last-child::before { display: none; }
+.prep-dot {
+  width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; position: relative; z-index: 1;
+  background: var(--surface); border: 2px solid var(--border-default); color: var(--text-tertiary);
+}
+.prep-item[data-state="done"] .prep-dot { background: var(--forest-600); border-color: var(--forest-600); color: #fff; }
+.prep-item[data-state="failed"] .prep-dot { background: var(--terracotta-50); border-color: var(--terracotta-500); color: var(--terracotta-700); }
+.prep-item[data-state="info"] .prep-dot { background: var(--surface-sunken); border-color: var(--border-subtle); }
+.prep-body { display: grid; gap: 10px; min-width: 0; padding: 14px 16px; border: 1px solid var(--border-subtle); border-radius: 14px; background: var(--surface); }
+.prep-item[data-state="done"] .prep-body { background: var(--forest-50); border-color: var(--forest-100); }
+.prep-item[data-state="failed"] .prep-body { border-color: var(--terracotta-300); }
+.prep-item-head { display: flex; gap: 8px 12px; align-items: center; flex-wrap: wrap; }
+.prep-item-head h3 { font: 600 15.5px/22px var(--font-body); margin: 0; flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.prep-item-head .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.prep-body > p { margin: 0; color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
+.prep-done-line { font-size: 13px; color: var(--forest-700); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+/* Provider instructions (sample text is labelled) */
+.prep-instr { margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--surface-sunken); border-inline-start: 3px solid var(--forest-400); font-size: 14.5px; line-height: 1.7; white-space: pre-line; overflow-wrap: anywhere; }
+label.prep-check, .card label.prep-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; cursor: pointer; }
+.prep-check input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--forest-700); }
+
+/* Inline forms inside a step */
+.prep-form { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); align-items: start; }
+.prep-form .full { grid-column: 1 / -1; }
+.prep-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* Linked documents */
+.prep-docs { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.prep-docs li { display: flex; gap: 8px; align-items: center; font-size: 14px; min-width: 0; }
+.prep-docs li span { overflow-wrap: anywhere; min-width: 0; }
+
+/* Payment line and the simulation sheet */
+.prep-amount { font: 600 22px/28px var(--font-display); font-variant-numeric: tabular-nums; }
+.prep-sim { display: grid; gap: 14px; padding: 16px; border: 1.5px dashed var(--terracotta-300); border-radius: 14px; background: var(--terracotta-50); }
+.prep-sim .sim-tag { justify-self: start; font: 600 11px/16px var(--font-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--terracotta-700); background: var(--surface); border: 1px solid var(--terracotta-300); border-radius: 999px; padding: 2px 10px; }
+.prep-sim p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--text-primary); }
+.prep-attempts { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; color: var(--text-secondary); }
+.prep-attempts li { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* "No preparation needed" */
+.prep-none { display: flex; gap: 14px; align-items: flex-start; }
+.prep-none .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--forest-50); color: var(--forest-700); flex: none; }
+.prep-none h2 { font: 600 17px/24px var(--font-display); margin: 0 0 4px; }
+.prep-none p { margin: 0; color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
+
+/* Booking review / result: what the provider will ask after confirmation */
+.prep-preview { display: grid; gap: 8px; }
+.prep-preview ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 4px; font-size: 14px; }
+
+/* Compact summaries for the front desk, doctor and lab (no clinical content for the desk) */
+.prep-mini { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--surface); }
+.prep-mini .pm-row { display: flex; gap: 8px 12px; align-items: center; flex-wrap: wrap; font-size: 13.5px; }
+.prep-mini .pm-row b { font-weight: 600; }
+.prep-mini ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+.prep-mini ul li { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.prep-mini .pm-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border-default); flex: none; }
+.prep-mini .pm-dot.done { background: var(--forest-500); }
+.prep-mini .pm-dot.failed { background: var(--terracotta-500); }
+
+/* Dashboard card (patient home) */
+.prep-card { display: grid; gap: 10px; }
+.prep-card .pc-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+
+/* Provider admin settings */
+.prep-settings { display: grid; gap: 16px; }
+.prep-step-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(160px, 220px); gap: 12px; align-items: center; padding-block: 10px; border-bottom: 1px solid var(--border-subtle); }
+.prep-step-row:last-child { border-bottom: 0; }
+.prep-step-row .ps-text b { display: block; font-size: 14.5px; }
+.prep-step-row .ps-text span { font-size: 13px; color: var(--text-tertiary); }
+.prep-step-row .ps-extra { grid-column: 1 / -1; }
+@media (max-width: 560px) { .prep-step-row { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .prep-body, .prep-dot { transition: none; }
+}
