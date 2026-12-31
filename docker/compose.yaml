@@ -1,0 +1,183 @@
+# MedMind: the online consultation and its clinical notes, in one command.
+#
+#   python docker/setup.py                (once, and again when the Wi-Fi address or a key in Backend/.env changes)
+#   docker compose up -d --build          (in this folder)
+#
+# SQL Server stays where it is, on Windows. Nothing here creates, changes or migrates a database.
+#
+#   Wi-Fi --https/wss 443--> caddy --> backend :8000      (the patient's page and four patient routes, nothing else: Caddyfile)
+#                                  --> livekit :7880      (call signalling, /rtc only)
+#   this computer --127.0.0.1:8000--> caddy --> backend   (the doctor's page, the whole API)
+#   phone, laptop --udp 7882, tcp 7881--> livekit                 (audio)
+#   backend (with the Clinical Notes agent) --> livekit :7880, mcp :9000, redis, SQL Server
+#
+# "network" holds one network that caddy, livekit, backend and mcp share, as in a Kubernetes pod. Each of them listens on 127.0.0.1 of that network,
+# exactly as on Windows before. So the Backend's rule "plain ws:// only on this computer" stays true, and nobody else can reach these ports.
+name: medmind
+
+x-logs: &logs
+  driver: json-file
+  options: {max-size: 10m, max-file: "3"}
+
+x-shared: &shared
+  network_mode: "service:network"
+  restart: unless-stopped
+  logging: *logs
+
+x-medmind: &medmind
+  <<: *shared
+  image: medmind-backend:local
+  init: true
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  network:
+    image: caddy:2.11.4          # any small image would do: it only sleeps
+    command: [sleep, infinity]
+    init: true
+    restart: unless-stopped
+    logging: *logs
+    networks: [public, private]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports:
+      # to the Wi-Fi
+      - "443:443"                        # the patient's page, call signalling (HTTPS)
+      - "7881:7881"                      # audio over TCP, when a network blocks UDP
+      - "7882:7882/udp"                  # audio
+      # to this computer only
+      - "127.0.0.1:8000:8001"            # the Backend: the doctor's page and the staff APIs
+      - "127.0.0.1:9000:9001"            # the MCP server, for local agents (every call still needs an MCP token)
+
+  redis:
+    image: redis:7.4.12-alpine
+    command: [sh, -c, 'exec redis-server --requirepass "$$REDIS_PASSWORD" --appendonly yes --maxmemory 256mb --maxmemory-policy noeviction']
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?run setup.py first}
+    volumes: [redis:/data]
+    networks: [private]
+    restart: unless-stopped
+    logging: *logs
+    healthcheck:
+      test: [CMD-SHELL, 'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -q PONG']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+      start_interval: 2s
+
+  livekit:
+    <<: *shared
+    image: livekit/livekit-server:v1.13.11
+    command: [--config, /etc/livekit.yaml]
+    env_file: [{path: generated/livekit.env, format: raw}]          # the key pair of Backend/.env
+    configs: [{source: livekit, target: /etc/livekit.yaml}]
+    depends_on: {network: {condition: service_started}}
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:7880/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+      start_interval: 2s
+
+  backend:
+    <<: *medmind
+    build:
+      context: ..
+      dockerfile: docker/backend.Dockerfile
+    command: [uvicorn, "app.main:app", --host, 127.0.0.1, --port, "8000", --no-proxy-headers, --timeout-graceful-shutdown, "10"]
+    stop_grace_period: 60s                                          # the agent stores its last words and gives its lease back
+    env_file: [{path: generated/backend.env, format: raw}]          # addresses in .env that pointed at Windows' own 127.0.0.1
+    environment:                                                    # these win over .env
+      DB_SERVER: ${DB_SERVER:?run setup.py first}
+      DB_TRUSTED_CONNECTION: "false"
+      DB_DRIVER: ODBC Driver 18 for SQL Server
+      LIVEKIT_WS_URL: wss://${PUBLIC_HOST:?run setup.py first}      # public: what the browsers are told
+      LIVEKIT_HTTP_URL: http://127.0.0.1:7880                       # internal: the Backend and its agent
+      LIVEKIT_ALLOW_REMOTE: "false"
+      MCP_URL: http://127.0.0.1:9000/mcp
+      STATE_BACKEND: redis
+      STATE_REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      TRUSTED_PROXY_CIDRS: 127.0.0.1/32
+      MEDMIND_TRUST_VERIFIED_TRACK_DEMO: "1"                        # synthetic demo; the code ignores it unless APP_ENV=test
+      DIAGNOSTIC_STORAGE_DIR: data/diagnostics
+      ACCOUNT_MAIL_OUTBOX_DIR: /srv/medmind/data/mail_outbox        # Backend/data/mail_outbox on Windows
+    volumes:
+      - {type: bind, source: ../.env, target: /srv/medmind/.env, read_only: true, bind: {create_host_path: false}}
+      - ${DIAGNOSTICS_DIR:-../data/diagnostics}:/srv/medmind/data/diagnostics     # uploaded images, the same files as before
+      - ../data/mail_outbox:/srv/medmind/data/mail_outbox
+    depends_on:
+      network: {condition: service_started}
+      redis: {condition: service_healthy}
+      livekit: {condition: service_healthy}
+    healthcheck:                                                    # answers 200 only while SQL Server does
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=8)"]
+      interval: 15s
+      timeout: 10s
+      retries: 4
+      start_period: 180s
+      start_interval: 3s
+
+  mcp:
+    <<: *medmind
+    command: [python, -m, mcp_server.http_server]
+    env_file: [{path: generated/mcp.env, format: raw}]              # the MCP_* settings of .env and nothing else: no database login, no provider key
+    environment:
+      MCP_BACKEND_BASE_URL: http://127.0.0.1:8000
+      MCP_AUTH_MODE: required
+    depends_on:
+      backend: {condition: service_healthy}
+    healthcheck:                                                    # 401 without a token is the right answer
+      test: [CMD, python, -c, "import urllib.request as u, urllib.error as e, sys\ntry: u.urlopen('http://127.0.0.1:9000/mcp', timeout=5)\nexcept e.HTTPError as x: sys.exit(x.code != 401)\nsys.exit(1)"]
+      interval: 15s
+      timeout: 8s
+      retries: 4
+      start_period: 60s
+      start_interval: 2s
+
+  caddy:
+    <<: *shared
+    image: caddy:2.11.4
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./generated/tls:/etc/caddy/tls:ro                           # your certificate and its key; no certificate authority
+    depends_on:
+      livekit: {condition: service_healthy}
+      backend: {condition: service_healthy}
+      mcp: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:8001/health/live"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 30s
+      start_interval: 2s
+
+configs:
+  livekit:
+    content: |
+      port: 7880
+      bind_addresses: ["127.0.0.1"]
+      rtc:
+        tcp_port: 7881
+        udp_port: 7882
+        use_external_ip: false
+        node_ip: ${LAN_IP:?run setup.py first}
+        advertise_internal_ip: true
+      room:
+        auto_create: true                 # LiveKit's default: after a LiveKit restart the call comes back by itself
+        empty_timeout: 300
+      logging:
+        level: info
+
+volumes:
+  redis:
+
+networks:
+  public:
+  private: {internal: true}

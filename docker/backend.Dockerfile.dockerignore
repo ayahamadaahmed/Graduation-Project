@@ -1,0 +1,19 @@
+**
+!app
+!mcp_server
+!Clinical Notes/medscribe
+!Clinical Notes/medscribe_live
+!Clinical Notes/medscribe_livekit
+!agent/medmind
+!agent/rag_agent
+!agent/ai_diagnostics
+!docker/requirements.txt
+!docker/constraints.txt
+**/__pycache__
+**/*.pyc
+**/*.bak*
+**/*.backup-*
+**/.env*
+**/tests
+mcp_server/*_test.py
+Clinical Notes/medscribe_livekit/testing

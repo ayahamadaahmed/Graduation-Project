@@ -1,0 +1,33 @@
+# The MedMind Backend and its MCP server, without the test, training and Gradio packages.
+# Direct dependencies only. Every version comes from constraints.txt (exported from the working Windows environment).
+fastapi
+uvicorn[standard]
+python-multipart==0.0.32
+pydantic
+pydantic-settings
+python-dotenv
+sqlalchemy
+pyodbc
+httpx
+websockets
+cryptography
+bcrypt
+PyJWT
+tzdata
+
+# Clinical Notes: Qwen through Groq, GPT through OpenAI. The three speech providers use httpx and websockets, not their SDKs.
+groq
+openai
+langchain-core
+langchain-openai
+
+# LiveKit: the agent in the call, and the room administration
+livekit==1.3.0
+livekit-api==2.0.1
+
+# shared Backend: conversation state, MCP, medical search
+redis==5.2.1
+mcp
+langchain-mcp-adapters
+qdrant-client
+numpy

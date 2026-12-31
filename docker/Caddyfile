@@ -1,0 +1,62 @@
+{
+	admin off
+	# the certificate is yours (generated/tls): Caddy issues none and keeps no certificate authority
+	auto_https off
+	# a browser sends no server name for an address like https://192.168.1.20
+	default_sni {$PUBLIC_HOST}
+	servers {
+		protocols h1 h2
+	}
+}
+
+# THE WI-FI. Only what a patient's phone needs for the call; everything else is "not found" here, staff pages and staff APIs included.
+:443 {
+	tls /etc/caddy/tls/site.crt /etc/caddy/tls/site.key
+
+	@page {
+		method GET
+		path_regexp ^/consultation-ui/(patient|patient\.js|common\.js|style\.css|livekit-client\.umd\.js)$
+	}
+	@read {
+		method GET
+		path_regexp ^/api/v1/patient/consultations(/[0-9]+)?$
+	}
+	@act {
+		method POST
+		path_regexp ^/api/v1/patient/consultations/[0-9]+/(consent|room-token)$
+	}
+	# the call itself, for both devices; LiveKit accepts it only with a room token of the Backend
+	@call {
+		method GET
+		path_regexp ^/rtc(/v1)?(/validate)?$
+	}
+	handle @page {
+		reverse_proxy 127.0.0.1:8000
+	}
+	handle @read {
+		reverse_proxy 127.0.0.1:8000
+	}
+	handle @act {
+		request_body {
+			max_size 16KB
+		}
+		reverse_proxy 127.0.0.1:8000
+	}
+	handle @call {
+		reverse_proxy 127.0.0.1:7880
+	}
+	handle {
+		respond 404
+	}
+}
+
+# THIS COMPUTER ONLY (compose.yaml publishes both on 127.0.0.1): the doctor's page, the whole API, and the MCP server for local agents
+http://:8001 {
+	reverse_proxy 127.0.0.1:8000
+}
+http://:9001 {
+	reverse_proxy 127.0.0.1:9000 {
+		header_up Host 127.0.0.1:9000
+		flush_interval -1
+	}
+}
