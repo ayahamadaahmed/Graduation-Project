@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedMind — Doctor consultation (test page)</title>
+<link rel="stylesheet" href="/consultation-ui/style.css">
+<script src="/consultation-ui/livekit-client.umd.js"></script>
+</head><body>
+<h1>Doctor consultation</h1>
+<p class="banner">Test page. Use SYNTHETIC patients only. Joining the room does not start any recording: the AI assistant listens only after <b>you and the patient have both consented</b>.</p>
+
+<fieldset><legend>1 · Sign-in and consultation</legend>
+  <label>Staff access token (doctor) <input type="password" id="token" autocomplete="off" placeholder="paste the access token from the staff login"></label>
+  <label>Consultation id <input type="text" id="cid" autocomplete="off" placeholder="the consultation id (a UUID)"></label>
+  <details><summary>Open a new session for a confirmed ONLINE appointment</summary>
+    <label>Appointment id <input type="text" id="appt" autocomplete="off"></label>
+    <label>Patient id <input type="text" id="pat" autocomplete="off"></label>
+    <button id="open">Open session</button></details>
+</fieldset>
+
+<fieldset><legend>2 · Consent and room</legend>
+  <div class="state"><span class="pill" id="s-status">session: –</span><span class="pill" id="s-doc">doctor consent: –</span>
+    <span class="pill" id="s-pat">patient consent: –</span><span class="pill" id="s-rec">recording: –</span></div>
+  <p><button id="consent">I consent to AI transcription</button> <button id="withdraw">Withdraw my consent</button>
+     <button id="join">Join the room</button> <button id="leave" disabled>Leave</button> <button id="close">End the consultation</button></p>
+  <ul id="people"></ul>
+</fieldset>
+
+<fieldset><legend>3 · Transcript (what the assistant heard, after both consents)</legend>
+  <p class="note" id="complete">–</p>
+  <table><thead><tr><th>#</th><th>Speaker</th><th>Text</th><th></th></tr></thead><tbody id="lines"></tbody></table>
+  <p class="note">A speaker marked “automatic” is inferred from whose microphone it was, not from the voice. Correct it here: a correction is saved as a new entry (the original is kept).</p>
+</fieldset>
+<pre id="log"></pre>
+<script src="/consultation-ui/common.js"></script>
+<script src="/consultation-ui/doctor.js"></script>
+</body></html>

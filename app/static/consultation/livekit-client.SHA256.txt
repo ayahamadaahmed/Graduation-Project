@@ -1,0 +1,2 @@
+3b72eefd2620019bc2698ca51051c6f0aacc900118231cef3ac94107ec3b0180  /home/claude/repo/Backend_app/static/consultation/livekit-client.umd.js
+e651e6ab1b0137afbd46270bb3e519689d89ff0dc69353e9579cc26c3a9edf9d  livekit-client-2.5.7.tgz

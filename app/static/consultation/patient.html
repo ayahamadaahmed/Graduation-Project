@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedMind — Patient consultation (test page)</title>
+<link rel="stylesheet" href="/consultation-ui/style.css">
+<script src="/consultation-ui/livekit-client.umd.js"></script>
+</head><body>
+<h1>Your online consultation</h1>
+<p class="banner">Test page (synthetic patient). A <b>MedMind Clinical Notes AI</b> assistant joins this call to help your doctor write notes.
+  It does <b>not</b> listen or transcribe unless you choose “I agree” below, and you can withdraw at any time.</p>
+
+<fieldset><legend>1 · Your link</legend>
+  <p class="note">This page reads your credentials from the part of the address after “#” (it is never sent to a server). Format:
+  <code>#c=&lt;consultation id&gt;&amp;s=&lt;service token&gt;&amp;p=&lt;verified-phone credential&gt;</code></p>
+  <p><span id="who" class="pill">not loaded</span> <button id="reload">Reload from address</button></p>
+</fieldset>
+
+<fieldset><legend>2 · Your choice about the AI assistant</legend>
+  <div class="state"><span class="pill" id="s-status">session: –</span><span class="pill" id="s-doc">doctor: –</span>
+    <span class="pill" id="s-pat">you: –</span><span class="pill" id="s-rec">AI listening: –</span></div>
+  <p><button id="agree">I agree to AI transcription</button> <button id="withdraw">I withdraw my agreement</button></p>
+</fieldset>
+
+<fieldset><legend>3 · The call</legend>
+  <p><button id="join">Join the call</button> <button id="leave" disabled>Leave</button></p>
+  <ul id="people"></ul>
+</fieldset>
+<pre id="log"></pre>
+<script src="/consultation-ui/common.js"></script>
+<script src="/consultation-ui/patient.js"></script>
+</body></html>
