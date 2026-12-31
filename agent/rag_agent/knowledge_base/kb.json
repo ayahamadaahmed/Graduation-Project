@@ -1,0 +1,48 @@
+{
+  "kb_version": "3.0-demo",
+  "schema_version": 1,
+  "updated_at": "2026-12-18",
+  "environment": "graduation_demo",
+  "default_review_status": "demo_only",
+  "production_ingest_allowed": false,
+  "medical_review_required": true,
+  "languages": [
+    "ar",
+    "en"
+  ],
+  "rules": [
+    {
+      "prefix": "providers/",
+      "scope": "provider",
+      "by_name": {
+        "profile": "provider_profile",
+        "demo_reception_faq": "provider_faq"
+      }
+    },
+    {
+      "prefix": "shared/medical_education/",
+      "document_type": "medical_education"
+    },
+    {
+      "prefix": "shared/specialty_glossary",
+      "document_type": "specialty_info"
+    },
+    {
+      "prefix": "shared/laboratory_faq",
+      "document_type": "lab_preparation"
+    },
+    {
+      "prefix": "shared/services/",
+      "document_type": "service_info"
+    },
+    {
+      "prefix": "shared/",
+      "document_type": "platform_guidance"
+    }
+  ],
+  "derived_from": {
+    "v2": "rag_agent/knowledge_base (version 2.0-demo, 2026-12-16), read-only",
+    "carried_over": "shared/*.md and providers/*/profile.md, byte-identical",
+    "not_carried_over": "providers/*/demo_reception_faq.md (one template x16, fictional policies)"
+  }
+}

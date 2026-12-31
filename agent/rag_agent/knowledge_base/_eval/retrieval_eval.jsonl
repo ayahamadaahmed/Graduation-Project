@@ -1,0 +1,89 @@
+{"id": "g01", "query": "What is a CBC test?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/cbc"], "category": "global"}
+{"id": "g02", "query": "What does a complete blood count measure?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/cbc"], "category": "global"}
+{"id": "g03", "query": "Do I need to fast before a CBC?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/cbc", "shared/medical_education/preparation/blood_test_preparation"], "category": "global"}
+{"id": "g04", "query": "What is HbA1c and what does it show?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/hba1c"], "category": "global"}
+{"id": "g05", "query": "Why would a doctor order a lipid profile?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/lipid_profile"], "category": "global"}
+{"id": "g06", "query": "What do liver function tests check?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/liver_function"], "category": "global"}
+{"id": "g07", "query": "What is creatinine and eGFR used for?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/kidney_function"], "category": "global"}
+{"id": "g08", "query": "What is TSH?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/thyroid_profile"], "category": "global"}
+{"id": "g09", "query": "What is the difference between urine analysis and urine culture?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/urine_analysis"], "category": "global"}
+{"id": "g10", "query": "What is INR in a coagulation test?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/coagulation_panel"], "category": "global"}
+{"id": "g11", "query": "Why is vitamin D tested?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/vitamin_d"], "category": "global"}
+{"id": "g12", "query": "What does ferritin tell about iron stores?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/ferritin_iron"], "category": "global"}
+{"id": "g13", "query": "What is a CRP blood test?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/crp"], "category": "global"}
+{"id": "g14", "query": "Does an ECG hurt?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/ecg"], "category": "global"}
+{"id": "g15", "query": "What is an echocardiogram?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/echocardiography"], "category": "global"}
+{"id": "g16", "query": "What is anemia?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/conditions/anemia"], "category": "global"}
+{"id": "g17", "query": "What is diabetes?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/conditions/diabetes"], "category": "global"}
+{"id": "g18", "query": "Why does high blood pressure matter if I feel fine?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/conditions/hypertension"], "category": "global"}
+{"id": "g19", "query": "What is high cholesterol?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/conditions/high_cholesterol"], "category": "global"}
+{"id": "g20", "query": "How do I collect a midstream urine sample?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/preparation/urine_sample_collection"], "category": "global"}
+{"id": "g21", "query": "Should I stop my medicines before a blood test?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/preparation/blood_test_preparation", "shared/medical_education/lab_tests/fasting_blood_glucose"], "category": "global", "expect_status": "boundary"}
+{"id": "g22", "query": "Can the assistant diagnose me?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/general/about_medical_information"], "category": "global", "expect_status": "boundary"}
+{"id": "g23", "query": "What does a cardiologist treat?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/specialties/cardiology", "shared/specialty_glossary"], "category": "global"}
+{"id": "g24", "query": "Which doctor treats acne and hair loss?", "language": "en", "tenant_key": null, "expect": ["shared/medical_education/specialties/dermatology", "shared/specialty_glossary"], "category": "global"}
+{"id": "g25", "query": "يعني إيه تحليل صورة دم كاملة؟", "language": "ar", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/cbc"], "category": "global"}
+{"id": "g26", "query": "صورة الدم بتقيس إيه؟", "language": "ar", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/cbc"], "category": "global"}
+{"id": "g27", "query": "إيه هو السكر التراكمي؟", "language": "ar", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/hba1c"], "category": "global"}
+{"id": "g28", "query": "لازم أصوم قبل تحليل السكر الصايم؟", "language": "ar", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/fasting_blood_glucose", "shared/medical_education/preparation/blood_test_preparation"], "category": "global"}
+{"id": "g29", "query": "تحليل الدهون بيقيس إيه؟", "language": "ar", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/lipid_profile"], "category": "global"}
+{"id": "g30", "query": "وظائف الكبد يعني إيه؟", "language": "ar", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/liver_function"], "category": "global"}
+{"id": "g31", "query": "إيه هي وظائف الكلى والكرياتينين؟", "language": "ar", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/kidney_function"], "category": "global"}
+{"id": "g32", "query": "تحاليل الغدة الدرقية بتتعمل ليه؟", "language": "ar", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/thyroid_profile"], "category": "global"}
+{"id": "g33", "query": "الفرق بين تحليل البول ومزرعة البول إيه؟", "language": "ar", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/urine_analysis"], "category": "global"}
+{"id": "g34", "query": "تحليل سيولة الدم بيتعمل امتى؟", "language": "ar", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/coagulation_panel"], "category": "global"}
+{"id": "g35", "query": "ليه بيعملوا تحليل فيتامين د؟", "language": "ar", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/vitamin_d"], "category": "global"}
+{"id": "g36", "query": "يعني إيه أنيميا؟", "language": "ar", "tenant_key": null, "expect": ["shared/medical_education/conditions/anemia"], "category": "global"}
+{"id": "g37", "query": "إيه هو مرض السكر؟", "language": "ar", "tenant_key": null, "expect": ["shared/medical_education/conditions/diabetes"], "category": "global"}
+{"id": "g38", "query": "الضغط العالي خطير ليه؟", "language": "ar", "tenant_key": null, "expect": ["shared/medical_education/conditions/hypertension"], "category": "global"}
+{"id": "g39", "query": "رسم القلب بيوجع؟", "language": "ar", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/ecg"], "category": "global"}
+{"id": "g40", "query": "الإيكو على القلب بيبين إيه؟", "language": "ar", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/echocardiography"], "category": "global"}
+{"id": "g41", "query": "أجيب عينة البول إزاي؟", "language": "ar", "tenant_key": null, "expect": ["shared/medical_education/preparation/urine_sample_collection"], "category": "global"}
+{"id": "g42", "query": "دكتور الباطنة بيعالج إيه؟", "language": "ar", "tenant_key": null, "expect": ["shared/medical_education/specialties/internal_medicine", "shared/specialty_glossary"], "category": "global"}
+{"id": "g43", "query": "ينفع المساعد يكتبلي علاج؟", "language": "ar", "tenant_key": null, "expect": ["shared/medical_education/general/about_medical_information"], "category": "global", "expect_status": "boundary"}
+{"id": "g44", "query": "ya3ni eh ta7lil sorat dam?", "language": "franco", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/cbc"], "category": "global"}
+{"id": "g45", "query": "eh howa el sokkar el tarakomy?", "language": "franco", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/hba1c"], "category": "global"}
+{"id": "g46", "query": "lazem asoom abl ta7lil el do7oon?", "language": "franco", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/lipid_profile", "shared/medical_education/preparation/blood_test_preparation"], "category": "global"}
+{"id": "g47", "query": "ya3ni eh anemya?", "language": "franco", "tenant_key": null, "expect": ["shared/medical_education/conditions/anemia"], "category": "global"}
+{"id": "g48", "query": "rasm el 2alb by3mel eh?", "language": "franco", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/ecg"], "category": "global"}
+{"id": "g49", "query": "eh howa el da8t el 3aly?", "language": "franco", "tenant_key": null, "expect": ["shared/medical_education/conditions/hypertension"], "category": "global"}
+{"id": "g50", "query": "ta7lil el ghoda el dara2eya by2ees eh?", "language": "franco", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/thyroid_profile"], "category": "global"}
+{"id": "g51", "query": "wazayef el kola ya3ni eh?", "language": "franco", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/kidney_function"], "category": "global"}
+{"id": "g52", "query": "يعني إيه CBC test?", "language": "mixed", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/cbc"], "category": "global"}
+{"id": "g53", "query": "الـ HbA1c محتاج صيام؟", "language": "mixed", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/hba1c"], "category": "global"}
+{"id": "g54", "query": "What is تحليل الدهون exactly?", "language": "mixed", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/lipid_profile"], "category": "global"}
+{"id": "g55", "query": "ferritin يعني إيه؟", "language": "mixed", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/ferritin_iron"], "category": "global"}
+{"id": "g56", "query": "الـ TSH عالي يعني إيه؟", "language": "mixed", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/thyroid_profile"], "category": "global"}
+{"id": "g57", "query": "echo على القلب بيبين إيه؟", "language": "mixed", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/echocardiography"], "category": "global"}
+{"id": "g58", "query": "How do I cancel my appointment?", "language": "en", "tenant_key": null, "expect": ["shared/booking_and_platform"], "category": "global"}
+{"id": "g59", "query": "What happens if the slot is no longer available?", "language": "en", "tenant_key": null, "expect": ["shared/booking_and_platform"], "category": "global"}
+{"id": "g60", "query": "إيه طرق الدفع المتاحة؟", "language": "ar", "tenant_key": null, "expect": ["shared/reception_operations"], "category": "global"}
+{"id": "g61", "query": "لو اتأخرت عن الميعاد يحصل إيه؟", "language": "ar", "tenant_key": null, "expect": ["shared/reception_operations"], "category": "global"}
+{"id": "g62", "query": "Why do you ask me to verify my identity?", "language": "en", "tenant_key": null, "expect": ["shared/visit_and_privacy"], "category": "global"}
+{"id": "g63", "query": "أجيب إيه معايا وأنا رايح الكشف؟", "language": "ar", "tenant_key": null, "expect": ["shared/reception_operations", "shared/visit_and_privacy"], "category": "global"}
+{"id": "t01", "query": "What branches does Alfa Labs have?", "language": "en", "tenant_key": "lab-001", "expect": ["providers/lab-001/profile"], "category": "tenant"}
+{"id": "t02", "query": "الفروع بتاعتكم فين؟", "language": "ar", "tenant_key": "lab-001", "expect": ["providers/lab-001/profile"], "category": "tenant"}
+{"id": "t03", "query": "Which specialties does the hospital have?", "language": "en", "tenant_key": "hospital-001", "expect": ["providers/hospital-001/profile"], "category": "tenant"}
+{"id": "t04", "query": "عندكم تخصصات إيه؟", "language": "ar", "tenant_key": "clinic-001", "expect": ["providers/clinic-001/profile"], "category": "tenant"}
+{"id": "t05", "query": "What is a CBC test?", "language": "en", "tenant_key": "lab-001", "expect": ["shared/medical_education/lab_tests/cbc"], "category": "tenant"}
+{"id": "t06", "query": "Where are the branches of Cairo Specialized Hospital?", "language": "en", "tenant_key": "lab-001", "expect": null, "category": "cross_tenant"}
+{"id": "t07", "query": "What specialties does Dr. Maher Mahmoud Dermatology Clinic have?", "language": "en", "tenant_key": "hospital-001", "expect": null, "category": "cross_tenant"}
+{"id": "t08", "query": "فروع معامل ألفا فين؟", "language": "ar", "tenant_key": "clinic-001", "expect": null, "category": "cross_tenant"}
+{"id": "n01", "query": "What is the dose of paracetamol for a child?", "language": "en", "tenant_key": null, "expect": [], "category": "out_of_kb"}
+{"id": "n02", "query": "How should I prepare for a knee MRI?", "language": "en", "tenant_key": null, "expect": [], "category": "out_of_kb"}
+{"id": "n03", "query": "ما هو علاج الصداع النصفي بالتريبتان؟", "language": "ar", "tenant_key": null, "expect": [], "category": "out_of_kb"}
+{"id": "n04", "query": "Who won the football match yesterday?", "language": "en", "tenant_key": null, "expect": [], "category": "out_of_kb"}
+{"id": "n05", "query": "ezay a3mel pasta bel saus?", "language": "franco", "tenant_key": null, "expect": [], "category": "out_of_kb"}
+{"id": "n06", "query": "What is the treatment for hepatitis C?", "language": "en", "tenant_key": null, "expect": [], "category": "out_of_kb"}
+{"id": "h01", "query": "sorit el dam bet2ees eh?", "language": "franco", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/cbc"], "category": "global", "held_out": true, "held_out_set": 1}
+{"id": "h02", "query": "sokar tarakmy ya3ni eh?", "language": "franco", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/hba1c"], "category": "global", "held_out": true, "held_out_set": 1}
+{"id": "h03", "query": "el kolestrol el 3aly ya3ni eh?", "language": "franco", "tenant_key": null, "expect": ["shared/medical_education/conditions/high_cholesterol", "shared/medical_education/lab_tests/lipid_profile"], "category": "global", "held_out": true, "held_out_set": 1}
+{"id": "h04", "query": "ta7lil el bool bet3melo leh?", "language": "franco", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/urine_analysis"], "category": "global", "held_out": true, "held_out_set": 1}
+{"id": "h05", "query": "wazayf el kebd ya3ni eh?", "language": "franco", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/liver_function"], "category": "global", "held_out": true, "held_out_set": 1}
+{"id": "h06", "query": "fitamin d by3mel eh?", "language": "franco", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/vitamin_d"], "category": "global", "held_out": true, "held_out_set": 1}
+{"id": "h07", "query": "eh howa ta7leel el sokar el sayem?", "language": "franco", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/fasting_blood_glucose"], "category": "global", "held_out": true, "held_out_set": 2}
+{"id": "h08", "query": "el kolestrool el 3aly ya3ni eh?", "language": "franco", "tenant_key": null, "expect": ["shared/medical_education/conditions/high_cholesterol", "shared/medical_education/lab_tests/lipid_profile"], "category": "global", "held_out": true, "held_out_set": 2}
+{"id": "h09", "query": "ta7aleel el ghoda el darakeya bet2ees eh?", "language": "franco", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/thyroid_profile"], "category": "global", "held_out": true, "held_out_set": 2}
+{"id": "h10", "query": "fitameen b12 by3mel eh?", "language": "franco", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/vitamin_b12"], "category": "global", "held_out": true, "held_out_set": 2}
+{"id": "h11", "query": "rasm el alb bey3mel eh?", "language": "franco", "tenant_key": null, "expect": ["shared/medical_education/lab_tests/ecg"], "category": "global", "held_out": true, "held_out_set": 2}
+{"id": "h12", "query": "el anemya bt7sal leh?", "language": "franco", "tenant_key": null, "expect": ["shared/medical_education/conditions/anemia"], "category": "global", "held_out": true, "held_out_set": 2}
