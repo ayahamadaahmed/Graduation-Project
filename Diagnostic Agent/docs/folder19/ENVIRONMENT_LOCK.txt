@@ -1,0 +1,15 @@
+# Versions in the environment where the Folder 19 release was accepted.
+# Written by scripts/regenerate_sample_contracts.py (Folder 19 P3). Re-create with: python -B scripts/regenerate_sample_contracts.py --lock
+python==3.11.17
+fastapi==0.142.2
+starlette==1.7.0
+pydantic==2.13.5
+uvicorn==0.54.0
+python-multipart==0.0.32
+openai==3.24.0
+httpx==0.29.0
+pillow==12.3.0
+numpy==2.4.6
+tensorflow==2.20.0
+keras==3.15.1
+pytest==9.1.1

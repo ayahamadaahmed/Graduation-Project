@@ -1,0 +1,39 @@
+{
+  "evidence": "REAL-MODEL",
+  "generator": "scripts/regenerate_sample_contracts.py (Folder 19 P3)",
+  "input": {
+    "image": "samples/chest_xray/smoke/TestImages/IM-0001-0001.jpeg",
+    "image_sha256": "f17a003185299f171440c2cb408c2e5bacea90376971ed81ecc9812465e209fb",
+    "description": "sample image from the public dataset named in samples/README.md"
+  },
+  "model": {
+    "file": "chest_xray_mediscan_efficientnetb3.keras",
+    "registered_sha256": "661ea0f12aa1fd8dcf0ab1853c3468eeee4405d2df8f6a3d87569666b38f3912"
+  },
+  "environment": {
+    "python": "3.11.17",
+    "tensorflow": "2.20.0"
+  },
+  "path": "RadiologyProcessor -> RadiologyAssessmentBuilder -> RadiologyPersistenceContractBuilder",
+  "note": "inference_latency_ms varies from run to run. Not clinical validation.",
+  "contract": {
+    "schema_version": "1.0",
+    "modality": "chest_xray",
+    "classification": "normal",
+    "probabilities": {
+      "normal": 0.8693585842847824,
+      "pneumonia": 0.1306414157152176
+    },
+    "confidence": 0.8693585842847824,
+    "inference_latency_ms": 1608.6796000017785,
+    "model_name": "mediscan-efficientnetb3-pneumonia",
+    "model_version": "chest_xray_mediscan_efficientnetb3.keras@sha256:661ea0f12aa1fd8d",
+    "limitations": [
+      "AI model classification for educational and decision-support use only.",
+      "The result is not a clinical diagnosis.",
+      "Model performance may vary across image sources and patient populations.",
+      "Trained and tested on a public paediatric chest X-ray dataset; performance on adult images has not been established.",
+      "Developed and tested on public research images only; not clinically validated."
+    ]
+  }
+}

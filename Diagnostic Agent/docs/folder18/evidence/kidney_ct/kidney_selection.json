@@ -1,0 +1,265 @@
+{
+ "tool": "kidney_ct_select.py",
+ "started": "2026-12-22 15:33:33",
+ "project": "D:\\University\\Graduation Project\\Agents\\Backend\\Diagnostic Agent",
+ "simulation": false,
+ "candidates": {
+  "A2": {
+   "label": "MedMind Kidney CT (A2)",
+   "path": "D:\\University\\Graduation Project\\Agents\\Backend\\Diagnostic Agent\\models\\radiology\\medmind_kidney_ct_model.keras",
+   "sha256": "21c428f48326c76c2a1584dab9d64756f7cd43013be9cd3457cb4d63a9f3d041",
+   "bytes": 45508618,
+   "fingerprint": {
+    "path": "D:\\University\\Graduation Project\\Agents\\Backend\\Diagnostic Agent\\models\\radiology\\medmind_kidney_ct_model.keras",
+    "model_name": "MedMind_KidneyCT_EfficientNetB0",
+    "input_shape": [
+     224,
+     224,
+     3
+    ],
+    "backbone": {
+     "name": "efficientnetb0",
+     "layers": 238,
+     "rescaling_layers": 2
+    },
+    "output": {
+     "units": 4,
+     "activation": "softmax",
+     "name": "classification_output"
+    },
+    "head": [
+     "GlobalAveragePooling2D()",
+     "BatchNormalization()",
+     "Dropout(0.35)",
+     "Dense(256)",
+     "Dropout(0.25)",
+     "Dense(4)"
+    ],
+    "mixed_float16": false
+   },
+   "static_problems": [],
+   "training": "MedMind notebook kidney_model_training.ipynb: Kaggle nazmul0087 CT kidney (12,446 images), 517 byte duplicates removed (11,929), split-folders seed 42 70/15/15 (8,348 / 1,788 / 1,793), EfficientNetB0 ImageNet, 224x224 raw 0-255, checkpoint on validation accuracy",
+   "historical": {
+    "test_accuracy": 0.9844,
+    "test_macro_f1": 0.9806,
+    "test_n": 1793,
+    "confusion_matrix": [
+     [
+      494,
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      735,
+      9,
+      3
+     ],
+     [
+      8,
+      0,
+      197,
+      0
+     ],
+     [
+      2,
+      2,
+      0,
+      339
+     ]
+    ]
+   },
+   "class_mapping_ok": true,
+   "eligible": true,
+   "eligibility_basis": "static ok; class mapping True; reproduction not_run"
+  },
+  "R2": {
+   "label": "MediScan Kidney CT original (R2)",
+   "path": "D:\\University\\Graduation Project\\Agents\\Backend\\Diagnostic Agent\\model_review\\mediscan_hf_space\\kidney_efficientnetb0_final.keras",
+   "sha256": "21ed786723feaed2fdbcbab57c6e38fbf8bad7415e0670d642c453073f9749f5",
+   "bytes": 45726511,
+   "fingerprint": {
+    "path": "D:\\University\\Graduation Project\\Agents\\Backend\\Diagnostic Agent\\model_review\\mediscan_hf_space\\kidney_efficientnetb0_final.keras",
+    "model_name": "kidney_efficientnetb0",
+    "input_shape": [
+     224,
+     224,
+     3
+    ],
+    "backbone": {
+     "name": "efficientnetb0",
+     "layers": 238,
+     "rescaling_layers": 2
+    },
+    "output": {
+     "units": 4,
+     "activation": "softmax",
+     "name": "predictions"
+    },
+    "head": [
+     "GlobalAveragePooling2D()",
+     "BatchNormalization()",
+     "Dropout(0.35)",
+     "Dense(256)",
+     "Dropout(0.25)",
+     "Dense(4)"
+    ],
+    "mixed_float16": false
+   },
+   "static_problems": [],
+   "training": "MediScan notebook (git blob fd3075ae): same Kaggle dataset WITHOUT de-duplication (12,446), split-folders seed 42 70/15/15 (8,710 / 1,865 / 1,871), EfficientNetB0 ImageNet, 224x224 raw 0-255, checkpoint on validation accuracy",
+   "historical": {
+    "test_accuracy": 0.9786,
+    "test_macro_f1": 0.9721,
+    "test_n": 1871,
+    "confusion_matrix": [
+     [
+      557,
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      739,
+      20,
+      0
+     ],
+     [
+      8,
+      0,
+      200,
+      0
+     ],
+     [
+      4,
+      3,
+      1,
+      335
+     ]
+    ]
+   },
+   "class_mapping_ok": true,
+   "eligible": true,
+   "eligibility_basis": "static ok; class mapping True; reproduction not_run"
+  }
+ },
+ "notes": [],
+ "r2_discovered": [
+  "D:\\University\\Graduation Project\\Agents\\Backend\\Diagnostic Agent\\model_review\\mediscan_hf_space\\kidney_efficientnetb0_final.keras"
+ ],
+ "sample_smoke_test": {
+  "A2": [
+   {
+    "file": "cyst_test.jpg",
+    "expected": "cyst",
+    "predicted": "cyst",
+    "confidence": 0.9747
+   },
+   {
+    "file": "normal_test.jpg",
+    "expected": "normal",
+    "predicted": "normal",
+    "confidence": 0.6034
+   },
+   {
+    "file": "stone_test.jpg",
+    "expected": "stone",
+    "predicted": "stone",
+    "confidence": 0.7233
+   },
+   {
+    "file": "tumor_test.jpg",
+    "expected": "tumor",
+    "predicted": "tumor",
+    "confidence": 0.9067
+   }
+  ],
+  "R2": [
+   {
+    "file": "cyst_test.jpg",
+    "expected": "cyst",
+    "predicted": "cyst",
+    "confidence": 1.0
+   },
+   {
+    "file": "normal_test.jpg",
+    "expected": "normal",
+    "predicted": "normal",
+    "confidence": 0.7984
+   },
+   {
+    "file": "stone_test.jpg",
+    "expected": "stone",
+    "predicted": "stone",
+    "confidence": 0.9998
+   },
+   {
+    "file": "tumor_test.jpg",
+    "expected": "tumor",
+    "predicted": "tumor",
+    "confidence": 1.0
+   }
+  ]
+ },
+ "latency": {
+  "A2": {
+   "model": {
+    "n": 4,
+    "mean_ms": 58.412099999259226,
+    "p50_ms": 57.885599992005154,
+    "p90_ms": 60.17527001677081,
+    "p95_ms": 60.56408502627164,
+    "max_ms": 60.95290003577247
+   },
+   "end_to_end": {
+    "n": 4,
+    "mean_ms": 60.66492498212028,
+    "p50_ms": 60.41754997568205,
+    "p90_ms": 62.48069000430405,
+    "p95_ms": 62.713595014065504,
+    "max_ms": 62.94650002382696
+   },
+   "model_version": null
+  },
+  "R2": {
+   "model": {
+    "n": 4,
+    "mean_ms": 57.37672500254121,
+    "p50_ms": 57.630900002550334,
+    "p90_ms": 58.62816999433562,
+    "p95_ms": 58.70603499352001,
+    "max_ms": 58.78389999270439
+   },
+   "end_to_end": {
+    "n": 4,
+    "mean_ms": 59.59490001259837,
+    "p50_ms": 59.793799999170005,
+    "p90_ms": 61.18452002410777,
+    "p95_ms": 61.2821100250585,
+    "max_ms": 61.37970002600923
+   },
+   "model_version": null
+  }
+ },
+ "decision": {
+  "selected": "A2",
+  "decided_by": "fallback: active model kept (no fair comparison possible)",
+  "trace": [
+   "Step 1 eligibility: A2=True, R2=True",
+   "Steps 2-4 not applicable: no fair common leakage-free set could be built (see report). Tie-breaks only resolve a measured tie, so none is applied (latency alone is not evidence for replacing the active model).",
+   "No evidence that the other candidate is better -> keep the active MedMind model A2 (documented fallback; no retraining justified)."
+  ]
+ },
+ "selected": {
+  "key": "A2",
+  "path": "D:\\University\\Graduation Project\\Agents\\Backend\\Diagnostic Agent\\models\\radiology\\medmind_kidney_ct_model.keras",
+  "sha256": "21c428f48326c76c2a1584dab9d64756f7cd43013be9cd3457cb4d63a9f3d041",
+  "bytes": 45508618,
+  "target_rel": "models/radiology/medmind_kidney_ct_model.keras",
+  "model_name": "medmind-kidney-ct-efficientnetb0"
+ },
+ "result": "SELECTED_WITHOUT_DATASET",
+ "finished": "2026-12-22 15:33:53"
+}

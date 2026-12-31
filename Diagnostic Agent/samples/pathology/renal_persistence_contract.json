@@ -1,0 +1,163 @@
+{
+  "evidence": "MOCKED",
+  "generator": "scripts/regenerate_sample_contracts.py (Folder 19 P3)",
+  "source": {
+    "sample_image": "samples/renal_sample.png",
+    "sample_description": "Labsmart Software 'Sample Letterhead' kidney function test, fictitious patient",
+    "vision_output": "hand transcription in tests/fixtures/pathology/golden_panels.json, returned by a fake vision provider (no vision model was called)"
+  },
+  "path": "POST /v1/pathology/analyze -> pipeline -> PathologyPersistenceContractBuilder",
+  "note": "Fictitious patient (public vendor demo report). Not clinical validation.",
+  "contract": {
+    "schema_version": "1.0",
+    "document_type": "renal",
+    "unreadable_fields": [
+      "EGFR CATEGORY: value is text (G3a)"
+    ],
+    "results": [
+      {
+        "result_index": 0,
+        "panel": "renal",
+        "raw_name": "BUN",
+        "canonical_name": "bun",
+        "value": 10.27,
+        "unit": "mg/dl",
+        "reference_min": 7.9,
+        "reference_max": 20.0,
+        "reference_text": "7.9 - 20",
+        "flag": "normal",
+        "mapping_status": "mapped"
+      },
+      {
+        "result_index": 1,
+        "panel": "renal",
+        "raw_name": "SERUM UREA",
+        "canonical_name": "urea",
+        "value": 22.0,
+        "unit": "mg/dl",
+        "reference_min": 21.0,
+        "reference_max": 43.0,
+        "reference_text": "21 - 43",
+        "flag": "normal",
+        "mapping_status": "mapped"
+      },
+      {
+        "result_index": 2,
+        "panel": "renal",
+        "raw_name": "SERUM CREATININE",
+        "canonical_name": "creatinine",
+        "value": 1.01,
+        "unit": "mg/dl",
+        "reference_min": 0.55,
+        "reference_max": 1.02,
+        "reference_text": "0.55 - 1.02",
+        "flag": "normal",
+        "mapping_status": "mapped"
+      },
+      {
+        "result_index": 3,
+        "panel": "renal",
+        "raw_name": "EGFR",
+        "canonical_name": "egfr",
+        "value": 50.32,
+        "unit": "ml/min/1.73m^2",
+        "reference_min": 90.0,
+        "reference_max": null,
+        "reference_text": "> 90",
+        "flag": "low",
+        "mapping_status": "mapped"
+      },
+      {
+        "result_index": 4,
+        "panel": null,
+        "raw_name": "EGFR CATEGORY",
+        "canonical_name": null,
+        "value": null,
+        "unit": null,
+        "reference_min": null,
+        "reference_max": null,
+        "reference_text": null,
+        "flag": "unknown",
+        "mapping_status": "unmapped"
+      },
+      {
+        "result_index": 5,
+        "panel": null,
+        "raw_name": "SERUM CALCIUM",
+        "canonical_name": null,
+        "value": 9.2,
+        "unit": "mg/dl",
+        "reference_min": 8.8,
+        "reference_max": 10.6,
+        "reference_text": "8.8 - 10.6",
+        "flag": "unknown",
+        "mapping_status": "unmapped"
+      },
+      {
+        "result_index": 6,
+        "panel": null,
+        "raw_name": "SERUM POTASSIUM",
+        "canonical_name": null,
+        "value": 3.6,
+        "unit": "mmol/L",
+        "reference_min": 3.5,
+        "reference_max": 5.1,
+        "reference_text": "3.5 - 5.1",
+        "flag": "unknown",
+        "mapping_status": "unmapped"
+      },
+      {
+        "result_index": 7,
+        "panel": null,
+        "raw_name": "SERUM SODIUM",
+        "canonical_name": null,
+        "value": 138.0,
+        "unit": "mmol/L",
+        "reference_min": 136.0,
+        "reference_max": 146.0,
+        "reference_text": "136 - 146",
+        "flag": "unknown",
+        "mapping_status": "unmapped"
+      },
+      {
+        "result_index": 8,
+        "panel": null,
+        "raw_name": "SERUM URIC ACID",
+        "canonical_name": null,
+        "value": 4.0,
+        "unit": "mg/dl",
+        "reference_min": 2.6,
+        "reference_max": 6.0,
+        "reference_text": "2.6 - 6",
+        "flag": "unknown",
+        "mapping_status": "unmapped"
+      },
+      {
+        "result_index": 9,
+        "panel": null,
+        "raw_name": "UREA / CREATININE RATIO",
+        "canonical_name": null,
+        "value": 21.78,
+        "unit": null,
+        "reference_min": null,
+        "reference_max": null,
+        "reference_text": null,
+        "flag": "unknown",
+        "mapping_status": "unmapped"
+      },
+      {
+        "result_index": 10,
+        "panel": null,
+        "raw_name": "BUN / CREATININE RATIO",
+        "canonical_name": null,
+        "value": 10.17,
+        "unit": null,
+        "reference_min": null,
+        "reference_max": null,
+        "reference_text": null,
+        "flag": "unknown",
+        "mapping_status": "unmapped"
+      }
+    ]
+  }
+}

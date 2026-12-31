@@ -1,0 +1,42 @@
+{
+  "evidence": "REAL-MODEL",
+  "generator": "scripts/regenerate_sample_contracts.py (Folder 19 P3)",
+  "input": {
+    "image": "samples/kidney_ct/normal_test.jpg",
+    "image_sha256": "97d594d269a46babb3277bbff7d85eeccaa6a02fd03240655ba2690c7c1e4b90",
+    "description": "sample image from the public dataset named in samples/README.md"
+  },
+  "model": {
+    "file": "medmind_kidney_ct_model.keras",
+    "registered_sha256": "21c428f48326c76c2a1584dab9d64756f7cd43013be9cd3457cb4d63a9f3d041"
+  },
+  "environment": {
+    "python": "3.11.17",
+    "tensorflow": "2.20.0"
+  },
+  "path": "RadiologyProcessor -> RadiologyAssessmentBuilder -> RadiologyPersistenceContractBuilder",
+  "note": "inference_latency_ms varies from run to run. Not clinical validation.",
+  "contract": {
+    "schema_version": "1.0",
+    "modality": "kidney_ct",
+    "classification": "normal",
+    "probabilities": {
+      "cyst": 0.10838541388511658,
+      "normal": 0.6034393906593323,
+      "stone": 0.2719874083995819,
+      "tumor": 0.01618770696222782
+    },
+    "confidence": 0.6034393906593323,
+    "inference_latency_ms": 1017.9352999548428,
+    "model_name": "medmind-kidney-ct-efficientnetb0",
+    "model_version": "medmind_kidney_ct_model.keras@sha256:21c428f48326c76c",
+    "limitations": [
+      "AI model classification for educational and decision-support use only.",
+      "The result is not a clinical diagnosis.",
+      "Evaluation was performed on an image-level held-out split.",
+      "Patient identifiers were unavailable, so patient-level split independence could not be verified.",
+      "Model performance may vary across image sources and patient populations.",
+      "Developed and tested on public research images only; not clinically validated."
+    ]
+  }
+}

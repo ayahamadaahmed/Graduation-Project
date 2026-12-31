@@ -1,0 +1,169 @@
+{
+ "schema": 1,
+ "models": {
+  "brain_mri": {
+   "file": "medmind_brain_mri_model_v2.keras",
+   "sha256": "5ae9022d3c6945fabab4c597848dfe96f135533c261c2e48fdda431be47c0f80",
+   "bytes": 18391245,
+   "model_name": "medmind-brain-mri-efficientnetb0-v2",
+   "architecture": "EfficientNetB0 (ImageNet graph, 238 layers) + GAP/BN/Dense256/Dropout0.5/Dense4 softmax, float32",
+   "input": "224x224 RGB raw 0-255, PIL NEAREST",
+   "classes": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+   ],
+   "source": "D:\\MedMind_Models_Staging\\brain_mri_v2\\medmind_brain_mri_model_v2.keras",
+   "installed": "2026-12-22 14:22:02",
+   "provenance": "Folder 18 Parts 3-4: deduplicated grouped split; verified float32 export; CPU parity checked",
+   "status": "active",
+   "archive_completed": true,
+   "note": "demo decision-support model; not clinically validated",
+   "archived_models": [
+    {
+     "label": "MedMind_V1",
+     "original_path": "models/radiology/medmind_brain_mri_model.keras",
+     "archive_path": "D:\\MedMind_Archive\\Brain_MRI\\20261222_142401\\MedMind_V1\\medmind_brain_mri_model.keras",
+     "sha256": "8dd0ab2ce5c8c156d38b72c9b7c3152f42a25051fbdf09013c922033fcdaa32f"
+    },
+    {
+     "label": "MediScan_original",
+     "original_path": "model_review/mediscan_hf_space/best_brain_tumor_model.keras",
+     "archive_path": "D:\\MedMind_Archive\\Brain_MRI\\20261222_142401\\MediScan_original\\best_brain_tumor_model.keras",
+     "sha256": "d49123f8c7781cf1aa802079ea8c6841678b18b994f3f83b668109a9ba25bb95"
+    }
+   ]
+  },
+  "kidney_ct": {
+   "file": "medmind_kidney_ct_model.keras",
+   "sha256": "21c428f48326c76c2a1584dab9d64756f7cd43013be9cd3457cb4d63a9f3d041",
+   "bytes": 45508618,
+   "model_name": "medmind-kidney-ct-efficientnetb0",
+   "model_version": "medmind_kidney_ct_model.keras@sha256:21c428f48326c76c",
+   "architecture": "EfficientNetB0 (ImageNet initialisation) + GAP/BN/Dropout0.35/Dense256/Dropout0.25/Dense4 softmax",
+   "input": "224x224 RGB raw 0-255, PIL NEAREST",
+   "classes": [
+    "cyst",
+    "normal",
+    "stone",
+    "tumor"
+   ],
+   "source": "D:\\University\\Graduation Project\\Agents\\Backend\\Diagnostic Agent\\models\\radiology\\medmind_kidney_ct_model.keras",
+   "installed": "2026-12-22 15:35:26",
+   "provenance": {
+    "candidate": "A2",
+    "label": "MedMind Kidney CT (A2)",
+    "training": "MedMind notebook kidney_model_training.ipynb: Kaggle nazmul0087 CT kidney (12,446 images), 517 byte duplicates removed (11,929), split-folders seed 42 70/15/15 (8,348 / 1,788 / 1,793), EfficientNetB0 ImageNet, 224x224 raw 0-255, checkpoint on validation accuracy",
+    "notebook": "training/kidney_ct/medmind_kidney_ct_training.ipynb",
+    "dataset": "Kaggle nazmul0087/ct-kidney-dataset-normal-cyst-tumor-and-stone (licence not stated; no patient identifiers)",
+    "selection_report": "docs/folder18/evidence/kidney_ct/kidney_selection.json"
+   },
+   "evaluation": {
+    "selection_result": "SELECTED_WITHOUT_DATASET",
+    "decided_by": "fallback: active model kept (no fair comparison possible)",
+    "reproduction": "not run",
+    "historical_notebook": {
+     "test_accuracy": 0.9844,
+     "test_macro_f1": 0.9806,
+     "test_n": 1793,
+     "confusion_matrix": [
+      [
+       494,
+       0,
+       0,
+       0
+      ],
+      [
+       4,
+       735,
+       9,
+       3
+      ],
+      [
+       8,
+       0,
+       197,
+       0
+      ],
+      [
+       2,
+       2,
+       0,
+       339
+      ]
+     ]
+    }
+   },
+   "status": "active",
+   "note": "demo decision-support model; not clinically validated"
+  },
+  "chest_xray": {
+   "file": "chest_xray_mediscan_efficientnetb3.keras",
+   "sha256": "661ea0f12aa1fd8dcf0ab1853c3468eeee4405d2df8f6a3d87569666b38f3912",
+   "bytes": 49267318,
+   "model_name": "mediscan-efficientnetb3-pneumonia",
+   "model_version": "chest_xray_mediscan_efficientnetb3.keras@sha256:661ea0f12aa1fd8d",
+   "architecture": "EfficientNetB3 (ImageNet initialisation) + GAP/BN/Dropout0.4/Dense256/Dropout0.3/Dense1 sigmoid",
+   "input": "384x384 RGB raw 0-255, PIL default resize (bicubic)",
+   "output": "sigmoid = P(pneumonia); pneumonia if > 0.5",
+   "classes": [
+    "normal",
+    "pneumonia"
+   ],
+   "source": "model_review/mediscan_hf_space/x-ray.keras",
+   "installed": "2026-12-22 15:35:26",
+   "provenance": {
+    "label": "MediScan EfficientNetB3 pneumonia model (x-ray.keras), relocated byte-for-byte",
+    "notebook": "training/chest_xray/Xray_Pneumonia_EfficientNetB3.ipynb",
+    "dataset": "Kaggle paultimothymooney/chest-xray-pneumonia (Kermany et al.) - paediatric, CC BY 4.0",
+    "validation_report": "docs/folder18/evidence/chest_xray/xray_validation.json"
+   },
+   "evaluation": {
+    "validation_result": "PASSED_WITHOUT_DATASET",
+    "historical_notebook": {
+     "test_n": 624,
+     "accuracy": 0.8942307692307693,
+     "precision": 0.8990147783251231,
+     "recall_sensitivity": 0.9358974358974359,
+     "f1": 0.9170854271356784,
+     "roc_auc": 0.9515450361604207,
+     "normal_recall": 0.82,
+     "dataset": "Kaggle paultimothymooney/chest-xray-pneumonia (Kermany et al.)"
+    }
+   },
+   "status": "active",
+   "note": "demo decision-support model; not clinically validated"
+  }
+ },
+ "release": {
+  "name": "MedMind Diagnostic Agent - Folder 18 final release",
+  "package": "MedMind Folder 18 Part 6 - final Diagnostic Agent release (2026-12-22)",
+  "installed": "2026-12-22 15:35:26",
+  "models": {
+   "brain_mri": {
+    "file": "medmind_brain_mri_model_v2.keras",
+    "model_version": "medmind_brain_mri_model_v2.keras@sha256:5ae9022d3c6945fa",
+    "model_name": "medmind-brain-mri-efficientnetb0-v2"
+   },
+   "kidney_ct": {
+    "file": "medmind_kidney_ct_model.keras",
+    "model_version": "medmind_kidney_ct_model.keras@sha256:21c428f48326c76c",
+    "model_name": "medmind-kidney-ct-efficientnetb0"
+   },
+   "chest_xray": {
+    "file": "chest_xray_mediscan_efficientnetb3.keras",
+    "model_version": "chest_xray_mediscan_efficientnetb3.keras@sha256:661ea0f12aa1fd8d",
+    "model_name": "mediscan-efficientnetb3-pneumonia"
+   }
+  },
+  "model_review_archived": true,
+  "archive": {
+   "location": "D:\\MedMind_Archive\\model_review\\20261222_154109",
+   "files": 101,
+   "bytes": 500519338,
+   "archive_manifest_sha256": "5ff6e2e0167692ef6c723bf0d8889e3b2a2d4f40c897ec6f2956378864275137",
+   "archived": "2026-12-22 15:41:12"
+  }
+ }
+}

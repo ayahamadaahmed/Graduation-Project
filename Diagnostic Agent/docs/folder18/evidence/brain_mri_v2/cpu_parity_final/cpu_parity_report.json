@@ -1,0 +1,38 @@
+{
+ "tool": "cpu_parity_check.py",
+ "model": "D:\\MedMind_Models_Staging\\brain_mri_v2\\medmind_brain_mri_model_v2.keras",
+ "sha256": "5ae9022d3c6945fabab4c597848dfe96f135533c261c2e48fdda431be47c0f80",
+ "unchanged": true,
+ "backbone": {
+  "ok": true,
+  "backbone": "efficientnetb0",
+  "layers": 238,
+  "rescaling_layers": 2,
+  "expected": "238 layers, 2 Rescaling (EfficientNetB0 with ImageNet weights)"
+ },
+ "tensorflow": "2.20.0",
+ "devices": [
+  "/physical_device:CPU:0"
+ ],
+ "images": 550,
+ "prediction_flips": 0,
+ "flips_with_clear_reference_margin": 0,
+ "max_abs_prob_diff": 1.1949597931160127e-06,
+ "cpu": {
+  "accuracy": 0.8909090909090909,
+  "macro_f1": 0.8867843237084895
+ },
+ "reference": {
+  "accuracy": 0.8909090909090909,
+  "macro_f1": 0.8867843237084895
+ },
+ "latency_ms": {
+  "n": 550,
+  "mean_ms": 59.335978727533735,
+  "p50_ms": 58.54560001171194,
+  "p90_ms": 61.94908997276798,
+  "p95_ms": 63.278834996162914,
+  "max_ms": 128.62569995922968
+ },
+ "result": "PASSED"
+}

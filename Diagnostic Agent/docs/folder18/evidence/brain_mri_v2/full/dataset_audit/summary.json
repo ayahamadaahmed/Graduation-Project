@@ -1,0 +1,217 @@
+{
+ "tool": "evaluation.radiology.dataset_audit",
+ "root": "D:\\University\\Graduation Project\\Agents\\Backend\\Diagnostic Agent\\training\\brain_mri\\dataset",
+ "splits": [
+  "Training",
+  "Testing"
+ ],
+ "test_split": "Testing",
+ "files": {
+  "Training": {
+   "glioma": 1400,
+   "meningioma": 1400,
+   "notumor": 1400,
+   "pituitary": 1400
+  },
+  "Testing": {
+   "glioma": 400,
+   "meningioma": 400,
+   "notumor": 401,
+   "pituitary": 400
+  }
+ },
+ "unreadable": [],
+ "extensions": {
+  ".jpg": 7200,
+  ".png": 1
+ },
+ "image_modes": {
+  "L": 3067,
+  "RGB": 4130,
+  "RGBA": 3,
+  "P": 1
+ },
+ "exif_rotated_files": 0,
+ "filename_prefixes": {
+  "Training": {
+   "Tr-aug-me": 100,
+   "Tr-gl": 1400,
+   "Tr-me": 1300,
+   "Tr-no": 1400,
+   "Tr-pi": 1400
+  },
+  "Testing": {
+   "Te-aug-me": 103,
+   "Te-gl": 400,
+   "Te-me": 297,
+   "Te-no": 401,
+   "Te-pi": 400
+  }
+ },
+ "bytes_duplicates": {
+  "groups": 153,
+  "extra_copies": 187,
+  "within_Training_groups": 138,
+  "label_conflict_groups": 0,
+  "within_Testing_groups": 15
+ },
+ "pixel_duplicates": {
+  "groups": 278,
+  "extra_copies": 323,
+  "cross_split_groups": 111,
+  "label_conflict_groups": 0,
+  "within_Training_groups": 149,
+  "within_Testing_groups": 18,
+  "Testing_images_with_pixel_twin_elsewhere": 114,
+  "Testing_twins_by_class": {
+   "glioma": 5,
+   "meningioma": 100,
+   "notumor": 9
+  },
+  "within_Testing_extra_copies": [
+   "Testing/glioma/Te-gl_178.jpg",
+   "Testing/glioma/Te-gl_225.jpg",
+   "Testing/glioma/Te-gl_228.jpg",
+   "Testing/glioma/Te-gl_238.jpg",
+   "Testing/glioma/Te-gl_259.jpg",
+   "Testing/glioma/Te-gl_272.jpg",
+   "Testing/glioma/Te-gl_278.jpg",
+   "Testing/glioma/Te-gl_29.jpg",
+   "Testing/glioma/Te-gl_303.jpg",
+   "Testing/glioma/Te-gl_338.jpg",
+   "Testing/glioma/Te-gl_359.jpg",
+   "Testing/glioma/Te-gl_36.jpg",
+   "Testing/glioma/Te-gl_364.jpg",
+   "Testing/glioma/Te-gl_389.jpg",
+   "Testing/glioma/Te-gl_59.jpg",
+   "Testing/glioma/Te-gl_72.jpg",
+   "Testing/glioma/Te-gl_85.jpg",
+   "Testing/meningioma/Te-me_198.jpg",
+   "Testing/meningioma/Te-me_235.jpg",
+   "Testing/meningioma/Te-me_45.jpg",
+   "Testing/meningioma/Te-me_70.jpg",
+   "Testing/notumor/Te-no_1.png"
+  ]
+ },
+ "transform_matches": {
+  "method": "max Pearson r over 8 rotations/mirrorings, 32px search, 128px confirmation (grayscale, standardised)",
+  "dup_r": 0.99,
+  "related_r": 0.9,
+  "r128_histogram": {
+   "-1..0.5": 13,
+   "0.5..0.7": 48,
+   "0.7..0.8": 93,
+   "0.8..0.85": 71,
+   "0.85..0.9": 131,
+   "0.9..0.93": 82,
+   "0.93..0.95": 55,
+   "0.95..0.97": 23,
+   "0.97..0.98": 3,
+   "0.98..0.99": 5,
+   "0.99..0.995": 1,
+   "0.995..1.01": 1076
+  },
+  "Testing_transform_duplicates": 1077,
+  "Testing_transform_duplicates_by_class": {
+   "glioma": 119,
+   "meningioma": 270,
+   "notumor": 393,
+   "pituitary": 295
+  },
+  "Testing_transform_duplicates_by_transform": {
+   "rot0+mirror": 757,
+   "rot0": 141,
+   "rot180": 65,
+   "rot180+mirror": 114
+  },
+  "Testing_related_images": 168,
+  "Testing_related_by_class": {
+   "glioma": 52,
+   "meningioma": 31,
+   "notumor": 8,
+   "pituitary": 77
+  },
+  "label_conflicts": [
+   {
+    "test": "Testing/glioma/Te-gl_160.jpg",
+    "test_label": "glioma",
+    "other": "Training/meningioma/Tr-me_1122.jpg",
+    "other_label": "meningioma",
+    "r128": 0.9988,
+    "transform": "rot0"
+   },
+   {
+    "test": "Testing/glioma/Te-gl_302.jpg",
+    "test_label": "glioma",
+    "other": "Training/meningioma/Tr-me_1185.jpg",
+    "other_label": "meningioma",
+    "r128": 0.9081,
+    "transform": "rot0"
+   },
+   {
+    "test": "Testing/glioma/Te-gl_382.jpg",
+    "test_label": "glioma",
+    "other": "Training/meningioma/Tr-me_1187.jpg",
+    "other_label": "meningioma",
+    "r128": 0.908,
+    "transform": "rot0+mirror"
+   },
+   {
+    "test": "Testing/glioma/Te-gl_68.jpg",
+    "test_label": "glioma",
+    "other": "Training/meningioma/Tr-me_458.jpg",
+    "other_label": "meningioma",
+    "r128": 0.9998,
+    "transform": "rot0"
+   }
+  ],
+  "within_Training": {
+   "images_with_a_duplicate_in_same_split": 3501,
+   "images_with_a_related_image_in_same_split": 782,
+   "of": 5600
+  }
+ },
+ "patients": {
+  "verifiable": false,
+  "note": "no patient identifier available: patient-level split independence NOT verifiable; 'related' transform matches are the closest available proxy"
+ },
+ "derived_files": {
+  "regex": "aug",
+  "Testing_matches": 103,
+  "by_class": {
+   "meningioma": 103
+  },
+  "note": "dropped from the transform and strict manifests: derived images (e.g. shifted, zoomed or rotated augmentations) can be built from training images in ways the 8-transform match does not detect"
+ },
+ "manifests": {
+  "pixel": {
+   "file": "clean_Testing_pixel.csv",
+   "images": 1468,
+   "by_class": {
+    "glioma": 379,
+    "meningioma": 298,
+    "notumor": 391,
+    "pituitary": 400
+   }
+  },
+  "transform": {
+   "file": "clean_Testing_transform.csv",
+   "images": 407,
+   "by_class": {
+    "glioma": 269,
+    "meningioma": 25,
+    "notumor": 8,
+    "pituitary": 105
+   }
+  },
+  "strict": {
+   "file": "clean_Testing_strict.csv",
+   "images": 259,
+   "by_class": {
+    "glioma": 217,
+    "meningioma": 14,
+    "pituitary": 28
+   }
+  }
+ }
+}

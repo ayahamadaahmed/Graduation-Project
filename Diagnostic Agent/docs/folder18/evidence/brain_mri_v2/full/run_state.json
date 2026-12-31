@@ -1,0 +1,4109 @@
+{
+ "environment": {
+  "python": "3.11.17",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "numpy": "2.4.6",
+  "PIL": "12.3.0",
+  "tensorflow": "2.20.0",
+  "keras": "3.15.1",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+ },
+ "inputs": {
+  "root": "D:\\University\\Graduation Project\\Agents\\Backend\\Diagnostic Agent",
+  "dataset": "D:\\University\\Graduation Project\\Agents\\Backend\\Diagnostic Agent\\training\\brain_mri\\dataset",
+  "external": null,
+  "artifacts": {
+   "medmind": "D:\\University\\Graduation Project\\Agents\\Backend\\Diagnostic Agent\\models\\radiology\\medmind_brain_mri_model.keras",
+   "mediscan": "D:\\University\\Graduation Project\\Agents\\Backend\\Diagnostic Agent\\model_review\\mediscan_hf_space\\best_brain_tumor_model.keras"
+  }
+ },
+ "artifacts": {
+  "medmind": {
+   "role": "medmind",
+   "path": "D:\\University\\Graduation Project\\Agents\\Backend\\Diagnostic Agent\\models\\radiology\\medmind_brain_mri_model.keras",
+   "bytes": 51524830,
+   "sha256": "8dd0ab2ce5c8c156d38b72c9b7c3152f42a25051fbdf09013c922033fcdaa32f",
+   "keras_version": "3.13.2",
+   "date_saved": "2026-10-03@16:13:28",
+   "model_class": "Functional",
+   "model_name": "MedMind_BrainMRI_EfficientNetB0",
+   "input_shape": [
+    null,
+    224,
+    224,
+    3
+   ],
+   "output_units": 4,
+   "output_activation": "softmax",
+   "head": [
+    "GlobalAveragePooling2D()",
+    "BatchNormalization()",
+    "Dense(256)",
+    "Dropout(0.5)",
+    "Dense(4)"
+   ],
+   "backbones": [
+    {
+     "name": "efficientnetb0",
+     "layers": 238,
+     "has_rescaling": true,
+     "has_normalization": true,
+     "trainable": true
+    }
+   ],
+   "architecture_check": {
+    "notebook": "training/brain_mri/medmind_brain_mri_training.ipynb",
+    "matches": true,
+    "mismatches": [],
+    "note": "architecture only; weights cannot be traced to a notebook run without a recorded hash"
+   },
+   "matches_other_candidate_architecture": false,
+   "load_and_warm_up_s": 1.91,
+   "params": 4383655,
+   "zero_input_output": [
+    0.748009,
+    0.127903,
+    0.097208,
+    0.026881
+   ],
+   "softmax_row_sums_to_1": true,
+   "class_mapping": {
+    "wrapper_order": [
+     "glioma",
+     "meningioma",
+     "notumor",
+     "pituitary"
+    ],
+    "notebook_order": [
+     "glioma",
+     "meningioma",
+     "notumor",
+     "pituitary"
+    ],
+    "static_match": true
+   }
+  },
+  "mediscan": {
+   "role": "mediscan",
+   "path": "D:\\University\\Graduation Project\\Agents\\Backend\\Diagnostic Agent\\model_review\\mediscan_hf_space\\best_brain_tumor_model.keras",
+   "bytes": 51857930,
+   "sha256": "d49123f8c7781cf1aa802079ea8c6841678b18b994f3f83b668109a9ba25bb95",
+   "keras_version": "3.13.2",
+   "date_saved": "2026-07-02@23:07:31",
+   "model_class": "Functional",
+   "model_name": "EfficientNetB0_BrainTumor",
+   "input_shape": [
+    null,
+    224,
+    224,
+    3
+   ],
+   "output_units": 4,
+   "output_activation": "softmax",
+   "head": [
+    "GlobalAveragePooling2D()",
+    "BatchNormalization()",
+    "Dense(256)",
+    "Dropout(0.5)",
+    "Dense(4)"
+   ],
+   "backbones": [
+    {
+     "name": "efficientnetb0",
+     "layers": 238,
+     "has_rescaling": true,
+     "has_normalization": true,
+     "trainable": true
+    }
+   ],
+   "architecture_check": {
+    "notebook": "EfficientNetB0_\u2014_Brain_Tumor_MRI_Classification_(3)-final.ipynb (MediScan)",
+    "matches": true,
+    "mismatches": [],
+    "note": "architecture only; weights cannot be traced to a notebook run without a recorded hash"
+   },
+   "matches_other_candidate_architecture": false,
+   "load_and_warm_up_s": 1.69,
+   "params": 4383655,
+   "zero_input_output": [
+    0.015416,
+    5.9e-05,
+    0.745511,
+    0.239014
+   ],
+   "softmax_row_sums_to_1": true,
+   "class_mapping": {
+    "wrapper_order": [
+     "glioma",
+     "meningioma",
+     "notumor",
+     "pituitary"
+    ],
+    "notebook_order": [
+     "glioma",
+     "meningioma",
+     "notumor",
+     "pituitary"
+    ],
+    "static_match": true
+   }
+  }
+ },
+ "prediction_key": {
+  "hashes": {
+   "medmind": "8dd0ab2ce5c8c156d38b72c9b7c3152f42a25051fbdf09013c922033fcdaa32f",
+   "mediscan": "d49123f8c7781cf1aa802079ea8c6841678b18b994f3f83b668109a9ba25bb95"
+  },
+  "test_images": [
+   "glioma/Te-gl_1.jpg",
+   "glioma/Te-gl_10.jpg",
+   "glioma/Te-gl_100.jpg",
+   "glioma/Te-gl_101.jpg",
+   "glioma/Te-gl_102.jpg",
+   "glioma/Te-gl_103.jpg",
+   "glioma/Te-gl_104.jpg",
+   "glioma/Te-gl_105.jpg",
+   "glioma/Te-gl_106.jpg",
+   "glioma/Te-gl_107.jpg",
+   "glioma/Te-gl_108.jpg",
+   "glioma/Te-gl_109.jpg",
+   "glioma/Te-gl_11.jpg",
+   "glioma/Te-gl_110.jpg",
+   "glioma/Te-gl_111.jpg",
+   "glioma/Te-gl_112.jpg",
+   "glioma/Te-gl_113.jpg",
+   "glioma/Te-gl_114.jpg",
+   "glioma/Te-gl_115.jpg",
+   "glioma/Te-gl_116.jpg",
+   "glioma/Te-gl_117.jpg",
+   "glioma/Te-gl_118.jpg",
+   "glioma/Te-gl_119.jpg",
+   "glioma/Te-gl_12.jpg",
+   "glioma/Te-gl_120.jpg",
+   "glioma/Te-gl_121.jpg",
+   "glioma/Te-gl_122.jpg",
+   "glioma/Te-gl_123.jpg",
+   "glioma/Te-gl_124.jpg",
+   "glioma/Te-gl_125.jpg",
+   "glioma/Te-gl_126.jpg",
+   "glioma/Te-gl_127.jpg",
+   "glioma/Te-gl_128.jpg",
+   "glioma/Te-gl_129.jpg",
+   "glioma/Te-gl_13.jpg",
+   "glioma/Te-gl_130.jpg",
+   "glioma/Te-gl_131.jpg",
+   "glioma/Te-gl_132.jpg",
+   "glioma/Te-gl_133.jpg",
+   "glioma/Te-gl_134.jpg",
+   "glioma/Te-gl_135.jpg",
+   "glioma/Te-gl_136.jpg",
+   "glioma/Te-gl_137.jpg",
+   "glioma/Te-gl_138.jpg",
+   "glioma/Te-gl_139.jpg",
+   "glioma/Te-gl_14.jpg",
+   "glioma/Te-gl_140.jpg",
+   "glioma/Te-gl_141.jpg",
+   "glioma/Te-gl_142.jpg",
+   "glioma/Te-gl_143.jpg",
+   "glioma/Te-gl_144.jpg",
+   "glioma/Te-gl_145.jpg",
+   "glioma/Te-gl_146.jpg",
+   "glioma/Te-gl_147.jpg",
+   "glioma/Te-gl_148.jpg",
+   "glioma/Te-gl_149.jpg",
+   "glioma/Te-gl_15.jpg",
+   "glioma/Te-gl_150.jpg",
+   "glioma/Te-gl_151.jpg",
+   "glioma/Te-gl_152.jpg",
+   "glioma/Te-gl_153.jpg",
+   "glioma/Te-gl_154.jpg",
+   "glioma/Te-gl_155.jpg",
+   "glioma/Te-gl_156.jpg",
+   "glioma/Te-gl_157.jpg",
+   "glioma/Te-gl_158.jpg",
+   "glioma/Te-gl_159.jpg",
+   "glioma/Te-gl_16.jpg",
+   "glioma/Te-gl_160.jpg",
+   "glioma/Te-gl_161.jpg",
+   "glioma/Te-gl_162.jpg",
+   "glioma/Te-gl_163.jpg",
+   "glioma/Te-gl_164.jpg",
+   "glioma/Te-gl_165.jpg",
+   "glioma/Te-gl_166.jpg",
+   "glioma/Te-gl_167.jpg",
+   "glioma/Te-gl_168.jpg",
+   "glioma/Te-gl_169.jpg",
+   "glioma/Te-gl_17.jpg",
+   "glioma/Te-gl_170.jpg",
+   "glioma/Te-gl_171.jpg",
+   "glioma/Te-gl_172.jpg",
+   "glioma/Te-gl_173.jpg",
+   "glioma/Te-gl_174.jpg",
+   "glioma/Te-gl_175.jpg",
+   "glioma/Te-gl_176.jpg",
+   "glioma/Te-gl_177.jpg",
+   "glioma/Te-gl_178.jpg",
+   "glioma/Te-gl_179.jpg",
+   "glioma/Te-gl_18.jpg",
+   "glioma/Te-gl_180.jpg",
+   "glioma/Te-gl_181.jpg",
+   "glioma/Te-gl_182.jpg",
+   "glioma/Te-gl_183.jpg",
+   "glioma/Te-gl_184.jpg",
+   "glioma/Te-gl_185.jpg",
+   "glioma/Te-gl_186.jpg",
+   "glioma/Te-gl_187.jpg",
+   "glioma/Te-gl_188.jpg",
+   "glioma/Te-gl_189.jpg",
+   "glioma/Te-gl_19.jpg",
+   "glioma/Te-gl_190.jpg",
+   "glioma/Te-gl_191.jpg",
+   "glioma/Te-gl_192.jpg",
+   "glioma/Te-gl_193.jpg",
+   "glioma/Te-gl_194.jpg",
+   "glioma/Te-gl_195.jpg",
+   "glioma/Te-gl_196.jpg",
+   "glioma/Te-gl_197.jpg",
+   "glioma/Te-gl_198.jpg",
+   "glioma/Te-gl_199.jpg",
+   "glioma/Te-gl_2.jpg",
+   "glioma/Te-gl_20.jpg",
+   "glioma/Te-gl_200.jpg",
+   "glioma/Te-gl_201.jpg",
+   "glioma/Te-gl_202.jpg",
+   "glioma/Te-gl_203.jpg",
+   "glioma/Te-gl_204.jpg",
+   "glioma/Te-gl_205.jpg",
+   "glioma/Te-gl_206.jpg",
+   "glioma/Te-gl_207.jpg",
+   "glioma/Te-gl_208.jpg",
+   "glioma/Te-gl_209.jpg",
+   "glioma/Te-gl_21.jpg",
+   "glioma/Te-gl_210.jpg",
+   "glioma/Te-gl_211.jpg",
+   "glioma/Te-gl_212.jpg",
+   "glioma/Te-gl_213.jpg",
+   "glioma/Te-gl_214.jpg",
+   "glioma/Te-gl_215.jpg",
+   "glioma/Te-gl_216.jpg",
+   "glioma/Te-gl_217.jpg",
+   "glioma/Te-gl_218.jpg",
+   "glioma/Te-gl_219.jpg",
+   "glioma/Te-gl_22.jpg",
+   "glioma/Te-gl_220.jpg",
+   "glioma/Te-gl_221.jpg",
+   "glioma/Te-gl_222.jpg",
+   "glioma/Te-gl_223.jpg",
+   "glioma/Te-gl_224.jpg",
+   "glioma/Te-gl_225.jpg",
+   "glioma/Te-gl_226.jpg",
+   "glioma/Te-gl_227.jpg",
+   "glioma/Te-gl_228.jpg",
+   "glioma/Te-gl_229.jpg",
+   "glioma/Te-gl_23.jpg",
+   "glioma/Te-gl_230.jpg",
+   "glioma/Te-gl_231.jpg",
+   "glioma/Te-gl_232.jpg",
+   "glioma/Te-gl_233.jpg",
+   "glioma/Te-gl_234.jpg",
+   "glioma/Te-gl_235.jpg",
+   "glioma/Te-gl_236.jpg",
+   "glioma/Te-gl_237.jpg",
+   "glioma/Te-gl_238.jpg",
+   "glioma/Te-gl_239.jpg",
+   "glioma/Te-gl_24.jpg",
+   "glioma/Te-gl_240.jpg",
+   "glioma/Te-gl_241.jpg",
+   "glioma/Te-gl_242.jpg",
+   "glioma/Te-gl_243.jpg",
+   "glioma/Te-gl_244.jpg",
+   "glioma/Te-gl_245.jpg",
+   "glioma/Te-gl_246.jpg",
+   "glioma/Te-gl_247.jpg",
+   "glioma/Te-gl_248.jpg",
+   "glioma/Te-gl_249.jpg",
+   "glioma/Te-gl_25.jpg",
+   "glioma/Te-gl_250.jpg",
+   "glioma/Te-gl_251.jpg",
+   "glioma/Te-gl_252.jpg",
+   "glioma/Te-gl_253.jpg",
+   "glioma/Te-gl_254.jpg",
+   "glioma/Te-gl_255.jpg",
+   "glioma/Te-gl_256.jpg",
+   "glioma/Te-gl_257.jpg",
+   "glioma/Te-gl_258.jpg",
+   "glioma/Te-gl_259.jpg",
+   "glioma/Te-gl_26.jpg",
+   "glioma/Te-gl_260.jpg",
+   "glioma/Te-gl_261.jpg",
+   "glioma/Te-gl_262.jpg",
+   "glioma/Te-gl_263.jpg",
+   "glioma/Te-gl_264.jpg",
+   "glioma/Te-gl_265.jpg",
+   "glioma/Te-gl_266.jpg",
+   "glioma/Te-gl_267.jpg",
+   "glioma/Te-gl_268.jpg",
+   "glioma/Te-gl_269.jpg",
+   "glioma/Te-gl_27.jpg",
+   "glioma/Te-gl_270.jpg",
+   "glioma/Te-gl_271.jpg",
+   "glioma/Te-gl_272.jpg",
+   "glioma/Te-gl_273.jpg",
+   "glioma/Te-gl_274.jpg",
+   "glioma/Te-gl_275.jpg",
+   "glioma/Te-gl_276.jpg",
+   "glioma/Te-gl_277.jpg",
+   "glioma/Te-gl_278.jpg",
+   "glioma/Te-gl_279.jpg",
+   "glioma/Te-gl_28.jpg",
+   "glioma/Te-gl_280.jpg",
+   "glioma/Te-gl_281.jpg",
+   "glioma/Te-gl_282.jpg",
+   "glioma/Te-gl_283.jpg",
+   "glioma/Te-gl_284.jpg",
+   "glioma/Te-gl_285.jpg",
+   "glioma/Te-gl_286.jpg",
+   "glioma/Te-gl_287.jpg",
+   "glioma/Te-gl_288.jpg",
+   "glioma/Te-gl_289.jpg",
+   "glioma/Te-gl_29.jpg",
+   "glioma/Te-gl_290.jpg",
+   "glioma/Te-gl_291.jpg",
+   "glioma/Te-gl_292.jpg",
+   "glioma/Te-gl_293.jpg",
+   "glioma/Te-gl_294.jpg",
+   "glioma/Te-gl_295.jpg",
+   "glioma/Te-gl_296.jpg",
+   "glioma/Te-gl_297.jpg",
+   "glioma/Te-gl_298.jpg",
+   "glioma/Te-gl_299.jpg",
+   "glioma/Te-gl_3.jpg",
+   "glioma/Te-gl_30.jpg",
+   "glioma/Te-gl_300.jpg",
+   "glioma/Te-gl_301.jpg",
+   "glioma/Te-gl_302.jpg",
+   "glioma/Te-gl_303.jpg",
+   "glioma/Te-gl_304.jpg",
+   "glioma/Te-gl_305.jpg",
+   "glioma/Te-gl_306.jpg",
+   "glioma/Te-gl_307.jpg",
+   "glioma/Te-gl_308.jpg",
+   "glioma/Te-gl_309.jpg",
+   "glioma/Te-gl_31.jpg",
+   "glioma/Te-gl_310.jpg",
+   "glioma/Te-gl_311.jpg",
+   "glioma/Te-gl_312.jpg",
+   "glioma/Te-gl_313.jpg",
+   "glioma/Te-gl_314.jpg",
+   "glioma/Te-gl_315.jpg",
+   "glioma/Te-gl_316.jpg",
+   "glioma/Te-gl_317.jpg",
+   "glioma/Te-gl_318.jpg",
+   "glioma/Te-gl_319.jpg",
+   "glioma/Te-gl_32.jpg",
+   "glioma/Te-gl_320.jpg",
+   "glioma/Te-gl_321.jpg",
+   "glioma/Te-gl_322.jpg",
+   "glioma/Te-gl_323.jpg",
+   "glioma/Te-gl_324.jpg",
+   "glioma/Te-gl_325.jpg",
+   "glioma/Te-gl_326.jpg",
+   "glioma/Te-gl_327.jpg",
+   "glioma/Te-gl_328.jpg",
+   "glioma/Te-gl_329.jpg",
+   "glioma/Te-gl_33.jpg",
+   "glioma/Te-gl_330.jpg",
+   "glioma/Te-gl_331.jpg",
+   "glioma/Te-gl_332.jpg",
+   "glioma/Te-gl_333.jpg",
+   "glioma/Te-gl_334.jpg",
+   "glioma/Te-gl_335.jpg",
+   "glioma/Te-gl_336.jpg",
+   "glioma/Te-gl_337.jpg",
+   "glioma/Te-gl_338.jpg",
+   "glioma/Te-gl_339.jpg",
+   "glioma/Te-gl_34.jpg",
+   "glioma/Te-gl_340.jpg",
+   "glioma/Te-gl_341.jpg",
+   "glioma/Te-gl_342.jpg",
+   "glioma/Te-gl_343.jpg",
+   "glioma/Te-gl_344.jpg",
+   "glioma/Te-gl_345.jpg",
+   "glioma/Te-gl_346.jpg",
+   "glioma/Te-gl_347.jpg",
+   "glioma/Te-gl_348.jpg",
+   "glioma/Te-gl_349.jpg",
+   "glioma/Te-gl_35.jpg",
+   "glioma/Te-gl_350.jpg",
+   "glioma/Te-gl_351.jpg",
+   "glioma/Te-gl_352.jpg",
+   "glioma/Te-gl_353.jpg",
+   "glioma/Te-gl_354.jpg",
+   "glioma/Te-gl_355.jpg",
+   "glioma/Te-gl_356.jpg",
+   "glioma/Te-gl_357.jpg",
+   "glioma/Te-gl_358.jpg",
+   "glioma/Te-gl_359.jpg",
+   "glioma/Te-gl_36.jpg",
+   "glioma/Te-gl_360.jpg",
+   "glioma/Te-gl_361.jpg",
+   "glioma/Te-gl_362.jpg",
+   "glioma/Te-gl_363.jpg",
+   "glioma/Te-gl_364.jpg",
+   "glioma/Te-gl_365.jpg",
+   "glioma/Te-gl_366.jpg",
+   "glioma/Te-gl_367.jpg",
+   "glioma/Te-gl_368.jpg",
+   "glioma/Te-gl_369.jpg",
+   "glioma/Te-gl_37.jpg",
+   "glioma/Te-gl_370.jpg",
+   "glioma/Te-gl_371.jpg",
+   "glioma/Te-gl_372.jpg",
+   "glioma/Te-gl_373.jpg",
+   "glioma/Te-gl_374.jpg",
+   "glioma/Te-gl_375.jpg",
+   "glioma/Te-gl_376.jpg",
+   "glioma/Te-gl_377.jpg",
+   "glioma/Te-gl_378.jpg",
+   "glioma/Te-gl_379.jpg",
+   "glioma/Te-gl_38.jpg",
+   "glioma/Te-gl_380.jpg",
+   "glioma/Te-gl_381.jpg",
+   "glioma/Te-gl_382.jpg",
+   "glioma/Te-gl_383.jpg",
+   "glioma/Te-gl_384.jpg",
+   "glioma/Te-gl_385.jpg",
+   "glioma/Te-gl_386.jpg",
+   "glioma/Te-gl_387.jpg",
+   "glioma/Te-gl_388.jpg",
+   "glioma/Te-gl_389.jpg",
+   "glioma/Te-gl_39.jpg",
+   "glioma/Te-gl_390.jpg",
+   "glioma/Te-gl_391.jpg",
+   "glioma/Te-gl_392.jpg",
+   "glioma/Te-gl_393.jpg",
+   "glioma/Te-gl_394.jpg",
+   "glioma/Te-gl_395.jpg",
+   "glioma/Te-gl_396.jpg",
+   "glioma/Te-gl_397.jpg",
+   "glioma/Te-gl_398.jpg",
+   "glioma/Te-gl_399.jpg",
+   "glioma/Te-gl_4.jpg",
+   "glioma/Te-gl_40.jpg",
+   "glioma/Te-gl_400.jpg",
+   "glioma/Te-gl_41.jpg",
+   "glioma/Te-gl_42.jpg",
+   "glioma/Te-gl_43.jpg",
+   "glioma/Te-gl_44.jpg",
+   "glioma/Te-gl_45.jpg",
+   "glioma/Te-gl_46.jpg",
+   "glioma/Te-gl_47.jpg",
+   "glioma/Te-gl_48.jpg",
+   "glioma/Te-gl_49.jpg",
+   "glioma/Te-gl_5.jpg",
+   "glioma/Te-gl_50.jpg",
+   "glioma/Te-gl_51.jpg",
+   "glioma/Te-gl_52.jpg",
+   "glioma/Te-gl_53.jpg",
+   "glioma/Te-gl_54.jpg",
+   "glioma/Te-gl_55.jpg",
+   "glioma/Te-gl_56.jpg",
+   "glioma/Te-gl_57.jpg",
+   "glioma/Te-gl_58.jpg",
+   "glioma/Te-gl_59.jpg",
+   "glioma/Te-gl_6.jpg",
+   "glioma/Te-gl_60.jpg",
+   "glioma/Te-gl_61.jpg",
+   "glioma/Te-gl_62.jpg",
+   "glioma/Te-gl_63.jpg",
+   "glioma/Te-gl_64.jpg",
+   "glioma/Te-gl_65.jpg",
+   "glioma/Te-gl_66.jpg",
+   "glioma/Te-gl_67.jpg",
+   "glioma/Te-gl_68.jpg",
+   "glioma/Te-gl_69.jpg",
+   "glioma/Te-gl_7.jpg",
+   "glioma/Te-gl_70.jpg",
+   "glioma/Te-gl_71.jpg",
+   "glioma/Te-gl_72.jpg",
+   "glioma/Te-gl_73.jpg",
+   "glioma/Te-gl_74.jpg",
+   "glioma/Te-gl_75.jpg",
+   "glioma/Te-gl_76.jpg",
+   "glioma/Te-gl_77.jpg",
+   "glioma/Te-gl_78.jpg",
+   "glioma/Te-gl_79.jpg",
+   "glioma/Te-gl_8.jpg",
+   "glioma/Te-gl_80.jpg",
+   "glioma/Te-gl_81.jpg",
+   "glioma/Te-gl_82.jpg",
+   "glioma/Te-gl_83.jpg",
+   "glioma/Te-gl_84.jpg",
+   "glioma/Te-gl_85.jpg",
+   "glioma/Te-gl_86.jpg",
+   "glioma/Te-gl_87.jpg",
+   "glioma/Te-gl_88.jpg",
+   "glioma/Te-gl_89.jpg",
+   "glioma/Te-gl_9.jpg",
+   "glioma/Te-gl_90.jpg",
+   "glioma/Te-gl_91.jpg",
+   "glioma/Te-gl_92.jpg",
+   "glioma/Te-gl_93.jpg",
+   "glioma/Te-gl_94.jpg",
+   "glioma/Te-gl_95.jpg",
+   "glioma/Te-gl_96.jpg",
+   "glioma/Te-gl_97.jpg",
+   "glioma/Te-gl_98.jpg",
+   "glioma/Te-gl_99.jpg",
+   "meningioma/Te-aug-me_1.jpg",
+   "meningioma/Te-aug-me_10.jpg",
+   "meningioma/Te-aug-me_100.jpg",
+   "meningioma/Te-aug-me_101.jpg",
+   "meningioma/Te-aug-me_102.jpg",
+   "meningioma/Te-aug-me_103.jpg",
+   "meningioma/Te-aug-me_11.jpg",
+   "meningioma/Te-aug-me_12.jpg",
+   "meningioma/Te-aug-me_13.jpg",
+   "meningioma/Te-aug-me_14.jpg",
+   "meningioma/Te-aug-me_15.jpg",
+   "meningioma/Te-aug-me_16.jpg",
+   "meningioma/Te-aug-me_17.jpg",
+   "meningioma/Te-aug-me_18.jpg",
+   "meningioma/Te-aug-me_19.jpg",
+   "meningioma/Te-aug-me_2.jpg",
+   "meningioma/Te-aug-me_20.jpg",
+   "meningioma/Te-aug-me_21.jpg",
+   "meningioma/Te-aug-me_22.jpg",
+   "meningioma/Te-aug-me_23.jpg",
+   "meningioma/Te-aug-me_24.jpg",
+   "meningioma/Te-aug-me_25.jpg",
+   "meningioma/Te-aug-me_26.jpg",
+   "meningioma/Te-aug-me_27.jpg",
+   "meningioma/Te-aug-me_28.jpg",
+   "meningioma/Te-aug-me_29.jpg",
+   "meningioma/Te-aug-me_3.jpg",
+   "meningioma/Te-aug-me_30.jpg",
+   "meningioma/Te-aug-me_31.jpg",
+   "meningioma/Te-aug-me_32.jpg",
+   "meningioma/Te-aug-me_33.jpg",
+   "meningioma/Te-aug-me_34.jpg",
+   "meningioma/Te-aug-me_35.jpg",
+   "meningioma/Te-aug-me_36.jpg",
+   "meningioma/Te-aug-me_37.jpg",
+   "meningioma/Te-aug-me_38.jpg",
+   "meningioma/Te-aug-me_39.jpg",
+   "meningioma/Te-aug-me_4.jpg",
+   "meningioma/Te-aug-me_40.jpg",
+   "meningioma/Te-aug-me_41.jpg",
+   "meningioma/Te-aug-me_42.jpg",
+   "meningioma/Te-aug-me_43.jpg",
+   "meningioma/Te-aug-me_44.jpg",
+   "meningioma/Te-aug-me_45.jpg",
+   "meningioma/Te-aug-me_46.jpg",
+   "meningioma/Te-aug-me_47.jpg",
+   "meningioma/Te-aug-me_48.jpg",
+   "meningioma/Te-aug-me_49.jpg",
+   "meningioma/Te-aug-me_5.jpg",
+   "meningioma/Te-aug-me_50.jpg",
+   "meningioma/Te-aug-me_51.jpg",
+   "meningioma/Te-aug-me_52.jpg",
+   "meningioma/Te-aug-me_53.jpg",
+   "meningioma/Te-aug-me_54.jpg",
+   "meningioma/Te-aug-me_55.jpg",
+   "meningioma/Te-aug-me_56.jpg",
+   "meningioma/Te-aug-me_57.jpg",
+   "meningioma/Te-aug-me_58.jpg",
+   "meningioma/Te-aug-me_59.jpg",
+   "meningioma/Te-aug-me_6.jpg",
+   "meningioma/Te-aug-me_60.jpg",
+   "meningioma/Te-aug-me_61.jpg",
+   "meningioma/Te-aug-me_62.jpg",
+   "meningioma/Te-aug-me_63.jpg",
+   "meningioma/Te-aug-me_64.jpg",
+   "meningioma/Te-aug-me_65.jpg",
+   "meningioma/Te-aug-me_66.jpg",
+   "meningioma/Te-aug-me_67.jpg",
+   "meningioma/Te-aug-me_68.jpg",
+   "meningioma/Te-aug-me_69.jpg",
+   "meningioma/Te-aug-me_7.jpg",
+   "meningioma/Te-aug-me_70.jpg",
+   "meningioma/Te-aug-me_71.jpg",
+   "meningioma/Te-aug-me_72.jpg",
+   "meningioma/Te-aug-me_73.jpg",
+   "meningioma/Te-aug-me_74.jpg",
+   "meningioma/Te-aug-me_75.jpg",
+   "meningioma/Te-aug-me_76.jpg",
+   "meningioma/Te-aug-me_77.jpg",
+   "meningioma/Te-aug-me_78.jpg",
+   "meningioma/Te-aug-me_79.jpg",
+   "meningioma/Te-aug-me_8.jpg",
+   "meningioma/Te-aug-me_80.jpg",
+   "meningioma/Te-aug-me_81.jpg",
+   "meningioma/Te-aug-me_82.jpg",
+   "meningioma/Te-aug-me_83.jpg",
+   "meningioma/Te-aug-me_84.jpg",
+   "meningioma/Te-aug-me_85.jpg",
+   "meningioma/Te-aug-me_86.jpg",
+   "meningioma/Te-aug-me_87.jpg",
+   "meningioma/Te-aug-me_88.jpg",
+   "meningioma/Te-aug-me_89.jpg",
+   "meningioma/Te-aug-me_9.jpg",
+   "meningioma/Te-aug-me_90.jpg",
+   "meningioma/Te-aug-me_91.jpg",
+   "meningioma/Te-aug-me_92.jpg",
+   "meningioma/Te-aug-me_93.jpg",
+   "meningioma/Te-aug-me_94.jpg",
+   "meningioma/Te-aug-me_95.jpg",
+   "meningioma/Te-aug-me_96.jpg",
+   "meningioma/Te-aug-me_97.jpg",
+   "meningioma/Te-aug-me_98.jpg",
+   "meningioma/Te-aug-me_99.jpg",
+   "meningioma/Te-me_1.jpg",
+   "meningioma/Te-me_10.jpg",
+   "meningioma/Te-me_100.jpg",
+   "meningioma/Te-me_101.jpg",
+   "meningioma/Te-me_102.jpg",
+   "meningioma/Te-me_103.jpg",
+   "meningioma/Te-me_104.jpg",
+   "meningioma/Te-me_105.jpg",
+   "meningioma/Te-me_106.jpg",
+   "meningioma/Te-me_107.jpg",
+   "meningioma/Te-me_108.jpg",
+   "meningioma/Te-me_109.jpg",
+   "meningioma/Te-me_11.jpg",
+   "meningioma/Te-me_110.jpg",
+   "meningioma/Te-me_111.jpg",
+   "meningioma/Te-me_112.jpg",
+   "meningioma/Te-me_113.jpg",
+   "meningioma/Te-me_114.jpg",
+   "meningioma/Te-me_115.jpg",
+   "meningioma/Te-me_116.jpg",
+   "meningioma/Te-me_117.jpg",
+   "meningioma/Te-me_118.jpg",
+   "meningioma/Te-me_119.jpg",
+   "meningioma/Te-me_12.jpg",
+   "meningioma/Te-me_120.jpg",
+   "meningioma/Te-me_121.jpg",
+   "meningioma/Te-me_122.jpg",
+   "meningioma/Te-me_123.jpg",
+   "meningioma/Te-me_124.jpg",
+   "meningioma/Te-me_125.jpg",
+   "meningioma/Te-me_126.jpg",
+   "meningioma/Te-me_127.jpg",
+   "meningioma/Te-me_128.jpg",
+   "meningioma/Te-me_129.jpg",
+   "meningioma/Te-me_13.jpg",
+   "meningioma/Te-me_130.jpg",
+   "meningioma/Te-me_131.jpg",
+   "meningioma/Te-me_132.jpg",
+   "meningioma/Te-me_133.jpg",
+   "meningioma/Te-me_134.jpg",
+   "meningioma/Te-me_135.jpg",
+   "meningioma/Te-me_136.jpg",
+   "meningioma/Te-me_137.jpg",
+   "meningioma/Te-me_138.jpg",
+   "meningioma/Te-me_139.jpg",
+   "meningioma/Te-me_14.jpg",
+   "meningioma/Te-me_140.jpg",
+   "meningioma/Te-me_141.jpg",
+   "meningioma/Te-me_142.jpg",
+   "meningioma/Te-me_143.jpg",
+   "meningioma/Te-me_144.jpg",
+   "meningioma/Te-me_145.jpg",
+   "meningioma/Te-me_146.jpg",
+   "meningioma/Te-me_147.jpg",
+   "meningioma/Te-me_148.jpg",
+   "meningioma/Te-me_149.jpg",
+   "meningioma/Te-me_15.jpg",
+   "meningioma/Te-me_150.jpg",
+   "meningioma/Te-me_151.jpg",
+   "meningioma/Te-me_152.jpg",
+   "meningioma/Te-me_153.jpg",
+   "meningioma/Te-me_154.jpg",
+   "meningioma/Te-me_155.jpg",
+   "meningioma/Te-me_156.jpg",
+   "meningioma/Te-me_157.jpg",
+   "meningioma/Te-me_158.jpg",
+   "meningioma/Te-me_159.jpg",
+   "meningioma/Te-me_16.jpg",
+   "meningioma/Te-me_160.jpg",
+   "meningioma/Te-me_161.jpg",
+   "meningioma/Te-me_162.jpg",
+   "meningioma/Te-me_163.jpg",
+   "meningioma/Te-me_164.jpg",
+   "meningioma/Te-me_165.jpg",
+   "meningioma/Te-me_166.jpg",
+   "meningioma/Te-me_167.jpg",
+   "meningioma/Te-me_168.jpg",
+   "meningioma/Te-me_169.jpg",
+   "meningioma/Te-me_17.jpg",
+   "meningioma/Te-me_170.jpg",
+   "meningioma/Te-me_171.jpg",
+   "meningioma/Te-me_172.jpg",
+   "meningioma/Te-me_173.jpg",
+   "meningioma/Te-me_174.jpg",
+   "meningioma/Te-me_175.jpg",
+   "meningioma/Te-me_176.jpg",
+   "meningioma/Te-me_177.jpg",
+   "meningioma/Te-me_178.jpg",
+   "meningioma/Te-me_179.jpg",
+   "meningioma/Te-me_18.jpg",
+   "meningioma/Te-me_180.jpg",
+   "meningioma/Te-me_181.jpg",
+   "meningioma/Te-me_182.jpg",
+   "meningioma/Te-me_183.jpg",
+   "meningioma/Te-me_184.jpg",
+   "meningioma/Te-me_185.jpg",
+   "meningioma/Te-me_186.jpg",
+   "meningioma/Te-me_187.jpg",
+   "meningioma/Te-me_188.jpg",
+   "meningioma/Te-me_189.jpg",
+   "meningioma/Te-me_19.jpg",
+   "meningioma/Te-me_190.jpg",
+   "meningioma/Te-me_191.jpg",
+   "meningioma/Te-me_192.jpg",
+   "meningioma/Te-me_193.jpg",
+   "meningioma/Te-me_194.jpg",
+   "meningioma/Te-me_195.jpg",
+   "meningioma/Te-me_196.jpg",
+   "meningioma/Te-me_197.jpg",
+   "meningioma/Te-me_198.jpg",
+   "meningioma/Te-me_199.jpg",
+   "meningioma/Te-me_2.jpg",
+   "meningioma/Te-me_20.jpg",
+   "meningioma/Te-me_200.jpg",
+   "meningioma/Te-me_201.jpg",
+   "meningioma/Te-me_202.jpg",
+   "meningioma/Te-me_203.jpg",
+   "meningioma/Te-me_204.jpg",
+   "meningioma/Te-me_205.jpg",
+   "meningioma/Te-me_206.jpg",
+   "meningioma/Te-me_207.jpg",
+   "meningioma/Te-me_208.jpg",
+   "meningioma/Te-me_209.jpg",
+   "meningioma/Te-me_21.jpg",
+   "meningioma/Te-me_210.jpg",
+   "meningioma/Te-me_211.jpg",
+   "meningioma/Te-me_212.jpg",
+   "meningioma/Te-me_213.jpg",
+   "meningioma/Te-me_214.jpg",
+   "meningioma/Te-me_215.jpg",
+   "meningioma/Te-me_216.jpg",
+   "meningioma/Te-me_217.jpg",
+   "meningioma/Te-me_218.jpg",
+   "meningioma/Te-me_219.jpg",
+   "meningioma/Te-me_22.jpg",
+   "meningioma/Te-me_220.jpg",
+   "meningioma/Te-me_221.jpg",
+   "meningioma/Te-me_222.jpg",
+   "meningioma/Te-me_223.jpg",
+   "meningioma/Te-me_224.jpg",
+   "meningioma/Te-me_225.jpg",
+   "meningioma/Te-me_226.jpg",
+   "meningioma/Te-me_227.jpg",
+   "meningioma/Te-me_228.jpg",
+   "meningioma/Te-me_229.jpg",
+   "meningioma/Te-me_23.jpg",
+   "meningioma/Te-me_230.jpg",
+   "meningioma/Te-me_231.jpg",
+   "meningioma/Te-me_232.jpg",
+   "meningioma/Te-me_233.jpg",
+   "meningioma/Te-me_234.jpg",
+   "meningioma/Te-me_235.jpg",
+   "meningioma/Te-me_236.jpg",
+   "meningioma/Te-me_237.jpg",
+   "meningioma/Te-me_238.jpg",
+   "meningioma/Te-me_239.jpg",
+   "meningioma/Te-me_24.jpg",
+   "meningioma/Te-me_240.jpg",
+   "meningioma/Te-me_241.jpg",
+   "meningioma/Te-me_242.jpg",
+   "meningioma/Te-me_243.jpg",
+   "meningioma/Te-me_244.jpg",
+   "meningioma/Te-me_245.jpg",
+   "meningioma/Te-me_246.jpg",
+   "meningioma/Te-me_247.jpg",
+   "meningioma/Te-me_248.jpg",
+   "meningioma/Te-me_249.jpg",
+   "meningioma/Te-me_25.jpg",
+   "meningioma/Te-me_250.jpg",
+   "meningioma/Te-me_251.jpg",
+   "meningioma/Te-me_252.jpg",
+   "meningioma/Te-me_253.jpg",
+   "meningioma/Te-me_254.jpg",
+   "meningioma/Te-me_255.jpg",
+   "meningioma/Te-me_256.jpg",
+   "meningioma/Te-me_257.jpg",
+   "meningioma/Te-me_258.jpg",
+   "meningioma/Te-me_259.jpg",
+   "meningioma/Te-me_26.jpg",
+   "meningioma/Te-me_260.jpg",
+   "meningioma/Te-me_261.jpg",
+   "meningioma/Te-me_262.jpg",
+   "meningioma/Te-me_263.jpg",
+   "meningioma/Te-me_264.jpg",
+   "meningioma/Te-me_265.jpg",
+   "meningioma/Te-me_266.jpg",
+   "meningioma/Te-me_267.jpg",
+   "meningioma/Te-me_268.jpg",
+   "meningioma/Te-me_269.jpg",
+   "meningioma/Te-me_27.jpg",
+   "meningioma/Te-me_270.jpg",
+   "meningioma/Te-me_271.jpg",
+   "meningioma/Te-me_272.jpg",
+   "meningioma/Te-me_273.jpg",
+   "meningioma/Te-me_274.jpg",
+   "meningioma/Te-me_275.jpg",
+   "meningioma/Te-me_276.jpg",
+   "meningioma/Te-me_277.jpg",
+   "meningioma/Te-me_278.jpg",
+   "meningioma/Te-me_279.jpg",
+   "meningioma/Te-me_28.jpg",
+   "meningioma/Te-me_280.jpg",
+   "meningioma/Te-me_281.jpg",
+   "meningioma/Te-me_282.jpg",
+   "meningioma/Te-me_283.jpg",
+   "meningioma/Te-me_284.jpg",
+   "meningioma/Te-me_285.jpg",
+   "meningioma/Te-me_286.jpg",
+   "meningioma/Te-me_287.jpg",
+   "meningioma/Te-me_288.jpg",
+   "meningioma/Te-me_289.jpg",
+   "meningioma/Te-me_29.jpg",
+   "meningioma/Te-me_290.jpg",
+   "meningioma/Te-me_291.jpg",
+   "meningioma/Te-me_292.jpg",
+   "meningioma/Te-me_293.jpg",
+   "meningioma/Te-me_294.jpg",
+   "meningioma/Te-me_295.jpg",
+   "meningioma/Te-me_296.jpg",
+   "meningioma/Te-me_297.jpg",
+   "meningioma/Te-me_3.jpg",
+   "meningioma/Te-me_30.jpg",
+   "meningioma/Te-me_31.jpg",
+   "meningioma/Te-me_32.jpg",
+   "meningioma/Te-me_33.jpg",
+   "meningioma/Te-me_34.jpg",
+   "meningioma/Te-me_35.jpg",
+   "meningioma/Te-me_36.jpg",
+   "meningioma/Te-me_37.jpg",
+   "meningioma/Te-me_38.jpg",
+   "meningioma/Te-me_39.jpg",
+   "meningioma/Te-me_4.jpg",
+   "meningioma/Te-me_40.jpg",
+   "meningioma/Te-me_41.jpg",
+   "meningioma/Te-me_42.jpg",
+   "meningioma/Te-me_43.jpg",
+   "meningioma/Te-me_44.jpg",
+   "meningioma/Te-me_45.jpg",
+   "meningioma/Te-me_46.jpg",
+   "meningioma/Te-me_47.jpg",
+   "meningioma/Te-me_48.jpg",
+   "meningioma/Te-me_49.jpg",
+   "meningioma/Te-me_5.jpg",
+   "meningioma/Te-me_50.jpg",
+   "meningioma/Te-me_51.jpg",
+   "meningioma/Te-me_52.jpg",
+   "meningioma/Te-me_53.jpg",
+   "meningioma/Te-me_54.jpg",
+   "meningioma/Te-me_55.jpg",
+   "meningioma/Te-me_56.jpg",
+   "meningioma/Te-me_57.jpg",
+   "meningioma/Te-me_58.jpg",
+   "meningioma/Te-me_59.jpg",
+   "meningioma/Te-me_6.jpg",
+   "meningioma/Te-me_60.jpg",
+   "meningioma/Te-me_61.jpg",
+   "meningioma/Te-me_62.jpg",
+   "meningioma/Te-me_63.jpg",
+   "meningioma/Te-me_64.jpg",
+   "meningioma/Te-me_65.jpg",
+   "meningioma/Te-me_66.jpg",
+   "meningioma/Te-me_67.jpg",
+   "meningioma/Te-me_68.jpg",
+   "meningioma/Te-me_69.jpg",
+   "meningioma/Te-me_7.jpg",
+   "meningioma/Te-me_70.jpg",
+   "meningioma/Te-me_71.jpg",
+   "meningioma/Te-me_72.jpg",
+   "meningioma/Te-me_73.jpg",
+   "meningioma/Te-me_74.jpg",
+   "meningioma/Te-me_75.jpg",
+   "meningioma/Te-me_76.jpg",
+   "meningioma/Te-me_77.jpg",
+   "meningioma/Te-me_78.jpg",
+   "meningioma/Te-me_79.jpg",
+   "meningioma/Te-me_8.jpg",
+   "meningioma/Te-me_80.jpg",
+   "meningioma/Te-me_81.jpg",
+   "meningioma/Te-me_82.jpg",
+   "meningioma/Te-me_83.jpg",
+   "meningioma/Te-me_84.jpg",
+   "meningioma/Te-me_85.jpg",
+   "meningioma/Te-me_86.jpg",
+   "meningioma/Te-me_87.jpg",
+   "meningioma/Te-me_88.jpg",
+   "meningioma/Te-me_89.jpg",
+   "meningioma/Te-me_9.jpg",
+   "meningioma/Te-me_90.jpg",
+   "meningioma/Te-me_91.jpg",
+   "meningioma/Te-me_92.jpg",
+   "meningioma/Te-me_93.jpg",
+   "meningioma/Te-me_94.jpg",
+   "meningioma/Te-me_95.jpg",
+   "meningioma/Te-me_96.jpg",
+   "meningioma/Te-me_97.jpg",
+   "meningioma/Te-me_98.jpg",
+   "meningioma/Te-me_99.jpg",
+   "notumor/Te-no_1.jpg",
+   "notumor/Te-no_10.jpg",
+   "notumor/Te-no_100.jpg",
+   "notumor/Te-no_101.jpg",
+   "notumor/Te-no_102.jpg",
+   "notumor/Te-no_103.jpg",
+   "notumor/Te-no_104.jpg",
+   "notumor/Te-no_105.jpg",
+   "notumor/Te-no_106.jpg",
+   "notumor/Te-no_107.jpg",
+   "notumor/Te-no_108.jpg",
+   "notumor/Te-no_109.jpg",
+   "notumor/Te-no_11.jpg",
+   "notumor/Te-no_110.jpg",
+   "notumor/Te-no_111.jpg",
+   "notumor/Te-no_112.jpg",
+   "notumor/Te-no_113.jpg",
+   "notumor/Te-no_114.jpg",
+   "notumor/Te-no_115.jpg",
+   "notumor/Te-no_116.jpg",
+   "notumor/Te-no_117.jpg",
+   "notumor/Te-no_118.jpg",
+   "notumor/Te-no_119.jpg",
+   "notumor/Te-no_12.jpg",
+   "notumor/Te-no_120.jpg",
+   "notumor/Te-no_121.jpg",
+   "notumor/Te-no_122.jpg",
+   "notumor/Te-no_123.jpg",
+   "notumor/Te-no_124.jpg",
+   "notumor/Te-no_125.jpg",
+   "notumor/Te-no_126.jpg",
+   "notumor/Te-no_127.jpg",
+   "notumor/Te-no_128.jpg",
+   "notumor/Te-no_129.jpg",
+   "notumor/Te-no_13.jpg",
+   "notumor/Te-no_130.jpg",
+   "notumor/Te-no_131.jpg",
+   "notumor/Te-no_132.jpg",
+   "notumor/Te-no_133.jpg",
+   "notumor/Te-no_134.jpg",
+   "notumor/Te-no_135.jpg",
+   "notumor/Te-no_136.jpg",
+   "notumor/Te-no_137.jpg",
+   "notumor/Te-no_138.jpg",
+   "notumor/Te-no_139.jpg",
+   "notumor/Te-no_14.jpg",
+   "notumor/Te-no_140.jpg",
+   "notumor/Te-no_141.jpg",
+   "notumor/Te-no_142.jpg",
+   "notumor/Te-no_143.jpg",
+   "notumor/Te-no_144.jpg",
+   "notumor/Te-no_145.jpg",
+   "notumor/Te-no_146.jpg",
+   "notumor/Te-no_147.jpg",
+   "notumor/Te-no_148.jpg",
+   "notumor/Te-no_149.jpg",
+   "notumor/Te-no_15.jpg",
+   "notumor/Te-no_150.jpg",
+   "notumor/Te-no_151.jpg",
+   "notumor/Te-no_152.jpg",
+   "notumor/Te-no_153.jpg",
+   "notumor/Te-no_154.jpg",
+   "notumor/Te-no_155.jpg",
+   "notumor/Te-no_156.jpg",
+   "notumor/Te-no_157.jpg",
+   "notumor/Te-no_158.jpg",
+   "notumor/Te-no_159.jpg",
+   "notumor/Te-no_16.jpg",
+   "notumor/Te-no_160.jpg",
+   "notumor/Te-no_161.jpg",
+   "notumor/Te-no_162.jpg",
+   "notumor/Te-no_163.jpg",
+   "notumor/Te-no_164.jpg",
+   "notumor/Te-no_165.jpg",
+   "notumor/Te-no_166.jpg",
+   "notumor/Te-no_167.jpg",
+   "notumor/Te-no_168.jpg",
+   "notumor/Te-no_169.jpg",
+   "notumor/Te-no_17.jpg",
+   "notumor/Te-no_170.jpg",
+   "notumor/Te-no_171.jpg",
+   "notumor/Te-no_172.jpg",
+   "notumor/Te-no_173.jpg",
+   "notumor/Te-no_174.jpg",
+   "notumor/Te-no_175.jpg",
+   "notumor/Te-no_176.jpg",
+   "notumor/Te-no_177.jpg",
+   "notumor/Te-no_178.jpg",
+   "notumor/Te-no_179.jpg",
+   "notumor/Te-no_18.jpg",
+   "notumor/Te-no_180.jpg",
+   "notumor/Te-no_181.jpg",
+   "notumor/Te-no_182.jpg",
+   "notumor/Te-no_183.jpg",
+   "notumor/Te-no_184.jpg",
+   "notumor/Te-no_185.jpg",
+   "notumor/Te-no_186.jpg",
+   "notumor/Te-no_187.jpg",
+   "notumor/Te-no_188.jpg",
+   "notumor/Te-no_189.jpg",
+   "notumor/Te-no_19.jpg",
+   "notumor/Te-no_190.jpg",
+   "notumor/Te-no_191.jpg",
+   "notumor/Te-no_192.jpg",
+   "notumor/Te-no_193.jpg",
+   "notumor/Te-no_194.jpg",
+   "notumor/Te-no_195.jpg",
+   "notumor/Te-no_196.jpg",
+   "notumor/Te-no_197.jpg",
+   "notumor/Te-no_198.jpg",
+   "notumor/Te-no_199.jpg",
+   "notumor/Te-no_2.jpg",
+   "notumor/Te-no_20.jpg",
+   "notumor/Te-no_200.jpg",
+   "notumor/Te-no_201.jpg",
+   "notumor/Te-no_202.jpg",
+   "notumor/Te-no_203.jpg",
+   "notumor/Te-no_204.jpg",
+   "notumor/Te-no_205.jpg",
+   "notumor/Te-no_206.jpg",
+   "notumor/Te-no_207.jpg",
+   "notumor/Te-no_208.jpg",
+   "notumor/Te-no_209.jpg",
+   "notumor/Te-no_21.jpg",
+   "notumor/Te-no_210.jpg",
+   "notumor/Te-no_211.jpg",
+   "notumor/Te-no_212.jpg",
+   "notumor/Te-no_213.jpg",
+   "notumor/Te-no_214.jpg",
+   "notumor/Te-no_215.jpg",
+   "notumor/Te-no_216.jpg",
+   "notumor/Te-no_217.jpg",
+   "notumor/Te-no_218.jpg",
+   "notumor/Te-no_219.jpg",
+   "notumor/Te-no_22.jpg",
+   "notumor/Te-no_220.jpg",
+   "notumor/Te-no_221.jpg",
+   "notumor/Te-no_222.jpg",
+   "notumor/Te-no_223.jpg",
+   "notumor/Te-no_224.jpg",
+   "notumor/Te-no_225.jpg",
+   "notumor/Te-no_226.jpg",
+   "notumor/Te-no_227.jpg",
+   "notumor/Te-no_228.jpg",
+   "notumor/Te-no_229.jpg",
+   "notumor/Te-no_23.jpg",
+   "notumor/Te-no_230.jpg",
+   "notumor/Te-no_231.jpg",
+   "notumor/Te-no_232.jpg",
+   "notumor/Te-no_233.jpg",
+   "notumor/Te-no_234.jpg",
+   "notumor/Te-no_235.jpg",
+   "notumor/Te-no_236.jpg",
+   "notumor/Te-no_237.jpg",
+   "notumor/Te-no_238.jpg",
+   "notumor/Te-no_239.jpg",
+   "notumor/Te-no_24.jpg",
+   "notumor/Te-no_240.jpg",
+   "notumor/Te-no_241.jpg",
+   "notumor/Te-no_242.jpg",
+   "notumor/Te-no_243.jpg",
+   "notumor/Te-no_244.jpg",
+   "notumor/Te-no_245.jpg",
+   "notumor/Te-no_246.jpg",
+   "notumor/Te-no_247.jpg",
+   "notumor/Te-no_248.jpg",
+   "notumor/Te-no_249.jpg",
+   "notumor/Te-no_25.jpg",
+   "notumor/Te-no_250.jpg",
+   "notumor/Te-no_251.jpg",
+   "notumor/Te-no_252.jpg",
+   "notumor/Te-no_253.jpg",
+   "notumor/Te-no_254.jpg",
+   "notumor/Te-no_255.jpg",
+   "notumor/Te-no_256.jpg",
+   "notumor/Te-no_257.jpg",
+   "notumor/Te-no_258.jpg",
+   "notumor/Te-no_259.jpg",
+   "notumor/Te-no_26.jpg",
+   "notumor/Te-no_260.jpg",
+   "notumor/Te-no_261.jpg",
+   "notumor/Te-no_262.jpg",
+   "notumor/Te-no_263.jpg",
+   "notumor/Te-no_264.jpg",
+   "notumor/Te-no_265.jpg",
+   "notumor/Te-no_266.jpg",
+   "notumor/Te-no_267.jpg",
+   "notumor/Te-no_268.jpg",
+   "notumor/Te-no_269.jpg",
+   "notumor/Te-no_27.jpg",
+   "notumor/Te-no_270.jpg",
+   "notumor/Te-no_271.jpg",
+   "notumor/Te-no_272.jpg",
+   "notumor/Te-no_273.jpg",
+   "notumor/Te-no_274.jpg",
+   "notumor/Te-no_275.jpg",
+   "notumor/Te-no_276.jpg",
+   "notumor/Te-no_277.jpg",
+   "notumor/Te-no_278.jpg",
+   "notumor/Te-no_279.jpg",
+   "notumor/Te-no_28.jpg",
+   "notumor/Te-no_280.jpg",
+   "notumor/Te-no_281.jpg",
+   "notumor/Te-no_282.jpg",
+   "notumor/Te-no_283.jpg",
+   "notumor/Te-no_284.jpg",
+   "notumor/Te-no_285.jpg",
+   "notumor/Te-no_286.jpg",
+   "notumor/Te-no_287.jpg",
+   "notumor/Te-no_288.jpg",
+   "notumor/Te-no_289.jpg",
+   "notumor/Te-no_29.jpg",
+   "notumor/Te-no_290.jpg",
+   "notumor/Te-no_291.jpg",
+   "notumor/Te-no_292.jpg",
+   "notumor/Te-no_293.jpg",
+   "notumor/Te-no_294.jpg",
+   "notumor/Te-no_295.jpg",
+   "notumor/Te-no_296.jpg",
+   "notumor/Te-no_297.jpg",
+   "notumor/Te-no_298.jpg",
+   "notumor/Te-no_299.jpg",
+   "notumor/Te-no_3.jpg",
+   "notumor/Te-no_30.jpg",
+   "notumor/Te-no_300.jpg",
+   "notumor/Te-no_301.jpg",
+   "notumor/Te-no_302.jpg",
+   "notumor/Te-no_303.jpg",
+   "notumor/Te-no_304.jpg",
+   "notumor/Te-no_305.jpg",
+   "notumor/Te-no_306.jpg",
+   "notumor/Te-no_307.jpg",
+   "notumor/Te-no_308.jpg",
+   "notumor/Te-no_309.jpg",
+   "notumor/Te-no_31.jpg",
+   "notumor/Te-no_310.jpg",
+   "notumor/Te-no_311.jpg",
+   "notumor/Te-no_312.jpg",
+   "notumor/Te-no_313.jpg",
+   "notumor/Te-no_314.jpg",
+   "notumor/Te-no_315.jpg",
+   "notumor/Te-no_316.jpg",
+   "notumor/Te-no_317.jpg",
+   "notumor/Te-no_318.jpg",
+   "notumor/Te-no_319.jpg",
+   "notumor/Te-no_32.jpg",
+   "notumor/Te-no_320.jpg",
+   "notumor/Te-no_321.jpg",
+   "notumor/Te-no_322.jpg",
+   "notumor/Te-no_323.jpg",
+   "notumor/Te-no_324.jpg",
+   "notumor/Te-no_325.jpg",
+   "notumor/Te-no_326.jpg",
+   "notumor/Te-no_327.jpg",
+   "notumor/Te-no_328.jpg",
+   "notumor/Te-no_329.jpg",
+   "notumor/Te-no_33.jpg",
+   "notumor/Te-no_330.jpg",
+   "notumor/Te-no_331.jpg",
+   "notumor/Te-no_332.jpg",
+   "notumor/Te-no_333.jpg",
+   "notumor/Te-no_334.jpg",
+   "notumor/Te-no_335.jpg",
+   "notumor/Te-no_336.jpg",
+   "notumor/Te-no_337.jpg",
+   "notumor/Te-no_338.jpg",
+   "notumor/Te-no_339.jpg",
+   "notumor/Te-no_34.jpg",
+   "notumor/Te-no_340.jpg",
+   "notumor/Te-no_341.jpg",
+   "notumor/Te-no_342.jpg",
+   "notumor/Te-no_343.jpg",
+   "notumor/Te-no_344.jpg",
+   "notumor/Te-no_345.jpg",
+   "notumor/Te-no_346.jpg",
+   "notumor/Te-no_347.jpg",
+   "notumor/Te-no_348.jpg",
+   "notumor/Te-no_349.jpg",
+   "notumor/Te-no_35.jpg",
+   "notumor/Te-no_350.jpg",
+   "notumor/Te-no_351.jpg",
+   "notumor/Te-no_352.jpg",
+   "notumor/Te-no_353.jpg",
+   "notumor/Te-no_354.jpg",
+   "notumor/Te-no_355.jpg",
+   "notumor/Te-no_356.jpg",
+   "notumor/Te-no_357.jpg",
+   "notumor/Te-no_358.jpg",
+   "notumor/Te-no_359.jpg",
+   "notumor/Te-no_36.jpg",
+   "notumor/Te-no_360.jpg",
+   "notumor/Te-no_361.jpg",
+   "notumor/Te-no_362.jpg",
+   "notumor/Te-no_363.jpg",
+   "notumor/Te-no_364.jpg",
+   "notumor/Te-no_365.jpg",
+   "notumor/Te-no_366.jpg",
+   "notumor/Te-no_367.jpg",
+   "notumor/Te-no_368.jpg",
+   "notumor/Te-no_369.jpg",
+   "notumor/Te-no_37.jpg",
+   "notumor/Te-no_370.jpg",
+   "notumor/Te-no_371.jpg",
+   "notumor/Te-no_372.jpg",
+   "notumor/Te-no_373.jpg",
+   "notumor/Te-no_374.jpg",
+   "notumor/Te-no_375.jpg",
+   "notumor/Te-no_376.jpg",
+   "notumor/Te-no_377.jpg",
+   "notumor/Te-no_378.jpg",
+   "notumor/Te-no_379.jpg",
+   "notumor/Te-no_38.jpg",
+   "notumor/Te-no_380.jpg",
+   "notumor/Te-no_381.jpg",
+   "notumor/Te-no_382.jpg",
+   "notumor/Te-no_383.jpg",
+   "notumor/Te-no_384.jpg",
+   "notumor/Te-no_385.jpg",
+   "notumor/Te-no_386.jpg",
+   "notumor/Te-no_387.jpg",
+   "notumor/Te-no_388.jpg",
+   "notumor/Te-no_389.jpg",
+   "notumor/Te-no_39.jpg",
+   "notumor/Te-no_390.jpg",
+   "notumor/Te-no_391.jpg",
+   "notumor/Te-no_392.jpg",
+   "notumor/Te-no_393.jpg",
+   "notumor/Te-no_394.jpg",
+   "notumor/Te-no_395.jpg",
+   "notumor/Te-no_396.jpg",
+   "notumor/Te-no_397.jpg",
+   "notumor/Te-no_398.jpg",
+   "notumor/Te-no_399.jpg",
+   "notumor/Te-no_4.jpg",
+   "notumor/Te-no_40.jpg",
+   "notumor/Te-no_400.jpg",
+   "notumor/Te-no_41.jpg",
+   "notumor/Te-no_42.jpg",
+   "notumor/Te-no_43.jpg",
+   "notumor/Te-no_44.jpg",
+   "notumor/Te-no_45.jpg",
+   "notumor/Te-no_46.jpg",
+   "notumor/Te-no_47.jpg",
+   "notumor/Te-no_48.jpg",
+   "notumor/Te-no_49.jpg",
+   "notumor/Te-no_5.jpg",
+   "notumor/Te-no_50.jpg",
+   "notumor/Te-no_51.jpg",
+   "notumor/Te-no_52.jpg",
+   "notumor/Te-no_53.jpg",
+   "notumor/Te-no_54.jpg",
+   "notumor/Te-no_55.jpg",
+   "notumor/Te-no_56.jpg",
+   "notumor/Te-no_57.jpg",
+   "notumor/Te-no_58.jpg",
+   "notumor/Te-no_59.jpg",
+   "notumor/Te-no_6.jpg",
+   "notumor/Te-no_60.jpg",
+   "notumor/Te-no_61.jpg",
+   "notumor/Te-no_62.jpg",
+   "notumor/Te-no_63.jpg",
+   "notumor/Te-no_64.jpg",
+   "notumor/Te-no_65.jpg",
+   "notumor/Te-no_66.jpg",
+   "notumor/Te-no_67.jpg",
+   "notumor/Te-no_68.jpg",
+   "notumor/Te-no_69.jpg",
+   "notumor/Te-no_7.jpg",
+   "notumor/Te-no_70.jpg",
+   "notumor/Te-no_71.jpg",
+   "notumor/Te-no_72.jpg",
+   "notumor/Te-no_73.jpg",
+   "notumor/Te-no_74.jpg",
+   "notumor/Te-no_75.jpg",
+   "notumor/Te-no_76.jpg",
+   "notumor/Te-no_77.jpg",
+   "notumor/Te-no_78.jpg",
+   "notumor/Te-no_79.jpg",
+   "notumor/Te-no_8.jpg",
+   "notumor/Te-no_80.jpg",
+   "notumor/Te-no_81.jpg",
+   "notumor/Te-no_82.jpg",
+   "notumor/Te-no_83.jpg",
+   "notumor/Te-no_84.jpg",
+   "notumor/Te-no_85.jpg",
+   "notumor/Te-no_86.jpg",
+   "notumor/Te-no_87.jpg",
+   "notumor/Te-no_88.jpg",
+   "notumor/Te-no_89.jpg",
+   "notumor/Te-no_9.jpg",
+   "notumor/Te-no_90.jpg",
+   "notumor/Te-no_91.jpg",
+   "notumor/Te-no_92.jpg",
+   "notumor/Te-no_93.jpg",
+   "notumor/Te-no_94.jpg",
+   "notumor/Te-no_95.jpg",
+   "notumor/Te-no_96.jpg",
+   "notumor/Te-no_97.jpg",
+   "notumor/Te-no_98.jpg",
+   "notumor/Te-no_99.jpg",
+   "pituitary/Te-pi_1.jpg",
+   "pituitary/Te-pi_10.jpg",
+   "pituitary/Te-pi_100.jpg",
+   "pituitary/Te-pi_101.jpg",
+   "pituitary/Te-pi_102.jpg",
+   "pituitary/Te-pi_103.jpg",
+   "pituitary/Te-pi_104.jpg",
+   "pituitary/Te-pi_105.jpg",
+   "pituitary/Te-pi_106.jpg",
+   "pituitary/Te-pi_107.jpg",
+   "pituitary/Te-pi_108.jpg",
+   "pituitary/Te-pi_109.jpg",
+   "pituitary/Te-pi_11.jpg",
+   "pituitary/Te-pi_110.jpg",
+   "pituitary/Te-pi_111.jpg",
+   "pituitary/Te-pi_112.jpg",
+   "pituitary/Te-pi_113.jpg",
+   "pituitary/Te-pi_114.jpg",
+   "pituitary/Te-pi_115.jpg",
+   "pituitary/Te-pi_116.jpg",
+   "pituitary/Te-pi_117.jpg",
+   "pituitary/Te-pi_118.jpg",
+   "pituitary/Te-pi_119.jpg",
+   "pituitary/Te-pi_12.jpg",
+   "pituitary/Te-pi_120.jpg",
+   "pituitary/Te-pi_121.jpg",
+   "pituitary/Te-pi_122.jpg",
+   "pituitary/Te-pi_123.jpg",
+   "pituitary/Te-pi_124.jpg",
+   "pituitary/Te-pi_125.jpg",
+   "pituitary/Te-pi_126.jpg",
+   "pituitary/Te-pi_127.jpg",
+   "pituitary/Te-pi_128.jpg",
+   "pituitary/Te-pi_129.jpg",
+   "pituitary/Te-pi_13.jpg",
+   "pituitary/Te-pi_130.jpg",
+   "pituitary/Te-pi_131.jpg",
+   "pituitary/Te-pi_132.jpg",
+   "pituitary/Te-pi_133.jpg",
+   "pituitary/Te-pi_134.jpg",
+   "pituitary/Te-pi_135.jpg",
+   "pituitary/Te-pi_136.jpg",
+   "pituitary/Te-pi_137.jpg",
+   "pituitary/Te-pi_138.jpg",
+   "pituitary/Te-pi_139.jpg",
+   "pituitary/Te-pi_14.jpg",
+   "pituitary/Te-pi_140.jpg",
+   "pituitary/Te-pi_141.jpg",
+   "pituitary/Te-pi_142.jpg",
+   "pituitary/Te-pi_143.jpg",
+   "pituitary/Te-pi_144.jpg",
+   "pituitary/Te-pi_145.jpg",
+   "pituitary/Te-pi_146.jpg",
+   "pituitary/Te-pi_147.jpg",
+   "pituitary/Te-pi_148.jpg",
+   "pituitary/Te-pi_149.jpg",
+   "pituitary/Te-pi_15.jpg",
+   "pituitary/Te-pi_150.jpg",
+   "pituitary/Te-pi_151.jpg",
+   "pituitary/Te-pi_152.jpg",
+   "pituitary/Te-pi_153.jpg",
+   "pituitary/Te-pi_154.jpg",
+   "pituitary/Te-pi_155.jpg",
+   "pituitary/Te-pi_156.jpg",
+   "pituitary/Te-pi_157.jpg",
+   "pituitary/Te-pi_158.jpg",
+   "pituitary/Te-pi_159.jpg",
+   "pituitary/Te-pi_16.jpg",
+   "pituitary/Te-pi_160.jpg",
+   "pituitary/Te-pi_161.jpg",
+   "pituitary/Te-pi_162.jpg",
+   "pituitary/Te-pi_163.jpg",
+   "pituitary/Te-pi_164.jpg",
+   "pituitary/Te-pi_165.jpg",
+   "pituitary/Te-pi_166.jpg",
+   "pituitary/Te-pi_167.jpg",
+   "pituitary/Te-pi_168.jpg",
+   "pituitary/Te-pi_169.jpg",
+   "pituitary/Te-pi_17.jpg",
+   "pituitary/Te-pi_170.jpg",
+   "pituitary/Te-pi_171.jpg",
+   "pituitary/Te-pi_172.jpg",
+   "pituitary/Te-pi_173.jpg",
+   "pituitary/Te-pi_174.jpg",
+   "pituitary/Te-pi_175.jpg",
+   "pituitary/Te-pi_176.jpg",
+   "pituitary/Te-pi_177.jpg",
+   "pituitary/Te-pi_178.jpg",
+   "pituitary/Te-pi_179.jpg",
+   "pituitary/Te-pi_18.jpg",
+   "pituitary/Te-pi_180.jpg",
+   "pituitary/Te-pi_181.jpg",
+   "pituitary/Te-pi_182.jpg",
+   "pituitary/Te-pi_183.jpg",
+   "pituitary/Te-pi_184.jpg",
+   "pituitary/Te-pi_185.jpg",
+   "pituitary/Te-pi_186.jpg",
+   "pituitary/Te-pi_187.jpg",
+   "pituitary/Te-pi_188.jpg",
+   "pituitary/Te-pi_189.jpg",
+   "pituitary/Te-pi_19.jpg",
+   "pituitary/Te-pi_190.jpg",
+   "pituitary/Te-pi_191.jpg",
+   "pituitary/Te-pi_192.jpg",
+   "pituitary/Te-pi_193.jpg",
+   "pituitary/Te-pi_194.jpg",
+   "pituitary/Te-pi_195.jpg",
+   "pituitary/Te-pi_196.jpg",
+   "pituitary/Te-pi_197.jpg",
+   "pituitary/Te-pi_198.jpg",
+   "pituitary/Te-pi_199.jpg",
+   "pituitary/Te-pi_2.jpg",
+   "pituitary/Te-pi_20.jpg",
+   "pituitary/Te-pi_200.jpg",
+   "pituitary/Te-pi_201.jpg",
+   "pituitary/Te-pi_202.jpg",
+   "pituitary/Te-pi_203.jpg",
+   "pituitary/Te-pi_204.jpg",
+   "pituitary/Te-pi_205.jpg",
+   "pituitary/Te-pi_206.jpg",
+   "pituitary/Te-pi_207.jpg",
+   "pituitary/Te-pi_208.jpg",
+   "pituitary/Te-pi_209.jpg",
+   "pituitary/Te-pi_21.jpg",
+   "pituitary/Te-pi_210.jpg",
+   "pituitary/Te-pi_211.jpg",
+   "pituitary/Te-pi_212.jpg",
+   "pituitary/Te-pi_213.jpg",
+   "pituitary/Te-pi_214.jpg",
+   "pituitary/Te-pi_215.jpg",
+   "pituitary/Te-pi_216.jpg",
+   "pituitary/Te-pi_217.jpg",
+   "pituitary/Te-pi_218.jpg",
+   "pituitary/Te-pi_219.jpg",
+   "pituitary/Te-pi_22.jpg",
+   "pituitary/Te-pi_220.jpg",
+   "pituitary/Te-pi_221.jpg",
+   "pituitary/Te-pi_222.jpg",
+   "pituitary/Te-pi_223.jpg",
+   "pituitary/Te-pi_224.jpg",
+   "pituitary/Te-pi_225.jpg",
+   "pituitary/Te-pi_226.jpg",
+   "pituitary/Te-pi_227.jpg",
+   "pituitary/Te-pi_228.jpg",
+   "pituitary/Te-pi_229.jpg",
+   "pituitary/Te-pi_23.jpg",
+   "pituitary/Te-pi_230.jpg",
+   "pituitary/Te-pi_231.jpg",
+   "pituitary/Te-pi_232.jpg",
+   "pituitary/Te-pi_233.jpg",
+   "pituitary/Te-pi_234.jpg",
+   "pituitary/Te-pi_235.jpg",
+   "pituitary/Te-pi_236.jpg",
+   "pituitary/Te-pi_237.jpg",
+   "pituitary/Te-pi_238.jpg",
+   "pituitary/Te-pi_239.jpg",
+   "pituitary/Te-pi_24.jpg",
+   "pituitary/Te-pi_240.jpg",
+   "pituitary/Te-pi_241.jpg",
+   "pituitary/Te-pi_242.jpg",
+   "pituitary/Te-pi_243.jpg",
+   "pituitary/Te-pi_244.jpg",
+   "pituitary/Te-pi_245.jpg",
+   "pituitary/Te-pi_246.jpg",
+   "pituitary/Te-pi_247.jpg",
+   "pituitary/Te-pi_248.jpg",
+   "pituitary/Te-pi_249.jpg",
+   "pituitary/Te-pi_25.jpg",
+   "pituitary/Te-pi_250.jpg",
+   "pituitary/Te-pi_251.jpg",
+   "pituitary/Te-pi_252.jpg",
+   "pituitary/Te-pi_253.jpg",
+   "pituitary/Te-pi_254.jpg",
+   "pituitary/Te-pi_255.jpg",
+   "pituitary/Te-pi_256.jpg",
+   "pituitary/Te-pi_257.jpg",
+   "pituitary/Te-pi_258.jpg",
+   "pituitary/Te-pi_259.jpg",
+   "pituitary/Te-pi_26.jpg",
+   "pituitary/Te-pi_260.jpg",
+   "pituitary/Te-pi_261.jpg",
+   "pituitary/Te-pi_262.jpg",
+   "pituitary/Te-pi_263.jpg",
+   "pituitary/Te-pi_264.jpg",
+   "pituitary/Te-pi_265.jpg",
+   "pituitary/Te-pi_266.jpg",
+   "pituitary/Te-pi_267.jpg",
+   "pituitary/Te-pi_268.jpg",
+   "pituitary/Te-pi_269.jpg",
+   "pituitary/Te-pi_27.jpg",
+   "pituitary/Te-pi_270.jpg",
+   "pituitary/Te-pi_271.jpg",
+   "pituitary/Te-pi_272.jpg",
+   "pituitary/Te-pi_273.jpg",
+   "pituitary/Te-pi_274.jpg",
+   "pituitary/Te-pi_275.jpg",
+   "pituitary/Te-pi_276.jpg",
+   "pituitary/Te-pi_277.jpg",
+   "pituitary/Te-pi_278.jpg",
+   "pituitary/Te-pi_279.jpg",
+   "pituitary/Te-pi_28.jpg",
+   "pituitary/Te-pi_280.jpg",
+   "pituitary/Te-pi_281.jpg",
+   "pituitary/Te-pi_282.jpg",
+   "pituitary/Te-pi_283.jpg",
+   "pituitary/Te-pi_284.jpg",
+   "pituitary/Te-pi_285.jpg",
+   "pituitary/Te-pi_286.jpg",
+   "pituitary/Te-pi_287.jpg",
+   "pituitary/Te-pi_288.jpg",
+   "pituitary/Te-pi_289.jpg",
+   "pituitary/Te-pi_29.jpg",
+   "pituitary/Te-pi_290.jpg",
+   "pituitary/Te-pi_291.jpg",
+   "pituitary/Te-pi_292.jpg",
+   "pituitary/Te-pi_293.jpg",
+   "pituitary/Te-pi_294.jpg",
+   "pituitary/Te-pi_295.jpg",
+   "pituitary/Te-pi_296.jpg",
+   "pituitary/Te-pi_297.jpg",
+   "pituitary/Te-pi_298.jpg",
+   "pituitary/Te-pi_299.jpg",
+   "pituitary/Te-pi_3.jpg",
+   "pituitary/Te-pi_30.jpg",
+   "pituitary/Te-pi_300.jpg",
+   "pituitary/Te-pi_301.jpg",
+   "pituitary/Te-pi_302.jpg",
+   "pituitary/Te-pi_303.jpg",
+   "pituitary/Te-pi_304.jpg",
+   "pituitary/Te-pi_305.jpg",
+   "pituitary/Te-pi_306.jpg",
+   "pituitary/Te-pi_307.jpg",
+   "pituitary/Te-pi_308.jpg",
+   "pituitary/Te-pi_309.jpg",
+   "pituitary/Te-pi_31.jpg",
+   "pituitary/Te-pi_310.jpg",
+   "pituitary/Te-pi_311.jpg",
+   "pituitary/Te-pi_312.jpg",
+   "pituitary/Te-pi_313.jpg",
+   "pituitary/Te-pi_314.jpg",
+   "pituitary/Te-pi_315.jpg",
+   "pituitary/Te-pi_316.jpg",
+   "pituitary/Te-pi_317.jpg",
+   "pituitary/Te-pi_318.jpg",
+   "pituitary/Te-pi_319.jpg",
+   "pituitary/Te-pi_32.jpg",
+   "pituitary/Te-pi_320.jpg",
+   "pituitary/Te-pi_321.jpg",
+   "pituitary/Te-pi_322.jpg",
+   "pituitary/Te-pi_323.jpg",
+   "pituitary/Te-pi_324.jpg",
+   "pituitary/Te-pi_325.jpg",
+   "pituitary/Te-pi_326.jpg",
+   "pituitary/Te-pi_327.jpg",
+   "pituitary/Te-pi_328.jpg",
+   "pituitary/Te-pi_329.jpg",
+   "pituitary/Te-pi_33.jpg",
+   "pituitary/Te-pi_330.jpg",
+   "pituitary/Te-pi_331.jpg",
+   "pituitary/Te-pi_332.jpg",
+   "pituitary/Te-pi_333.jpg",
+   "pituitary/Te-pi_334.jpg",
+   "pituitary/Te-pi_335.jpg",
+   "pituitary/Te-pi_336.jpg",
+   "pituitary/Te-pi_337.jpg",
+   "pituitary/Te-pi_338.jpg",
+   "pituitary/Te-pi_339.jpg",
+   "pituitary/Te-pi_34.jpg",
+   "pituitary/Te-pi_340.jpg",
+   "pituitary/Te-pi_341.jpg",
+   "pituitary/Te-pi_342.jpg",
+   "pituitary/Te-pi_343.jpg",
+   "pituitary/Te-pi_344.jpg",
+   "pituitary/Te-pi_345.jpg",
+   "pituitary/Te-pi_346.jpg",
+   "pituitary/Te-pi_347.jpg",
+   "pituitary/Te-pi_348.jpg",
+   "pituitary/Te-pi_349.jpg",
+   "pituitary/Te-pi_35.jpg",
+   "pituitary/Te-pi_350.jpg",
+   "pituitary/Te-pi_351.jpg",
+   "pituitary/Te-pi_352.jpg",
+   "pituitary/Te-pi_353.jpg",
+   "pituitary/Te-pi_354.jpg",
+   "pituitary/Te-pi_355.jpg",
+   "pituitary/Te-pi_356.jpg",
+   "pituitary/Te-pi_357.jpg",
+   "pituitary/Te-pi_358.jpg",
+   "pituitary/Te-pi_359.jpg",
+   "pituitary/Te-pi_36.jpg",
+   "pituitary/Te-pi_360.jpg",
+   "pituitary/Te-pi_361.jpg",
+   "pituitary/Te-pi_362.jpg",
+   "pituitary/Te-pi_363.jpg",
+   "pituitary/Te-pi_364.jpg",
+   "pituitary/Te-pi_365.jpg",
+   "pituitary/Te-pi_366.jpg",
+   "pituitary/Te-pi_367.jpg",
+   "pituitary/Te-pi_368.jpg",
+   "pituitary/Te-pi_369.jpg",
+   "pituitary/Te-pi_37.jpg",
+   "pituitary/Te-pi_370.jpg",
+   "pituitary/Te-pi_371.jpg",
+   "pituitary/Te-pi_372.jpg",
+   "pituitary/Te-pi_373.jpg",
+   "pituitary/Te-pi_374.jpg",
+   "pituitary/Te-pi_375.jpg",
+   "pituitary/Te-pi_376.jpg",
+   "pituitary/Te-pi_377.jpg",
+   "pituitary/Te-pi_378.jpg",
+   "pituitary/Te-pi_379.jpg",
+   "pituitary/Te-pi_38.jpg",
+   "pituitary/Te-pi_380.jpg",
+   "pituitary/Te-pi_381.jpg",
+   "pituitary/Te-pi_382.jpg",
+   "pituitary/Te-pi_383.jpg",
+   "pituitary/Te-pi_384.jpg",
+   "pituitary/Te-pi_385.jpg",
+   "pituitary/Te-pi_386.jpg",
+   "pituitary/Te-pi_387.jpg",
+   "pituitary/Te-pi_388.jpg",
+   "pituitary/Te-pi_389.jpg",
+   "pituitary/Te-pi_39.jpg",
+   "pituitary/Te-pi_390.jpg",
+   "pituitary/Te-pi_391.jpg",
+   "pituitary/Te-pi_392.jpg",
+   "pituitary/Te-pi_393.jpg",
+   "pituitary/Te-pi_394.jpg",
+   "pituitary/Te-pi_395.jpg",
+   "pituitary/Te-pi_396.jpg",
+   "pituitary/Te-pi_397.jpg",
+   "pituitary/Te-pi_398.jpg",
+   "pituitary/Te-pi_399.jpg",
+   "pituitary/Te-pi_4.jpg",
+   "pituitary/Te-pi_40.jpg",
+   "pituitary/Te-pi_400.jpg",
+   "pituitary/Te-pi_41.jpg",
+   "pituitary/Te-pi_42.jpg",
+   "pituitary/Te-pi_43.jpg",
+   "pituitary/Te-pi_44.jpg",
+   "pituitary/Te-pi_45.jpg",
+   "pituitary/Te-pi_46.jpg",
+   "pituitary/Te-pi_47.jpg",
+   "pituitary/Te-pi_48.jpg",
+   "pituitary/Te-pi_49.jpg",
+   "pituitary/Te-pi_5.jpg",
+   "pituitary/Te-pi_50.jpg",
+   "pituitary/Te-pi_51.jpg",
+   "pituitary/Te-pi_52.jpg",
+   "pituitary/Te-pi_53.jpg",
+   "pituitary/Te-pi_54.jpg",
+   "pituitary/Te-pi_55.jpg",
+   "pituitary/Te-pi_56.jpg",
+   "pituitary/Te-pi_57.jpg",
+   "pituitary/Te-pi_58.jpg",
+   "pituitary/Te-pi_59.jpg",
+   "pituitary/Te-pi_6.jpg",
+   "pituitary/Te-pi_60.jpg",
+   "pituitary/Te-pi_61.jpg",
+   "pituitary/Te-pi_62.jpg",
+   "pituitary/Te-pi_63.jpg",
+   "pituitary/Te-pi_64.jpg",
+   "pituitary/Te-pi_65.jpg",
+   "pituitary/Te-pi_66.jpg",
+   "pituitary/Te-pi_67.jpg",
+   "pituitary/Te-pi_68.jpg",
+   "pituitary/Te-pi_69.jpg",
+   "pituitary/Te-pi_7.jpg",
+   "pituitary/Te-pi_70.jpg",
+   "pituitary/Te-pi_71.jpg",
+   "pituitary/Te-pi_72.jpg",
+   "pituitary/Te-pi_73.jpg",
+   "pituitary/Te-pi_74.jpg",
+   "pituitary/Te-pi_75.jpg",
+   "pituitary/Te-pi_76.jpg",
+   "pituitary/Te-pi_77.jpg",
+   "pituitary/Te-pi_78.jpg",
+   "pituitary/Te-pi_79.jpg",
+   "pituitary/Te-pi_8.jpg",
+   "pituitary/Te-pi_80.jpg",
+   "pituitary/Te-pi_81.jpg",
+   "pituitary/Te-pi_82.jpg",
+   "pituitary/Te-pi_83.jpg",
+   "pituitary/Te-pi_84.jpg",
+   "pituitary/Te-pi_85.jpg",
+   "pituitary/Te-pi_86.jpg",
+   "pituitary/Te-pi_87.jpg",
+   "pituitary/Te-pi_88.jpg",
+   "pituitary/Te-pi_89.jpg",
+   "pituitary/Te-pi_9.jpg",
+   "pituitary/Te-pi_90.jpg",
+   "pituitary/Te-pi_91.jpg",
+   "pituitary/Te-pi_92.jpg",
+   "pituitary/Te-pi_93.jpg",
+   "pituitary/Te-pi_94.jpg",
+   "pituitary/Te-pi_95.jpg",
+   "pituitary/Te-pi_96.jpg",
+   "pituitary/Te-pi_97.jpg",
+   "pituitary/Te-pi_98.jpg",
+   "pituitary/Te-pi_99.jpg"
+  ]
+ },
+ "test_set_failures": {
+  "medmind": [],
+  "mediscan": []
+ },
+ "reproduction": {
+  "medmind": {
+   "n": 1600,
+   "accuracy": 0.919375,
+   "confusion_matrix": [
+    [
+     310,
+     53,
+     28,
+     9
+    ],
+    [
+     12,
+     364,
+     6,
+     18
+    ],
+    [
+     0,
+     0,
+     399,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     398
+    ]
+   ],
+   "historical": {
+    "source": "medmind_brain_mri_training.ipynb, cell 37",
+    "accuracy": 0.9194,
+    "confusion_matrix": [
+     [
+      310,
+      53,
+      28,
+      9
+     ],
+     [
+      12,
+      364,
+      6,
+      18
+     ],
+     [
+      0,
+      0,
+      399,
+      1
+     ],
+     [
+      1,
+      1,
+      0,
+      398
+     ]
+    ]
+   },
+   "cells_differing": 0,
+   "images_moved": 0,
+   "exact_match": true,
+   "accuracy_diff_vs_historical": -2.4999999999941735e-05,
+   "verdict": "REPRODUCED exactly",
+   "class_order_permutation_check": {
+    "identity_accuracy": 0.919375,
+    "best_other_order_accuracy": 0.53875,
+    "identity_is_best": true,
+    "margin": 0.3806250000000001,
+    "best_order": [
+     "glioma",
+     "meningioma",
+     "notumor",
+     "pituitary"
+    ]
+   }
+  },
+  "mediscan": {
+   "n": 1600,
+   "accuracy": 0.95375,
+   "confusion_matrix": [
+    [
+     331,
+     38,
+     25,
+     6
+    ],
+    [
+     1,
+     395,
+     1,
+     3
+    ],
+    [
+     0,
+     0,
+     400,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     400
+    ]
+   ],
+   "historical": {
+    "source": "MediScan EfficientNetB0 notebook, cells 37-42 (report printed; matrix not printed)",
+    "accuracy": 0.9531,
+    "macro_f1": 0.9521,
+    "diagonal": [
+     334,
+     392,
+     400,
+     399
+    ],
+    "predicted_totals": [
+     336,
+     430,
+     429,
+     405
+    ],
+    "note": "the diagonal and column totals are derived from the printed precision/recall; a later 'enhanced' run in the same notebook checkpointed to the same file name"
+   },
+   "diagonal_abs_diff": 7,
+   "predicted_totals_abs_diff": 14,
+   "exact_match": false,
+   "accuracy_diff_vs_historical": 0.0006500000000000394,
+   "verdict": "REPRODUCED within 0.5 points",
+   "class_order_permutation_check": {
+    "identity_accuracy": 0.95375,
+    "best_other_order_accuracy": 0.524375,
+    "identity_is_best": true,
+    "margin": 0.42937499999999995,
+    "best_order": [
+     "glioma",
+     "meningioma",
+     "notumor",
+     "pituitary"
+    ]
+   }
+  }
+ },
+ "preprocessing": {
+  "medmind": {
+   "images": 400,
+   "variants": {
+    "served_nearest": {
+     "accuracy": 0.9275,
+     "macro_f1": 0.9260200555544552,
+     "mean_confidence": 0.8828242421150208
+    },
+    "bilinear": {
+     "accuracy": 0.9425,
+     "macro_f1": 0.9413636273198296,
+     "mean_confidence": 0.8886097073554993
+    },
+    "bicubic_mediscan_app": {
+     "accuracy": 0.945,
+     "macro_f1": 0.9440150942932763,
+     "mean_confidence": 0.8879370093345642
+    },
+    "scaled_0_1": {
+     "accuracy": 0.25,
+     "macro_f1": 0.1,
+     "mean_confidence": 0.7489007711410522
+    },
+    "bgr_channels": {
+     "accuracy": 0.9275,
+     "macro_f1": 0.9260200555544552,
+     "mean_confidence": 0.8828346133232117
+    }
+   },
+   "batched_vs_wrapper": {
+    "same_prediction": 400,
+    "of": 400,
+    "max_abs_prob_diff": 1.0728836059570312e-06
+   }
+  },
+  "mediscan": {
+   "images": 400,
+   "variants": {
+    "served_nearest": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9590096301815041,
+     "mean_confidence": 0.941154420375824
+    },
+    "bilinear": {
+     "accuracy": 0.9675,
+     "macro_f1": 0.9669794463953729,
+     "mean_confidence": 0.9492718577384949
+    },
+    "bicubic_mediscan_app": {
+     "accuracy": 0.965,
+     "macro_f1": 0.964634301803216,
+     "mean_confidence": 0.9470884799957275
+    },
+    "scaled_0_1": {
+     "accuracy": 0.25,
+     "macro_f1": 0.1,
+     "mean_confidence": 0.7504303455352783
+    },
+    "bgr_channels": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9590096301815041,
+     "mean_confidence": 0.9409735798835754
+    }
+   },
+   "batched_vs_wrapper": {
+    "same_prediction": 400,
+    "of": 400,
+    "max_abs_prob_diff": 1.3709068298339844e-06
+   }
+  }
+ },
+ "leakage": {
+  "files": {
+   "Training": {
+    "glioma": 1400,
+    "meningioma": 1400,
+    "notumor": 1400,
+    "pituitary": 1400
+   },
+   "Testing": {
+    "glioma": 400,
+    "meningioma": 400,
+    "notumor": 401,
+    "pituitary": 400
+   }
+  },
+  "pixel_duplicates": {
+   "groups": 278,
+   "extra_copies": 323,
+   "cross_split_groups": 111,
+   "label_conflict_groups": 0,
+   "within_Training_groups": 149,
+   "within_Testing_groups": 18,
+   "Testing_images_with_pixel_twin_elsewhere": 114,
+   "Testing_twins_by_class": {
+    "glioma": 5,
+    "meningioma": 100,
+    "notumor": 9
+   },
+   "within_Testing_extra_copies": [
+    "Testing/glioma/Te-gl_178.jpg",
+    "Testing/glioma/Te-gl_225.jpg",
+    "Testing/glioma/Te-gl_228.jpg",
+    "Testing/glioma/Te-gl_238.jpg",
+    "Testing/glioma/Te-gl_259.jpg",
+    "Testing/glioma/Te-gl_272.jpg",
+    "Testing/glioma/Te-gl_278.jpg",
+    "Testing/glioma/Te-gl_29.jpg",
+    "Testing/glioma/Te-gl_303.jpg",
+    "Testing/glioma/Te-gl_338.jpg",
+    "Testing/glioma/Te-gl_359.jpg",
+    "Testing/glioma/Te-gl_36.jpg",
+    "Testing/glioma/Te-gl_364.jpg",
+    "Testing/glioma/Te-gl_389.jpg",
+    "Testing/glioma/Te-gl_59.jpg",
+    "Testing/glioma/Te-gl_72.jpg",
+    "Testing/glioma/Te-gl_85.jpg",
+    "Testing/meningioma/Te-me_198.jpg",
+    "Testing/meningioma/Te-me_235.jpg",
+    "Testing/meningioma/Te-me_45.jpg",
+    "Testing/meningioma/Te-me_70.jpg",
+    "Testing/notumor/Te-no_1.png"
+   ]
+  },
+  "derived_files": {
+   "regex": "aug",
+   "Testing_matches": 103,
+   "by_class": {
+    "meningioma": 103
+   },
+   "note": "dropped from the transform and strict manifests: derived images (e.g. shifted, zoomed or rotated augmentations) can be built from training images in ways the 8-transform match does not detect"
+  },
+  "manifests": {
+   "pixel": {
+    "file": "clean_Testing_pixel.csv",
+    "images": 1468,
+    "by_class": {
+     "glioma": 379,
+     "meningioma": 298,
+     "notumor": 391,
+     "pituitary": 400
+    }
+   },
+   "transform": {
+    "file": "clean_Testing_transform.csv",
+    "images": 407,
+    "by_class": {
+     "glioma": 269,
+     "meningioma": 25,
+     "notumor": 8,
+     "pituitary": 105
+    }
+   },
+   "strict": {
+    "file": "clean_Testing_strict.csv",
+    "images": 259,
+    "by_class": {
+     "glioma": 217,
+     "meningioma": 14,
+     "pituitary": 28
+    }
+   }
+  },
+  "transform_matches": {
+   "method": "max Pearson r over 8 rotations/mirrorings, 32px search, 128px confirmation (grayscale, standardised)",
+   "dup_r": 0.99,
+   "related_r": 0.9,
+   "r128_histogram": {
+    "-1..0.5": 13,
+    "0.5..0.7": 48,
+    "0.7..0.8": 93,
+    "0.8..0.85": 71,
+    "0.85..0.9": 131,
+    "0.9..0.93": 82,
+    "0.93..0.95": 55,
+    "0.95..0.97": 23,
+    "0.97..0.98": 3,
+    "0.98..0.99": 5,
+    "0.99..0.995": 1,
+    "0.995..1.01": 1076
+   },
+   "Testing_transform_duplicates": 1077,
+   "Testing_transform_duplicates_by_class": {
+    "glioma": 119,
+    "meningioma": 270,
+    "notumor": 393,
+    "pituitary": 295
+   },
+   "Testing_transform_duplicates_by_transform": {
+    "rot0+mirror": 757,
+    "rot0": 141,
+    "rot180": 65,
+    "rot180+mirror": 114
+   },
+   "Testing_related_images": 168,
+   "Testing_related_by_class": {
+    "glioma": 52,
+    "meningioma": 31,
+    "notumor": 8,
+    "pituitary": 77
+   },
+   "within_Training": {
+    "images_with_a_duplicate_in_same_split": 3501,
+    "images_with_a_related_image_in_same_split": 782,
+    "of": 5600
+   }
+  },
+  "label_conflicts": [
+   {
+    "test": "Testing/glioma/Te-gl_160.jpg",
+    "test_label": "glioma",
+    "other": "Training/meningioma/Tr-me_1122.jpg",
+    "other_label": "meningioma",
+    "r128": 0.9988,
+    "transform": "rot0"
+   },
+   {
+    "test": "Testing/glioma/Te-gl_302.jpg",
+    "test_label": "glioma",
+    "other": "Training/meningioma/Tr-me_1185.jpg",
+    "other_label": "meningioma",
+    "r128": 0.9081,
+    "transform": "rot0"
+   },
+   {
+    "test": "Testing/glioma/Te-gl_382.jpg",
+    "test_label": "glioma",
+    "other": "Training/meningioma/Tr-me_1187.jpg",
+    "other_label": "meningioma",
+    "r128": 0.908,
+    "transform": "rot0+mirror"
+   },
+   {
+    "test": "Testing/glioma/Te-gl_68.jpg",
+    "test_label": "glioma",
+    "other": "Training/meningioma/Tr-me_458.jpg",
+    "other_label": "meningioma",
+    "r128": 0.9998,
+    "transform": "rot0"
+   }
+  ]
+ },
+ "comparisons": {
+  "original_test_leaky": {
+   "n": 1600,
+   "by_class": {
+    "glioma": 400,
+    "meningioma": 400,
+    "notumor": 400,
+    "pituitary": 400
+   },
+   "a": {
+    "n": 1600,
+    "accuracy": 0.919375,
+    "balanced_accuracy": 0.919375,
+    "classes_without_support": [],
+    "macro": {
+     "precision": 0.9215790199065709,
+     "recall": 0.919375,
+     "f1": 0.9172942916925084
+    },
+    "weighted": {
+     "precision": 0.921579019906571,
+     "recall": 0.919375,
+     "f1": 0.9172942916925085
+    },
+    "per_class": {
+     "glioma": {
+      "precision": 0.9597523219814241,
+      "recall": 0.775,
+      "f1": 0.8575380359612725,
+      "specificity": 0.9891666666666666,
+      "support": 400
+     },
+     "meningioma": {
+      "precision": 0.8708133971291866,
+      "recall": 0.91,
+      "f1": 0.8899755501222494,
+      "specificity": 0.955,
+      "support": 400
+     },
+     "notumor": {
+      "precision": 0.9214780600461894,
+      "recall": 0.9975,
+      "f1": 0.957983193277311,
+      "specificity": 0.9716666666666667,
+      "support": 400
+     },
+     "pituitary": {
+      "precision": 0.9342723004694836,
+      "recall": 0.995,
+      "f1": 0.963680387409201,
+      "specificity": 0.9766666666666667,
+      "support": 400
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "glioma",
+      "meningioma",
+      "notumor",
+      "pituitary"
+     ],
+     "rows_true_cols_pred": [
+      [
+       310,
+       53,
+       28,
+       9
+      ],
+      [
+       12,
+       364,
+       6,
+       18
+      ],
+      [
+       0,
+       0,
+       399,
+       1
+      ],
+      [
+       1,
+       1,
+       0,
+       398
+      ]
+     ]
+    },
+    "roc_auc_one_vs_rest": {
+     "glioma": 0.95661875,
+     "meningioma": 0.9855770833333334,
+     "notumor": 0.9997791666666667,
+     "pituitary": 0.9995270833333333
+    },
+    "calibration": {
+     "ece": 0.06293649243190882,
+     "mce": 0.2975938469171524,
+     "brier": 0.11865988377228617,
+     "nll": 0.27148721371324525,
+     "bins": 15,
+     "reliability": [
+      {
+       "bin": "0.27-0.33",
+       "n": 2,
+       "accuracy": 0.0,
+       "mean_confidence": 0.2975938469171524,
+       "gap": 0.2975938469171524
+      },
+      {
+       "bin": "0.33-0.40",
+       "n": 9,
+       "accuracy": 0.5555555555555556,
+       "mean_confidence": 0.37275221281581455,
+       "gap": 0.18280334273974103
+      },
+      {
+       "bin": "0.40-0.47",
+       "n": 25,
+       "accuracy": 0.24,
+       "mean_confidence": 0.4379352760314941,
+       "gap": 0.19793527603149413
+      },
+      {
+       "bin": "0.47-0.53",
+       "n": 46,
+       "accuracy": 0.45652173913043476,
+       "mean_confidence": 0.4971888590118159,
+       "gap": 0.040667119881381164
+      },
+      {
+       "bin": "0.53-0.60",
+       "n": 41,
+       "accuracy": 0.4146341463414634,
+       "mean_confidence": 0.5709974794853024,
+       "gap": 0.15636333314383905
+      },
+      {
+       "bin": "0.60-0.67",
+       "n": 43,
+       "accuracy": 0.8604651162790697,
+       "mean_confidence": 0.6364270878392596,
+       "gap": 0.22403802843981013
+      },
+      {
+       "bin": "0.67-0.73",
+       "n": 55,
+       "accuracy": 0.6363636363636364,
+       "mean_confidence": 0.6997126828540455,
+       "gap": 0.06334904649040918
+      },
+      {
+       "bin": "0.73-0.80",
+       "n": 88,
+       "accuracy": 0.8409090909090909,
+       "mean_confidence": 0.7686174992810596,
+       "gap": 0.07229159162803134
+      },
+      {
+       "bin": "0.80-0.87",
+       "n": 106,
+       "accuracy": 0.9433962264150944,
+       "mean_confidence": 0.8368752430070121,
+       "gap": 0.10652098340808225
+      },
+      {
+       "bin": "0.87-0.93",
+       "n": 347,
+       "accuracy": 0.9798270893371758,
+       "mean_confidence": 0.9064825414237097,
+       "gap": 0.07334454791346612
+      },
+      {
+       "bin": "0.93-1.00",
+       "n": 838,
+       "accuracy": 0.9976133651551312,
+       "mean_confidence": 0.9629991302769053,
+       "gap": 0.0346142348782259
+      }
+     ]
+    },
+    "bootstrap_95ci": {
+     "replicates": 2000,
+     "seed": 42,
+     "accuracy": [
+      0.90625,
+      0.931875
+     ],
+     "macro_f1": [
+      0.9037420254591644,
+      0.9296702226201532
+     ]
+    },
+    "latency": {
+     "model": {
+      "n": 1600,
+      "mean_ms": 56.432012124569155,
+      "p50_ms": 55.114349990617484,
+      "p90_ms": 58.61462003085762,
+      "p95_ms": 59.47331500065047,
+      "max_ms": 482.6042000204325
+     },
+     "end_to_end": {
+      "n": 1600,
+      "mean_ms": 57.69539943768905,
+      "p50_ms": 56.35699999402277,
+      "p90_ms": 59.85177996335551,
+      "p95_ms": 60.940649986150675,
+      "max_ms": 488.0743999965489
+     }
+    },
+    "demo_targets": {
+     "macro_f1_ok": true,
+     "classes_judged": [
+      "glioma",
+      "meningioma",
+      "notumor",
+      "pituitary"
+     ],
+     "classes_below_recall_target": [],
+     "classes_too_small_to_judge": [],
+     "meets_targets": true
+    }
+   },
+   "b": {
+    "n": 1600,
+    "accuracy": 0.95375,
+    "balanced_accuracy": 0.95375,
+    "classes_without_support": [],
+    "macro": {
+     "precision": 0.9565475956848548,
+     "recall": 0.95375,
+     "f1": 0.9525372733433
+    },
+    "weighted": {
+     "precision": 0.9565475956848549,
+     "recall": 0.95375,
+     "f1": 0.9525372733433001
+    },
+    "per_class": {
+     "glioma": {
+      "precision": 0.9969879518072289,
+      "recall": 0.8275,
+      "f1": 0.9043715846994534,
+      "specificity": 0.9991666666666666,
+      "support": 400
+     },
+     "meningioma": {
+      "precision": 0.9122401847575058,
+      "recall": 0.9875,
+      "f1": 0.9483793517406963,
+      "specificity": 0.9683333333333334,
+      "support": 400
+     },
+     "notumor": {
+      "precision": 0.9389671361502347,
+      "recall": 1.0,
+      "f1": 0.9685230024213075,
+      "specificity": 0.9783333333333334,
+      "support": 400
+     },
+     "pituitary": {
+      "precision": 0.9779951100244498,
+      "recall": 1.0,
+      "f1": 0.9888751545117428,
+      "specificity": 0.9925,
+      "support": 400
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "glioma",
+      "meningioma",
+      "notumor",
+      "pituitary"
+     ],
+     "rows_true_cols_pred": [
+      [
+       331,
+       38,
+       25,
+       6
+      ],
+      [
+       1,
+       395,
+       1,
+       3
+      ],
+      [
+       0,
+       0,
+       400,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       400
+      ]
+     ]
+    },
+    "roc_auc_one_vs_rest": {
+     "glioma": 0.96953125,
+     "meningioma": 0.9945625,
+     "notumor": 0.9995229166666667,
+     "pituitary": 0.9999854166666666
+    },
+    "calibration": {
+     "ece": 0.0223577839136124,
+     "mce": 0.21125689148902888,
+     "brier": 0.07377483314629242,
+     "nll": 0.19055193518845204,
+     "bins": 15,
+     "reliability": [
+      {
+       "bin": "0.33-0.40",
+       "n": 3,
+       "accuracy": 0.3333333333333333,
+       "mean_confidence": 0.38905884822209674,
+       "gap": 0.05572551488876343
+      },
+      {
+       "bin": "0.40-0.47",
+       "n": 12,
+       "accuracy": 0.25,
+       "mean_confidence": 0.42811864614486694,
+       "gap": 0.17811864614486694
+      },
+      {
+       "bin": "0.47-0.53",
+       "n": 18,
+       "accuracy": 0.5555555555555556,
+       "mean_confidence": 0.498496413230896,
+       "gap": 0.057059142324659584
+      },
+      {
+       "bin": "0.53-0.60",
+       "n": 9,
+       "accuracy": 0.5555555555555556,
+       "mean_confidence": 0.5778172214825948,
+       "gap": 0.022261665927039265
+      },
+      {
+       "bin": "0.60-0.67",
+       "n": 12,
+       "accuracy": 0.4166666666666667,
+       "mean_confidence": 0.6279235581556956,
+       "gap": 0.21125689148902888
+      },
+      {
+       "bin": "0.67-0.73",
+       "n": 15,
+       "accuracy": 0.6666666666666666,
+       "mean_confidence": 0.7077946980794271,
+       "gap": 0.041128031412760446
+      },
+      {
+       "bin": "0.73-0.80",
+       "n": 26,
+       "accuracy": 0.6923076923076923,
+       "mean_confidence": 0.7628578062240894,
+       "gap": 0.0705501139163971
+      },
+      {
+       "bin": "0.80-0.87",
+       "n": 55,
+       "accuracy": 0.7636363636363637,
+       "mean_confidence": 0.8363351594318044,
+       "gap": 0.0726987957954407
+      },
+      {
+       "bin": "0.87-0.93",
+       "n": 119,
+       "accuracy": 0.9411764705882353,
+       "mean_confidence": 0.9047937408214858,
+       "gap": 0.0363827297667495
+      },
+      {
+       "bin": "0.93-1.00",
+       "n": 1331,
+       "accuracy": 0.9917355371900827,
+       "mean_confidence": 0.977516040821706,
+       "gap": 0.014219496368376716
+      }
+     ]
+    },
+    "bootstrap_95ci": {
+     "replicates": 2000,
+     "seed": 42,
+     "accuracy": [
+      0.943125,
+      0.96375
+     ],
+     "macro_f1": [
+      0.9418592833426944,
+      0.9626532290307597
+     ]
+    },
+    "latency": {
+     "model": {
+      "n": 1600,
+      "mean_ms": 56.29726281254989,
+      "p50_ms": 54.95024999254383,
+      "p90_ms": 58.29845001571812,
+      "p95_ms": 59.56044502090663,
+      "max_ms": 510.5467999819666
+     },
+     "end_to_end": {
+      "n": 1600,
+      "mean_ms": 57.54944193715346,
+      "p50_ms": 56.16619999636896,
+      "p90_ms": 59.554340032627806,
+      "p95_ms": 60.80899497901555,
+      "max_ms": 516.3371000089683
+     }
+    },
+    "demo_targets": {
+     "macro_f1_ok": true,
+     "classes_judged": [
+      "glioma",
+      "meningioma",
+      "notumor",
+      "pituitary"
+     ],
+     "classes_below_recall_target": [],
+     "classes_too_small_to_judge": [],
+     "meets_targets": true
+    }
+   },
+   "paired": {
+    "bootstrap": 2000,
+    "seed": 42,
+    "macro_f1_difference_a_minus_b": -0.03524298165079154,
+    "macro_f1_difference_95ci": [
+     -0.04513733890543327,
+     -0.026483866882872926
+    ],
+    "accuracy_difference_a_minus_b": -0.03437499999999993,
+    "accuracy_difference_95ci": [
+     -0.04375000000000007,
+     -0.02562500000000001
+    ],
+    "recall_difference_a_minus_b": {
+     "glioma": {
+      "diff": -0.05249999999999999,
+      "ci95": [
+       -0.07671974586936225,
+       -0.030924781355352534
+      ]
+     },
+     "meningioma": {
+      "diff": -0.07750000000000001,
+      "ci95": [
+       -0.1074415526682697,
+       -0.051724137931034475
+      ]
+     },
+     "notumor": {
+      "diff": -0.0024999999999999467,
+      "ci95": [
+       -0.007832898172323799,
+       0.0
+      ]
+     },
+     "pituitary": {
+      "diff": -0.0050000000000000044,
+      "ci95": [
+       -0.012924983214307463,
+       0.0
+      ]
+     }
+    },
+    "mcnemar": {
+     "only_a_correct": 2,
+     "only_b_correct": 57,
+     "p_value_exact": 6.144390551909851e-15
+    },
+    "agreement": 0.9525,
+    "verdict": "B higher (CI excludes 0)"
+   }
+  },
+  "internal_clean_pixel": {
+   "n": 1468,
+   "by_class": {
+    "glioma": 379,
+    "meningioma": 298,
+    "notumor": 391,
+    "pituitary": 400
+   },
+   "a": {
+    "n": 1468,
+    "accuracy": 0.9243869209809265,
+    "balanced_accuracy": 0.9216506923907847,
+    "classes_without_support": [],
+    "macro": {
+     "precision": 0.9223564240128946,
+     "recall": 0.9216506923907847,
+     "f1": 0.9191406189808281
+    },
+    "weighted": {
+     "precision": 0.9267856851108803,
+     "recall": 0.9243869209809265,
+     "f1": 0.922655933884672
+    },
+    "per_class": {
+     "glioma": {
+      "precision": 0.964516129032258,
+      "recall": 0.7889182058047494,
+      "f1": 0.8679245283018868,
+      "specificity": 0.98989898989899,
+      "support": 379
+     },
+     "meningioma": {
+      "precision": 0.8485804416403786,
+      "recall": 0.9026845637583892,
+      "f1": 0.8747967479674797,
+      "specificity": 0.958974358974359,
+      "support": 298
+     },
+     "notumor": {
+      "precision": 0.9376498800959233,
+      "recall": 1.0,
+      "f1": 0.9678217821782179,
+      "specificity": 0.9758588672237697,
+      "support": 391
+     },
+     "pituitary": {
+      "precision": 0.9386792452830188,
+      "recall": 0.995,
+      "f1": 0.9660194174757281,
+      "specificity": 0.9756554307116105,
+      "support": 400
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "glioma",
+      "meningioma",
+      "notumor",
+      "pituitary"
+     ],
+     "rows_true_cols_pred": [
+      [
+       299,
+       47,
+       24,
+       9
+      ],
+      [
+       10,
+       269,
+       2,
+       17
+      ],
+      [
+       0,
+       0,
+       391,
+       0
+      ],
+      [
+       1,
+       1,
+       0,
+       398
+      ]
+     ]
+    },
+    "roc_auc_one_vs_rest": {
+     "glioma": 0.9611466063852727,
+     "meningioma": 0.9864968737451959,
+     "notumor": 0.9999192604254975,
+     "pituitary": 0.9995131086142323
+    },
+    "calibration": {
+     "ece": 0.062097496289648224,
+     "mce": 0.2975938469171524,
+     "brier": 0.11039148131383623,
+     "nll": 0.2550515824936295,
+     "bins": 15,
+     "reliability": [
+      {
+       "bin": "0.27-0.33",
+       "n": 2,
+       "accuracy": 0.0,
+       "mean_confidence": 0.2975938469171524,
+       "gap": 0.2975938469171524
+      },
+      {
+       "bin": "0.33-0.40",
+       "n": 9,
+       "accuracy": 0.5555555555555556,
+       "mean_confidence": 0.37275221281581455,
+       "gap": 0.18280334273974103
+      },
+      {
+       "bin": "0.40-0.47",
+       "n": 21,
+       "accuracy": 0.2857142857142857,
+       "mean_confidence": 0.4376195427917299,
+       "gap": 0.15190525707744418
+      },
+      {
+       "bin": "0.47-0.53",
+       "n": 41,
+       "accuracy": 0.4146341463414634,
+       "mean_confidence": 0.499013446453141,
+       "gap": 0.0843793001116776
+      },
+      {
+       "bin": "0.53-0.60",
+       "n": 33,
+       "accuracy": 0.3939393939393939,
+       "mean_confidence": 0.5709976030118538,
+       "gap": 0.17705820907245984
+      },
+      {
+       "bin": "0.60-0.67",
+       "n": 37,
+       "accuracy": 0.8648648648648649,
+       "mean_confidence": 0.6349162588248382,
+       "gap": 0.22994860604002676
+      },
+      {
+       "bin": "0.67-0.73",
+       "n": 46,
+       "accuracy": 0.6521739130434783,
+       "mean_confidence": 0.6996820983679398,
+       "gap": 0.04750818532446155
+      },
+      {
+       "bin": "0.73-0.80",
+       "n": 72,
+       "accuracy": 0.8333333333333334,
+       "mean_confidence": 0.7667874875995848,
+       "gap": 0.06654584573374855
+      },
+      {
+       "bin": "0.80-0.87",
+       "n": 89,
+       "accuracy": 0.9325842696629213,
+       "mean_confidence": 0.8379641469944729,
+       "gap": 0.09462012266844844
+      },
+      {
+       "bin": "0.87-0.93",
+       "n": 325,
+       "accuracy": 0.9846153846153847,
+       "mean_confidence": 0.9073945404933049,
+       "gap": 0.07722084412207975
+      },
+      {
+       "bin": "0.93-1.00",
+       "n": 793,
+       "accuracy": 0.9974779319041615,
+       "mean_confidence": 0.962895986035673,
+       "gap": 0.034581945868488506
+      }
+     ]
+    },
+    "bootstrap_95ci": {
+     "replicates": 2000,
+     "seed": 42,
+     "accuracy": [
+      0.9107629427792916,
+      0.9373297002724795
+     ],
+     "macro_f1": [
+      0.9049132404173926,
+      0.9325982380993139
+     ]
+    },
+    "latency": {
+     "model": {
+      "n": 1468,
+      "mean_ms": 56.39622309230895,
+      "p50_ms": 55.09780001011677,
+      "p90_ms": 58.60736998729408,
+      "p95_ms": 59.453965013381094,
+      "max_ms": 482.6042000204325
+     },
+     "end_to_end": {
+      "n": 1468,
+      "mean_ms": 57.66265613105585,
+      "p50_ms": 56.33930000476539,
+      "p90_ms": 59.840860014082864,
+      "p95_ms": 60.776484999223605,
+      "max_ms": 488.0743999965489
+     }
+    },
+    "demo_targets": {
+     "macro_f1_ok": true,
+     "classes_judged": [
+      "glioma",
+      "meningioma",
+      "notumor",
+      "pituitary"
+     ],
+     "classes_below_recall_target": [],
+     "classes_too_small_to_judge": [],
+     "meets_targets": true
+    }
+   },
+   "b": {
+    "n": 1468,
+    "accuracy": 0.9550408719346049,
+    "balanced_accuracy": 0.9557471976766836,
+    "classes_without_support": [],
+    "macro": {
+     "precision": 0.9544294486084932,
+     "recall": 0.9557471976766836,
+     "f1": 0.952541534604472
+    },
+    "weighted": {
+     "precision": 0.9581091412392543,
+     "recall": 0.9550408719346049,
+     "f1": 0.9540641898471766
+    },
+    "per_class": {
+     "glioma": {
+      "precision": 0.9968553459119497,
+      "recall": 0.8364116094986808,
+      "f1": 0.9096126255380201,
+      "specificity": 0.9990817263544536,
+      "support": 379
+     },
+     "meningioma": {
+      "precision": 0.8936170212765957,
+      "recall": 0.9865771812080537,
+      "f1": 0.937799043062201,
+      "specificity": 0.9700854700854701,
+      "support": 298
+     },
+     "notumor": {
+      "precision": 0.9444444444444444,
+      "recall": 1.0,
+      "f1": 0.9714285714285714,
+      "specificity": 0.978644382544104,
+      "support": 391
+     },
+     "pituitary": {
+      "precision": 0.9828009828009828,
+      "recall": 1.0,
+      "f1": 0.9913258983890954,
+      "specificity": 0.9934456928838952,
+      "support": 400
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "glioma",
+      "meningioma",
+      "notumor",
+      "pituitary"
+     ],
+     "rows_true_cols_pred": [
+      [
+       317,
+       35,
+       22,
+       5
+      ],
+      [
+       1,
+       294,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       391,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       400
+      ]
+     ]
+    },
+    "roc_auc_one_vs_rest": {
+     "glioma": 0.968928914959138,
+     "meningioma": 0.9946423449779155,
+     "notumor": 0.9995891780473847,
+     "pituitary": 0.9999836142322097
+    },
+    "calibration": {
+     "ece": 0.02165420040772462,
+     "mce": 0.20929276280932957,
+     "brier": 0.07110839483865221,
+     "nll": 0.185330470117045,
+     "bins": 15,
+     "reliability": [
+      {
+       "bin": "0.33-0.40",
+       "n": 3,
+       "accuracy": 0.3333333333333333,
+       "mean_confidence": 0.38905884822209674,
+       "gap": 0.05572551488876343
+      },
+      {
+       "bin": "0.40-0.47",
+       "n": 9,
+       "accuracy": 0.2222222222222222,
+       "mean_confidence": 0.4315149850315518,
+       "gap": 0.20929276280932957
+      },
+      {
+       "bin": "0.47-0.53",
+       "n": 16,
+       "accuracy": 0.5,
+       "mean_confidence": 0.5018803477287292,
+       "gap": 0.001880347728729248
+      },
+      {
+       "bin": "0.53-0.60",
+       "n": 9,
+       "accuracy": 0.5555555555555556,
+       "mean_confidence": 0.5778172214825948,
+       "gap": 0.022261665927039265
+      },
+      {
+       "bin": "0.60-0.67",
+       "n": 10,
+       "accuracy": 0.5,
+       "mean_confidence": 0.6271121978759766,
+       "gap": 0.1271121978759766
+      },
+      {
+       "bin": "0.67-0.73",
+       "n": 14,
+       "accuracy": 0.6428571428571429,
+       "mean_confidence": 0.7060617591653552,
+       "gap": 0.06320461630821228
+      },
+      {
+       "bin": "0.73-0.80",
+       "n": 18,
+       "accuracy": 0.5555555555555556,
+       "mean_confidence": 0.7622708943155077,
+       "gap": 0.20671533875995207
+      },
+      {
+       "bin": "0.80-0.87",
+       "n": 42,
+       "accuracy": 0.7619047619047619,
+       "mean_confidence": 0.8381545089540028,
+       "gap": 0.07624974704924092
+      },
+      {
+       "bin": "0.87-0.93",
+       "n": 101,
+       "accuracy": 0.9306930693069307,
+       "mean_confidence": 0.9046493101828169,
+       "gap": 0.02604375912411383
+      },
+      {
+       "bin": "0.93-1.00",
+       "n": 1246,
+       "accuracy": 0.9919743178170144,
+       "mean_confidence": 0.9776907363730104,
+       "gap": 0.01428358144400399
+      }
+     ]
+    },
+    "bootstrap_95ci": {
+     "replicates": 2000,
+     "seed": 42,
+     "accuracy": [
+      0.944141689373297,
+      0.965258855585831
+     ],
+     "macro_f1": [
+      0.9414267697119602,
+      0.962916814637098
+     ]
+    },
+    "latency": {
+     "model": {
+      "n": 1468,
+      "mean_ms": 56.006931607544544,
+      "p50_ms": 54.91685000015423,
+      "p90_ms": 58.29487999435514,
+      "p95_ms": 59.44232998008372,
+      "max_ms": 510.5467999819666
+     },
+     "end_to_end": {
+      "n": 1468,
+      "mean_ms": 57.2632118522371,
+      "p50_ms": 56.12900000414811,
+      "p90_ms": 59.52132000238635,
+      "p95_ms": 60.70607998117339,
+      "max_ms": 516.3371000089683
+     }
+    },
+    "demo_targets": {
+     "macro_f1_ok": true,
+     "classes_judged": [
+      "glioma",
+      "meningioma",
+      "notumor",
+      "pituitary"
+     ],
+     "classes_below_recall_target": [],
+     "classes_too_small_to_judge": [],
+     "meets_targets": true
+    }
+   },
+   "paired": {
+    "bootstrap": 2000,
+    "seed": 42,
+    "macro_f1_difference_a_minus_b": -0.03340091562364389,
+    "macro_f1_difference_95ci": [
+     -0.04324079480671253,
+     -0.0234762511026227
+    ],
+    "accuracy_difference_a_minus_b": -0.0306539509536784,
+    "accuracy_difference_95ci": [
+     -0.03950953678474112,
+     -0.021798365122615793
+    ],
+    "recall_difference_a_minus_b": {
+     "glioma": {
+      "diff": -0.0474934036939314,
+      "ci95": [
+       -0.0714285714285714,
+       -0.026107960726718806
+      ]
+     },
+     "meningioma": {
+      "diff": -0.08389261744966447,
+      "ci95": [
+       -0.11504643106660452,
+       -0.05262726488352024
+      ]
+     },
+     "notumor": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "pituitary": {
+      "diff": -0.0050000000000000044,
+      "ci95": [
+       -0.012627061756808616,
+       0.0
+      ]
+     }
+    },
+    "mcnemar": {
+     "only_a_correct": 1,
+     "only_b_correct": 46,
+     "p_value_exact": 6.821210263296962e-13
+    },
+    "agreement": 0.9577656675749319,
+    "verdict": "B higher (CI excludes 0)"
+   }
+  },
+  "internal_clean_transform": {
+   "n": 407,
+   "by_class": {
+    "glioma": 269,
+    "meningioma": 25,
+    "notumor": 8,
+    "pituitary": 105
+   },
+   "a": {
+    "n": 407,
+    "accuracy": 0.8034398034398035,
+    "balanced_accuracy": 0.8697751814480439,
+    "classes_without_support": [],
+    "macro": {
+     "precision": 0.611551900074918,
+     "recall": 0.8697751814480439,
+     "f1": 0.6532165445504656
+    },
+    "weighted": {
+     "precision": 0.911642185822609,
+     "recall": 0.8034398034398035,
+     "f1": 0.833649956049159
+    },
+    "per_class": {
+     "glioma": {
+      "precision": 0.98989898989899,
+      "recall": 0.7286245353159851,
+      "f1": 0.8394004282655246,
+      "specificity": 0.9855072463768116,
+      "support": 269
+     },
+     "meningioma": {
+      "precision": 0.31666666666666665,
+      "recall": 0.76,
+      "f1": 0.4470588235294118,
+      "specificity": 0.8926701570680629,
+      "support": 25
+     },
+     "notumor": {
+      "precision": 0.23529411764705882,
+      "recall": 1.0,
+      "f1": 0.38095238095238093,
+      "specificity": 0.9348370927318296,
+      "support": 8
+     },
+     "pituitary": {
+      "precision": 0.9043478260869565,
+      "recall": 0.9904761904761905,
+      "f1": 0.9454545454545453,
+      "specificity": 0.9635761589403974,
+      "support": 105
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "glioma",
+      "meningioma",
+      "notumor",
+      "pituitary"
+     ],
+     "rows_true_cols_pred": [
+      [
+       196,
+       41,
+       24,
+       8
+      ],
+      [
+       1,
+       19,
+       2,
+       3
+      ],
+      [
+       0,
+       0,
+       8,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       104
+      ]
+     ]
+    },
+    "roc_auc_one_vs_rest": {
+     "glioma": 0.9528042670114757,
+     "meningioma": 0.930261780104712,
+     "notumor": 0.9990601503759399,
+     "pituitary": 0.9994638915168716
+    },
+    "calibration": {
+     "ece": 0.09542892034868058,
+     "mce": 0.49963825543721513,
+     "brier": 0.25836457335803054,
+     "nll": 0.5435672701181818,
+     "bins": 15,
+     "reliability": [
+      {
+       "bin": "0.27-0.33",
+       "n": 2,
+       "accuracy": 0.0,
+       "mean_confidence": 0.2975938469171524,
+       "gap": 0.2975938469171524
+      },
+      {
+       "bin": "0.33-0.40",
+       "n": 6,
+       "accuracy": 0.5,
+       "mean_confidence": 0.3771187712748845,
+       "gap": 0.12288122872511548
+      },
+      {
+       "bin": "0.40-0.47",
+       "n": 13,
+       "accuracy": 0.15384615384615385,
+       "mean_confidence": 0.43941100514852083,
+       "gap": 0.285564851302367
+      },
+      {
+       "bin": "0.47-0.53",
+       "n": 27,
+       "accuracy": 0.2962962962962963,
+       "mean_confidence": 0.49948917384500857,
+       "gap": 0.2031928775487123
+      },
+      {
+       "bin": "0.53-0.60",
+       "n": 17,
+       "accuracy": 0.29411764705882354,
+       "mean_confidence": 0.5687989592552185,
+       "gap": 0.27468131219639497
+      },
+      {
+       "bin": "0.60-0.67",
+       "n": 17,
+       "accuracy": 0.8823529411764706,
+       "mean_confidence": 0.6355243079802569,
+       "gap": 0.24682863319621362
+      },
+      {
+       "bin": "0.67-0.73",
+       "n": 15,
+       "accuracy": 0.2,
+       "mean_confidence": 0.6996382554372151,
+       "gap": 0.49963825543721513
+      },
+      {
+       "bin": "0.73-0.80",
+       "n": 27,
+       "accuracy": 0.6666666666666666,
+       "mean_confidence": 0.764967057440016,
+       "gap": 0.0983003907733494
+      },
+      {
+       "bin": "0.80-0.87",
+       "n": 39,
+       "accuracy": 0.8461538461538461,
+       "mean_confidence": 0.8359079590210547,
+       "gap": 0.010245887132791398
+      },
+      {
+       "bin": "0.87-0.93",
+       "n": 74,
+       "accuracy": 0.9594594594594594,
+       "mean_confidence": 0.9028825083294431,
+       "gap": 0.05657695113001637
+      },
+      {
+       "bin": "0.93-1.00",
+       "n": 170,
+       "accuracy": 0.9941176470588236,
+       "mean_confidence": 0.9664240745937123,
+       "gap": 0.027693572465111282
+      }
+     ]
+    },
+    "bootstrap_95ci": {
+     "replicates": 2000,
+     "seed": 42,
+     "accuracy": [
+      0.7641277641277642,
+      0.8402948402948403
+     ],
+     "macro_f1": [
+      0.5866572371412229,
+      0.7151878051434108
+     ]
+    },
+    "latency": {
+     "model": {
+      "n": 407,
+      "mean_ms": 57.351028992758984,
+      "p50_ms": 55.08169997483492,
+      "p90_ms": 58.66026000585407,
+      "p95_ms": 59.91068002185784,
+      "max_ms": 482.6042000204325
+     },
+     "end_to_end": {
+      "n": 407,
+      "mean_ms": 58.68796535701255,
+      "p50_ms": 56.38419999741018,
+      "p90_ms": 59.99158000340685,
+      "p95_ms": 61.28838999429718,
+      "max_ms": 488.0743999965489
+     }
+    },
+    "demo_targets": {
+     "macro_f1_ok": false,
+     "classes_judged": [
+      "glioma",
+      "pituitary"
+     ],
+     "classes_below_recall_target": [],
+     "classes_too_small_to_judge": [
+      "meningioma",
+      "notumor"
+     ],
+     "meets_targets": false
+    }
+   },
+   "b": {
+    "n": 407,
+    "accuracy": 0.8476658476658476,
+    "balanced_accuracy": 0.9151672862453532,
+    "classes_without_support": [],
+    "macro": {
+     "precision": 0.6507429808841099,
+     "recall": 0.9151672862453532,
+     "f1": 0.7029467733487353
+    },
+    "weighted": {
+     "precision": 0.9328923865214187,
+     "recall": 0.8476658476658476,
+     "f1": 0.8714628831689094
+    },
+    "per_class": {
+     "glioma": {
+      "precision": 1.0,
+      "recall": 0.7806691449814126,
+      "f1": 0.8768267223382045,
+      "specificity": 1.0,
+      "support": 269
+     },
+     "meningioma": {
+      "precision": 0.4074074074074074,
+      "recall": 0.88,
+      "f1": 0.5569620253164557,
+      "specificity": 0.9162303664921466,
+      "support": 25
+     },
+     "notumor": {
+      "precision": 0.25806451612903225,
+      "recall": 1.0,
+      "f1": 0.41025641025641024,
+      "specificity": 0.9423558897243107,
+      "support": 8
+     },
+     "pituitary": {
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.967741935483871,
+      "specificity": 0.9768211920529801,
+      "support": 105
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "glioma",
+      "meningioma",
+      "notumor",
+      "pituitary"
+     ],
+     "rows_true_cols_pred": [
+      [
+       210,
+       32,
+       22,
+       5
+      ],
+      [
+       0,
+       22,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       8,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       105
+      ]
+     ]
+    },
+    "roc_auc_one_vs_rest": {
+     "glioma": 0.9639836215721136,
+     "meningioma": 0.9660732984293193,
+     "notumor": 0.9971804511278195,
+     "pituitary": 0.9998107852412488
+    },
+    "calibration": {
+     "ece": 0.0559983479742336,
+     "mce": 0.37699315639642567,
+     "brier": 0.22715620450303095,
+     "nll": 0.5366196006041919,
+     "bins": 15,
+     "reliability": [
+      {
+       "bin": "0.33-0.40",
+       "n": 3,
+       "accuracy": 0.3333333333333333,
+       "mean_confidence": 0.38905884822209674,
+       "gap": 0.05572551488876343
+      },
+      {
+       "bin": "0.40-0.47",
+       "n": 8,
+       "accuracy": 0.125,
+       "mean_confidence": 0.43531112745404243,
+       "gap": 0.31031112745404243
+      },
+      {
+       "bin": "0.47-0.53",
+       "n": 13,
+       "accuracy": 0.38461538461538464,
+       "mean_confidence": 0.49862345365377575,
+       "gap": 0.11400806903839111
+      },
+      {
+       "bin": "0.53-0.60",
+       "n": 6,
+       "accuracy": 0.5,
+       "mean_confidence": 0.573626438776652,
+       "gap": 0.07362643877665198
+      },
+      {
+       "bin": "0.60-0.67",
+       "n": 7,
+       "accuracy": 0.2857142857142857,
+       "mean_confidence": 0.6281800014632088,
+       "gap": 0.34246571574892315
+      },
+      {
+       "bin": "0.67-0.73",
+       "n": 8,
+       "accuracy": 0.5,
+       "mean_confidence": 0.7050714641809464,
+       "gap": 0.20507146418094635
+      },
+      {
+       "bin": "0.73-0.80",
+       "n": 13,
+       "accuracy": 0.38461538461538464,
+       "mean_confidence": 0.7616085410118103,
+       "gap": 0.37699315639642567
+      },
+      {
+       "bin": "0.80-0.87",
+       "n": 29,
+       "accuracy": 0.6551724137931034,
+       "mean_confidence": 0.8383452501790277,
+       "gap": 0.1831728363859243
+      },
+      {
+       "bin": "0.87-0.93",
+       "n": 47,
+       "accuracy": 0.851063829787234,
+       "mean_confidence": 0.9008216540864173,
+       "gap": 0.049757824299183295
+      },
+      {
+       "bin": "0.93-1.00",
+       "n": 273,
+       "accuracy": 0.9706959706959707,
+       "mean_confidence": 0.9766609002818991,
+       "gap": 0.005964929585928425
+      }
+     ]
+    },
+    "bootstrap_95ci": {
+     "replicates": 2000,
+     "seed": 42,
+     "accuracy": [
+      0.8108108108108109,
+      0.8796068796068796
+     ],
+     "macro_f1": [
+      0.6351770338916265,
+      0.763751719617251
+     ]
+    },
+    "latency": {
+     "model": {
+      "n": 407,
+      "mean_ms": 56.93441621658303,
+      "p50_ms": 55.00049999682233,
+      "p90_ms": 58.68989998707548,
+      "p95_ms": 60.27835999848321,
+      "max_ms": 510.5467999819666
+     },
+     "end_to_end": {
+      "n": 407,
+      "mean_ms": 58.24380196546289,
+      "p50_ms": 56.32649996550754,
+      "p90_ms": 60.02053997945041,
+      "p95_ms": 61.51493000215851,
+      "max_ms": 516.3371000089683
+     }
+    },
+    "demo_targets": {
+     "macro_f1_ok": false,
+     "classes_judged": [
+      "glioma",
+      "pituitary"
+     ],
+     "classes_below_recall_target": [],
+     "classes_too_small_to_judge": [
+      "meningioma",
+      "notumor"
+     ],
+     "meets_targets": false
+    }
+   },
+   "paired": {
+    "bootstrap": 2000,
+    "seed": 42,
+    "macro_f1_difference_a_minus_b": -0.049730228798269716,
+    "macro_f1_difference_95ci": [
+     -0.07771081817973048,
+     -0.02515014359737978
+    ],
+    "accuracy_difference_a_minus_b": -0.04422604422604415,
+    "accuracy_difference_95ci": [
+     -0.06633906633906639,
+     -0.02457002457002455
+    ],
+    "recall_difference_a_minus_b": {
+     "glioma": {
+      "diff": -0.052044609665427455,
+      "ci95": [
+       -0.08239700374531833,
+       -0.02573529411764708
+      ]
+     },
+     "meningioma": {
+      "diff": -0.12,
+      "ci95": [
+       -0.26315789473684204,
+       0.0
+      ]
+     },
+     "notumor": {
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "pituitary": {
+      "diff": -0.00952380952380949,
+      "ci95": [
+       -0.030927835051546393,
+       0.0
+      ]
+     }
+    },
+    "mcnemar": {
+     "only_a_correct": 1,
+     "only_b_correct": 19,
+     "p_value_exact": 4.00543212890625e-05
+    },
+    "agreement": 0.914004914004914,
+    "verdict": "B higher (CI excludes 0)"
+   }
+  },
+  "internal_clean_strict": {
+   "n": 259,
+   "by_class": {
+    "glioma": 217,
+    "meningioma": 14,
+    "notumor": 0,
+    "pituitary": 28
+   },
+   "a": {
+    "n": 259,
+    "accuracy": 0.7065637065637066,
+    "balanced_accuracy": 0.761520737327189,
+    "classes_without_support": [
+     "notumor"
+    ],
+    "macro": {
+     "precision": 0.6413590604026845,
+     "recall": 0.761520737327189,
+     "f1": 0.6457837563899171
+    },
+    "weighted": {
+     "precision": 0.9178079085797206,
+     "recall": 0.7065637065637066,
+     "f1": 0.7799266082581788
+    },
+    "per_class": {
+     "glioma": {
+      "precision": 0.9865771812080537,
+      "recall": 0.6774193548387096,
+      "f1": 0.8032786885245901,
+      "specificity": 0.9523809523809523,
+      "support": 217
+     },
+     "meningioma": {
+      "precision": 0.1875,
+      "recall": 0.6428571428571429,
+      "f1": 0.2903225806451613,
+      "specificity": 0.8408163265306122,
+      "support": 14
+     },
+     "notumor": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 0.8996138996138996,
+      "support": 0
+     },
+     "pituitary": {
+      "precision": 0.75,
+      "recall": 0.9642857142857143,
+      "f1": 0.8437499999999999,
+      "specificity": 0.961038961038961,
+      "support": 28
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "glioma",
+      "meningioma",
+      "notumor",
+      "pituitary"
+     ],
+     "rows_true_cols_pred": [
+      [
+       147,
+       39,
+       24,
+       7
+      ],
+      [
+       1,
+       9,
+       2,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       27
+      ]
+     ]
+    },
+    "roc_auc_one_vs_rest": {
+     "glioma": 0.9261575597981128,
+     "meningioma": 0.8594752186588921,
+     "notumor": null,
+     "pituitary": 0.9990723562152134
+    },
+    "calibration": {
+     "ece": 0.11355298400845767,
+     "mce": 0.6192334343989689,
+     "brier": 0.37609596636117826,
+     "nll": 0.7790712828899048,
+     "bins": 15,
+     "reliability": [
+      {
+       "bin": "0.27-0.33",
+       "n": 2,
+       "accuracy": 0.0,
+       "mean_confidence": 0.2975938469171524,
+       "gap": 0.2975938469171524
+      },
+      {
+       "bin": "0.33-0.40",
+       "n": 5,
+       "accuracy": 0.4,
+       "mean_confidence": 0.38305413722991943,
+       "gap": 0.01694586277008059
+      },
+      {
+       "bin": "0.40-0.47",
+       "n": 13,
+       "accuracy": 0.15384615384615385,
+       "mean_confidence": 0.43941100514852083,
+       "gap": 0.285564851302367
+      },
+      {
+       "bin": "0.47-0.53",
+       "n": 27,
+       "accuracy": 0.2962962962962963,
+       "mean_confidence": 0.49948917384500857,
+       "gap": 0.2031928775487123
+      },
+      {
+       "bin": "0.53-0.60",
+       "n": 15,
+       "accuracy": 0.3333333333333333,
+       "mean_confidence": 0.5682593901952108,
+       "gap": 0.23492605686187745
+      },
+      {
+       "bin": "0.60-0.67",
+       "n": 11,
+       "accuracy": 0.8181818181818182,
+       "mean_confidence": 0.6334372108632867,
+       "gap": 0.18474460731853148
+      },
+      {
+       "bin": "0.67-0.73",
+       "n": 12,
+       "accuracy": 0.08333333333333333,
+       "mean_confidence": 0.7025667677323023,
+       "gap": 0.6192334343989689
+      },
+      {
+       "bin": "0.73-0.80",
+       "n": 23,
+       "accuracy": 0.6521739130434783,
+       "mean_confidence": 0.7627083814662435,
+       "gap": 0.11053446842276526
+      },
+      {
+       "bin": "0.80-0.87",
+       "n": 29,
+       "accuracy": 0.7931034482758621,
+       "mean_confidence": 0.8365411593996245,
+       "gap": 0.04343771112376238
+      },
+      {
+       "bin": "0.87-0.93",
+       "n": 43,
+       "accuracy": 0.9302325581395349,
+       "mean_confidence": 0.9045389322347419,
+       "gap": 0.02569362590479296
+      },
+      {
+       "bin": "0.93-1.00",
+       "n": 79,
+       "accuracy": 0.9873417721518988,
+       "mean_confidence": 0.9666068350212483,
+       "gap": 0.020734937130650444
+      }
+     ]
+    },
+    "bootstrap_95ci": {
+     "replicates": 2000,
+     "seed": 42,
+     "accuracy": [
+      0.6486486486486487,
+      0.7607142857142852
+     ],
+     "macro_f1": [
+      0.5768924440093997,
+      0.7114493168420233
+     ]
+    },
+    "latency": {
+     "model": {
+      "n": 259,
+      "mean_ms": 58.120494981477954,
+      "p50_ms": 55.06500002229586,
+      "p90_ms": 58.54730001883581,
+      "p95_ms": 59.87624000408687,
+      "max_ms": 482.6042000204325
+     },
+     "end_to_end": {
+      "n": 259,
+      "mean_ms": 59.47438764617811,
+      "p50_ms": 56.34000001009554,
+      "p90_ms": 59.887819981668144,
+      "p95_ms": 61.209970025811344,
+      "max_ms": 488.0743999965489
+     }
+    },
+    "demo_targets": {
+     "macro_f1_ok": false,
+     "classes_judged": [
+      "glioma"
+     ],
+     "classes_below_recall_target": [
+      "glioma"
+     ],
+     "classes_too_small_to_judge": [
+      "meningioma",
+      "notumor",
+      "pituitary"
+     ],
+     "meets_targets": false
+    }
+   },
+   "b": {
+    "n": 259,
+    "accuracy": 0.7722007722007722,
+    "balanced_accuracy": 0.8648233486943164,
+    "classes_without_support": [
+     "notumor"
+    ],
+    "macro": {
+     "precision": 0.7091848719755697,
+     "recall": 0.8648233486943164,
+     "f1": 0.7292972615039796
+    },
+    "weighted": {
+     "precision": 0.9446507818600841,
+     "recall": 0.7722007722007722,
+     "f1": 0.8331684799507834
+    },
+    "per_class": {
+     "glioma": {
+      "precision": 1.0,
+      "recall": 0.7373271889400922,
+      "f1": 0.8488063660477454,
+      "specificity": 1.0,
+      "support": 217
+     },
+     "meningioma": {
+      "precision": 0.27906976744186046,
+      "recall": 0.8571428571428571,
+      "f1": 0.4210526315789474,
+      "specificity": 0.8734693877551021,
+      "support": 14
+     },
+     "notumor": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 0.9111969111969112,
+      "support": 0
+     },
+     "pituitary": {
+      "precision": 0.8484848484848485,
+      "recall": 1.0,
+      "f1": 0.9180327868852458,
+      "specificity": 0.9783549783549783,
+      "support": 28
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "glioma",
+      "meningioma",
+      "notumor",
+      "pituitary"
+     ],
+     "rows_true_cols_pred": [
+      [
+       160,
+       31,
+       22,
+       4
+      ],
+      [
+       0,
+       12,
+       1,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       28
+      ]
+     ]
+    },
+    "roc_auc_one_vs_rest": {
+     "glioma": 0.9444810182137371,
+     "meningioma": 0.9387755102040817,
+     "notumor": null,
+     "pituitary": 0.9992269635126778
+    },
+    "calibration": {
+     "ece": 0.10410396139133857,
+     "mce": 0.46283578872680664,
+     "brier": 0.3463746487022684,
+     "nll": 0.8100795874438687,
+     "bins": 15,
+     "reliability": [
+      {
+       "bin": "0.33-0.40",
+       "n": 3,
+       "accuracy": 0.3333333333333333,
+       "mean_confidence": 0.38905884822209674,
+       "gap": 0.05572551488876343
+      },
+      {
+       "bin": "0.40-0.47",
+       "n": 7,
+       "accuracy": 0.14285714285714285,
+       "mean_confidence": 0.43371251225471497,
+       "gap": 0.2908553693975721
+      },
+      {
+       "bin": "0.47-0.53",
+       "n": 11,
+       "accuracy": 0.45454545454545453,
+       "mean_confidence": 0.4946954575451938,
+       "gap": 0.040150002999739254
+      },
+      {
+       "bin": "0.53-0.60",
+       "n": 6,
+       "accuracy": 0.5,
+       "mean_confidence": 0.573626438776652,
+       "gap": 0.07362643877665198
+      },
+      {
+       "bin": "0.60-0.67",
+       "n": 6,
+       "accuracy": 0.16666666666666666,
+       "mean_confidence": 0.6295024553934733,
+       "gap": 0.46283578872680664
+      },
+      {
+       "bin": "0.67-0.73",
+       "n": 7,
+       "accuracy": 0.42857142857142855,
+       "mean_confidence": 0.7019824811390468,
+       "gap": 0.2734110525676183
+      },
+      {
+       "bin": "0.73-0.80",
+       "n": 13,
+       "accuracy": 0.38461538461538464,
+       "mean_confidence": 0.7616085410118103,
+       "gap": 0.37699315639642567
+      },
+      {
+       "bin": "0.80-0.87",
+       "n": 22,
+       "accuracy": 0.5454545454545454,
+       "mean_confidence": 0.8351675895127383,
+       "gap": 0.28971304405819287
+      },
+      {
+       "bin": "0.87-0.93",
+       "n": 33,
+       "accuracy": 0.7878787878787878,
+       "mean_confidence": 0.9042008501110654,
+       "gap": 0.11632206223227759
+      },
+      {
+       "bin": "0.93-1.00",
+       "n": 151,
+       "accuracy": 0.9470198675496688,
+       "mean_confidence": 0.9739883115749486,
+       "gap": 0.02696844402527976
+      }
+     ]
+    },
+    "bootstrap_95ci": {
+     "replicates": 2000,
+     "seed": 42,
+     "accuracy": [
+      0.722007722007722,
+      0.8223938223938224
+     ],
+     "macro_f1": [
+      0.6570576776611725,
+      0.7947976458303456
+     ]
+    },
+    "latency": {
+     "model": {
+      "n": 259,
+      "mean_ms": 57.67996795273217,
+      "p50_ms": 55.135699978563935,
+      "p90_ms": 59.11139999516308,
+      "p95_ms": 60.788009996758774,
+      "max_ms": 510.5467999819666
+     },
+     "end_to_end": {
+      "n": 259,
+      "mean_ms": 58.98553861168476,
+      "p50_ms": 56.446899950969964,
+      "p90_ms": 60.34898000070825,
+      "p95_ms": 62.02093997853808,
+      "max_ms": 516.3371000089683
+     }
+    },
+    "demo_targets": {
+     "macro_f1_ok": false,
+     "classes_judged": [
+      "glioma"
+     ],
+     "classes_below_recall_target": [],
+     "classes_too_small_to_judge": [
+      "meningioma",
+      "notumor",
+      "pituitary"
+     ],
+     "meets_targets": false
+    }
+   },
+   "paired": {
+    "bootstrap": 2000,
+    "seed": 42,
+    "macro_f1_difference_a_minus_b": -0.08351350511406241,
+    "macro_f1_difference_95ci": [
+     -0.13435966647082281,
+     -0.03505115060538801
+    ],
+    "accuracy_difference_a_minus_b": -0.06563706563706562,
+    "accuracy_difference_95ci": [
+     -0.10038610038610041,
+     -0.03474903474903479
+    ],
+    "recall_difference_a_minus_b": {
+     "glioma": {
+      "diff": -0.05990783410138256,
+      "ci95": [
+       -0.09545454545454546,
+       -0.027906976744186074
+      ]
+     },
+     "meningioma": {
+      "diff": -0.2142857142857142,
+      "ci95": [
+       -0.46153846153846156,
+       0.0
+      ]
+     },
+     "pituitary": {
+      "diff": -0.0357142857142857,
+      "ci95": [
+       -0.11538461538461542,
+       0.0
+      ]
+     }
+    },
+    "mcnemar": {
+     "only_a_correct": 1,
+     "only_b_correct": 18,
+     "p_value_exact": 7.62939453125e-05
+    },
+    "agreement": 0.8687258687258688,
+    "verdict": "B higher (CI excludes 0)"
+   }
+  }
+ },
+ "artifacts_unchanged": {
+  "medmind": true,
+  "mediscan": true
+ },
+ "provisional_rule_outcome": {
+  "eligibility": {
+   "medmind": {
+    "eligible": true,
+    "reasons": []
+   },
+   "mediscan": {
+    "eligible": true,
+    "reasons": []
+   }
+  },
+  "primary_set": "internal_clean_strict",
+  "selection_on_test_note": "MediScan was model-selected on the Testing folder; MedMind was not. Internal sets favour MediScan.",
+  "final_decision_possible": false,
+  "provisional_pick": "MediScan",
+  "why": "higher macro F1 (paired CI excludes 0)",
+  "meets_demo_targets_on_primary_set": false,
+  "classes_too_small_on_primary_set": [
+   "meningioma",
+   "notumor",
+   "pituitary"
+  ],
+  "result": "PROVISIONAL ONLY: no external set yet; the internal strict set lacks no-tumour images and favours MediScan (selected on Testing)"
+ }
+}

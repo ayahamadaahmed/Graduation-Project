@@ -1,0 +1,155 @@
+{
+ "tool": "xray_validate.py",
+ "started": "2026-12-22 15:33:54",
+ "project": "D:\\University\\Graduation Project\\Agents\\Backend\\Diagnostic Agent",
+ "artifact": {
+  "path": "D:\\University\\Graduation Project\\Agents\\Backend\\Diagnostic Agent\\model_review\\mediscan_hf_space\\x-ray.keras",
+  "sha256": "661ea0f12aa1fd8dcf0ab1853c3468eeee4405d2df8f6a3d87569666b38f3912",
+  "bytes": 49267318,
+  "fingerprint": {
+   "path": "D:\\University\\Graduation Project\\Agents\\Backend\\Diagnostic Agent\\model_review\\mediscan_hf_space\\x-ray.keras",
+   "model_name": "functional_1",
+   "input_shape": [
+    384,
+    384,
+    3
+   ],
+   "backbone": {
+    "name": "efficientnetb3",
+    "layers": 385,
+    "rescaling_layers": 2
+   },
+   "output": {
+    "units": 1,
+    "activation": "sigmoid",
+    "name": "dense_1"
+   },
+   "head": [
+    "GlobalAveragePooling2D()",
+    "BatchNormalization()",
+    "Dropout(0.4)",
+    "Dense(256)",
+    "Dropout(0.3)",
+    "Dense(1)"
+   ],
+   "mixed_float16": false
+  },
+  "static_problems": [],
+  "model_version": "x-ray.keras (pre-release wrapper)"
+ },
+ "historical": {
+  "test_n": 624,
+  "accuracy": 0.8942307692307693,
+  "precision": 0.8990147783251231,
+  "recall_sensitivity": 0.9358974358974359,
+  "f1": 0.9170854271356784,
+  "roc_auc": 0.9515450361604207,
+  "normal_recall": 0.82,
+  "dataset": "Kaggle paultimothymooney/chest-xray-pneumonia (Kermany et al.)"
+ },
+ "targets": {
+  "macro_f1": 0.85,
+  "min_class_recall": 0.7,
+  "sensitivity": 0.9,
+  "note": "preliminary graduation-demo acceptance targets; NOT clinical validation thresholds"
+ },
+ "notes": [],
+ "samples": {
+  "n": 10,
+  "labelled": 9,
+  "correct": 8,
+  "rows": [
+   {
+    "file": "model_review/xray_validation/NORMAL/IM-0001-0001.jpeg",
+    "label": "normal",
+    "p_pneumonia": 0.130641,
+    "predicted": "normal",
+    "correct": true
+   },
+   {
+    "file": "model_review/xray_validation/NORMAL/IM-0007-0001.jpeg",
+    "label": "normal",
+    "p_pneumonia": 0.035054,
+    "predicted": "normal",
+    "correct": true
+   },
+   {
+    "file": "model_review/xray_validation/NORMAL/IM-0129-0001.jpeg",
+    "label": "normal",
+    "p_pneumonia": 0.062869,
+    "predicted": "normal",
+    "correct": true
+   },
+   {
+    "file": "model_review/xray_validation/NORMAL/NORMAL2-IM-1436-0001.jpeg",
+    "label": "normal",
+    "p_pneumonia": 0.194438,
+    "predicted": "normal",
+    "correct": true
+   },
+   {
+    "file": "model_review/xray_validation/PNEUMONIA/person1000_virus_1681.jpeg",
+    "label": "pneumonia",
+    "p_pneumonia": 0.909645,
+    "predicted": "pneumonia",
+    "correct": true
+   },
+   {
+    "file": "model_review/xray_validation/PNEUMONIA/person100_bacteria_475.jpeg",
+    "label": "pneumonia",
+    "p_pneumonia": 0.702353,
+    "predicted": "pneumonia",
+    "correct": true
+   },
+   {
+    "file": "model_review/xray_validation/PNEUMONIA/person100_bacteria_481.jpeg",
+    "label": "pneumonia",
+    "p_pneumonia": 0.974209,
+    "predicted": "pneumonia",
+    "correct": true
+   },
+   {
+    "file": "model_review/xray_validation/PNEUMONIA/person109_bacteria_528.jpeg",
+    "label": "pneumonia",
+    "p_pneumonia": 0.92102,
+    "predicted": "pneumonia",
+    "correct": true
+   },
+   {
+    "file": "model_review/xray_smoke_samples/TestImages/IM-0001-0001.jpeg",
+    "label": null,
+    "p_pneumonia": 0.130641,
+    "predicted": "normal",
+    "correct": null
+   },
+   {
+    "file": "model_review/xray_smoke_samples/TestImages/person15_virus_46.jpeg",
+    "label": "pneumonia",
+    "p_pneumonia": 0.216404,
+    "predicted": "normal",
+    "correct": false
+   }
+  ]
+ },
+ "latency": {
+  "model": {
+   "n": 10,
+   "mean_ms": 97.28271000785753,
+   "p50_ms": 96.94205000414513,
+   "p90_ms": 100.09148005046882,
+   "p95_ms": 101.66189003793988,
+   "max_ms": 103.23230002541095
+  },
+  "end_to_end": {
+   "n": 10,
+   "mean_ms": 109.38599001383409,
+   "p50_ms": 108.25824996572919,
+   "p90_ms": 120.31375004444271,
+   "p95_ms": 122.03702501719818,
+   "max_ms": 123.76029998995364
+  }
+ },
+ "problems": [],
+ "result": "PASSED_WITHOUT_DATASET",
+ "finished": "2026-12-22 15:34:13"
+}

@@ -1,0 +1,221 @@
+{
+ "tool": "brain_mri_v2/export_v2.py",
+ "command": "verify",
+ "run": "/home/ayaha/medmind_runs/brain_mri_v2/run_20261222_114600_seed42",
+ "checkpoint": "/home/ayaha/medmind_runs/brain_mri_v2/run_20261222_114600_seed42/phase2_best.weights.h5",
+ "checkpoint_sha256": "2d8ac79c3b380a63b351d8c07d621882e9715d1e994c5ec30300d9bba2088ccf",
+ "manifest_sha256": "d7a518c63feac7bfe36dee4f6754e0387e8632f32d5aa7de6018c7168f74a6e2",
+ "environment": {
+  "tensorflow": "2.20.0",
+  "keras": "3.15.1",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "gpus": [
+   "/physical_device:GPU:0"
+  ],
+  "gpu_details": [
+   {
+    "compute_capability": [
+     8,
+     6
+    ],
+    "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+   }
+  ],
+  "memory_growth": true,
+  "mixed_precision": false,
+  "policy": "float32",
+  "seed": 42,
+  "deterministic_ops": false,
+  "cuda_build": "12.5.1",
+  "cudnn_build": "9"
+ },
+ "model": {
+  "path": "/home/ayaha/medmind_runs/brain_mri_v2/run_20261222_114600_seed42/export_repair_v1/medmind_brain_mri_model_v2.keras",
+  "sha256": "5ae9022d3c6945fabab4c597848dfe96f135533c261c2e48fdda431be47c0f80",
+  "bytes": 18391245
+ },
+ "architecture_differences": [],
+ "weight_differences": [],
+ "splits": {
+  "val": {
+   "parity_checkpoint_vs_export": {
+    "images": 550,
+    "same_argmax": 550,
+    "argmax_agreement": 1.0,
+    "max_abs_prob_diff": 0.0,
+    "mean_abs_prob_diff": 0.0
+   },
+   "export_metrics": {
+    "n": 550,
+    "accuracy": 0.9,
+    "balanced_accuracy": 0.8988756613756614,
+    "macro_precision": 0.8959993846803773,
+    "macro_recall": 0.8988756613756614,
+    "macro_f1": 0.893267683621905,
+    "per_class": {
+     "glioma": {
+      "precision": 0.943127962085308,
+      "recall": 0.9212962962962963,
+      "f1": 0.9320843091334895,
+      "support": 216
+     },
+     "meningioma": {
+      "precision": 0.8958333333333334,
+      "recall": 0.7166666666666667,
+      "f1": 0.7962962962962963,
+      "support": 120
+     },
+     "notumor": {
+      "precision": 0.8947368421052632,
+      "recall": 0.9714285714285714,
+      "f1": 0.9315068493150684,
+      "support": 70
+     },
+     "pituitary": {
+      "precision": 0.8502994011976048,
+      "recall": 0.9861111111111112,
+      "f1": 0.9131832797427654,
+      "support": 144
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "glioma",
+      "meningioma",
+      "notumor",
+      "pituitary"
+     ],
+     "rows_true_cols_pred": [
+      [
+       199,
+       7,
+       3,
+       7
+      ],
+      [
+       11,
+       86,
+       5,
+       18
+      ],
+      [
+       1,
+       1,
+       68,
+       0
+      ],
+      [
+       0,
+       2,
+       0,
+       142
+      ]
+     ]
+    },
+    "bootstrap_95ci": {
+     "replicates": 1000,
+     "seed": 42,
+     "accuracy": [
+      0.8745454545454545,
+      0.9236363636363636
+     ],
+     "macro_f1": [
+      0.8638936953309314,
+      0.9184802844613776
+     ]
+    }
+   }
+  },
+  "test": {
+   "parity_checkpoint_vs_export": {
+    "images": 550,
+    "same_argmax": 550,
+    "argmax_agreement": 1.0,
+    "max_abs_prob_diff": 0.0,
+    "mean_abs_prob_diff": 0.0
+   },
+   "export_metrics": {
+    "n": 550,
+    "accuracy": 0.8927272727272727,
+    "balanced_accuracy": 0.895188492063492,
+    "macro_precision": 0.8885521532605833,
+    "macro_recall": 0.895188492063492,
+    "macro_f1": 0.8888766218453309,
+    "per_class": {
+     "glioma": {
+      "precision": 0.9320388349514563,
+      "recall": 0.8888888888888888,
+      "f1": 0.909952606635071,
+      "support": 216
+     },
+     "meningioma": {
+      "precision": 0.8725490196078431,
+      "recall": 0.7416666666666667,
+      "f1": 0.8018018018018018,
+      "support": 120
+     },
+     "notumor": {
+      "precision": 0.8933333333333333,
+      "recall": 0.9571428571428572,
+      "f1": 0.9241379310344828,
+      "support": 70
+     },
+     "pituitary": {
+      "precision": 0.8562874251497006,
+      "recall": 0.9930555555555556,
+      "f1": 0.9196141479099679,
+      "support": 144
+     }
+    },
+    "confusion_matrix": {
+     "labels": [
+      "glioma",
+      "meningioma",
+      "notumor",
+      "pituitary"
+     ],
+     "rows_true_cols_pred": [
+      [
+       192,
+       12,
+       3,
+       9
+      ],
+      [
+       12,
+       89,
+       5,
+       14
+      ],
+      [
+       2,
+       0,
+       67,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       143
+      ]
+     ]
+    },
+    "bootstrap_95ci": {
+     "replicates": 1000,
+     "seed": 42,
+     "accuracy": [
+      0.8654545454545455,
+      0.9181818181818182
+     ],
+     "macro_f1": [
+      0.8597726235871543,
+      0.9157119315045122
+     ]
+    }
+   }
+  }
+ },
+ "result": "PASSED: the export is exactly the trained model"
+}

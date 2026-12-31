@@ -1,0 +1,108 @@
+{
+ "about": "Folder 19 P3 archive plan. The installer copies each file OUTSIDE the project, verifies its SHA-256 there, writes ARCHIVE_MANIFEST.json beside the copies, and only then removes it from the project. rollback.py restores every file. Archive list approved by the project owner on 2026-12-22 16:19 (decision 5), to be carried out only after dependency checks and successful acceptance.",
+ "files": [
+  {
+   "path": "src/diagnostics/cbc_pipeline.py",
+   "basis": "approved",
+   "reason": "Superseded by PathologyPipeline; imported only by the archived scripts.",
+   "expected_digest": "be75a382b19d66b99cda8ee0f7cbf4d778fd24a4be5263b401063b376d68a718"
+  },
+  {
+   "path": "src/diagnostics/glycemic_pipeline.py",
+   "basis": "approved",
+   "reason": "Superseded by PathologyPipeline; imported only by the archived scripts.",
+   "expected_digest": "233b2b75d3e36f0d55861c2f49488f75687a1052c42693f1e619631fe4fad73d"
+  },
+  {
+   "path": "src/diagnostics/renal_pipeline.py",
+   "basis": "approved",
+   "reason": "Superseded by PathologyPipeline; imported only by the archived scripts.",
+   "expected_digest": "6146aca7f4c0496e574ef29eebb206381c6ab0c4dd05c08daac597bef717146c"
+  },
+  {
+   "path": "src/diagnostics/liver_pipeline.py",
+   "basis": "approved",
+   "reason": "Superseded by PathologyPipeline; imported only by the archived scripts.",
+   "expected_digest": "01b4278606c97912c21d18333c36faf150acd4dc8fbaf5b3bdaa54aac39ceea2"
+  },
+  {
+   "path": "src/diagnostics/lipid_pipeline.py",
+   "basis": "approved",
+   "reason": "Superseded by PathologyPipeline; imported only by the archived scripts.",
+   "expected_digest": "96d61fac384785a66c37f4be3b8f60f519fb99f37f6b7ed8ed149c1fd48ae1dd"
+  },
+  {
+   "path": "src/diagnostics/pathology_schema.py",
+   "basis": "approved",
+   "reason": "Assessment-level schema the API never returns; only its own test imported it.",
+   "expected_digest": "45131eb4a442f55b9a3fa3df8c48dbead2d8b107a69bd34162e06ebb0c9ae1c0"
+  },
+  {
+   "path": "tests/test_pathology_schema.py",
+   "basis": "approved",
+   "reason": "Test of the archived pathology_schema module.",
+   "expected_digest": "6ee2cab24f3807540a78895711af8b3eb3745c1e908c0471a39bc7f66c355fb5"
+  },
+  {
+   "path": "scripts/test_real_cbc_pipeline.py",
+   "basis": "approved",
+   "reason": "Replaced by scripts/real_provider_benchmark.py (synthetic reports only); its test_ name looked like a pytest test.",
+   "expected_digest": "31a82f93f63cfc4b7d4ad7634db01c344ecc7d494f68f7bae30aba48b46ea818"
+  },
+  {
+   "path": "scripts/test_real_glycemic_pipeline.py",
+   "basis": "approved",
+   "reason": "Replaced by scripts/real_provider_benchmark.py (synthetic reports only); its test_ name looked like a pytest test.",
+   "expected_digest": "23686bf4876266386137d0898c46cc457952133c684536419c823a60e89b4a05"
+  },
+  {
+   "path": "scripts/test_real_renal_pipeline.py",
+   "basis": "approved",
+   "reason": "Replaced by scripts/real_provider_benchmark.py (synthetic reports only); its test_ name looked like a pytest test.",
+   "expected_digest": "74a1ecacab363f7d2ef3b08147d3605998ccb5763606213115c336c5aa542338"
+  },
+  {
+   "path": "scripts/test_real_liver_pipeline.py",
+   "basis": "approved",
+   "reason": "Replaced by scripts/real_provider_benchmark.py (synthetic reports only); its test_ name looked like a pytest test.",
+   "expected_digest": "980275867137ed574ce1b949e3f109db87378626c08b0d70e12e52f88a458ca9"
+  },
+  {
+   "path": "scripts/test_real_lipid_pipeline.py",
+   "basis": "approved",
+   "reason": "Replaced by scripts/real_provider_benchmark.py (synthetic reports only); its test_ name looked like a pytest test.",
+   "expected_digest": "85656049ec87fd7000e6957c085771b424a38c02b5e9b2c9ee57dda1501c9f6f"
+  },
+  {
+   "path": "scripts/test_real_lab_image.py",
+   "basis": "approved",
+   "reason": "Replaced by scripts/real_provider_benchmark.py.",
+   "expected_digest": "014c1cdcf8b965546f0bb60fdc33de76f3d4b7f391a939138f2ebb9a6045d48d"
+  },
+  {
+   "path": "scripts/test_real_pathology_pipeline.py",
+   "basis": "replaced (audit: REBUILD, approved plan)",
+   "reason": "Rebuilt as scripts/real_provider_benchmark.py; the old script is archived, not deleted.",
+   "expected_digest": "cc3b814a25e9f18a745000827efd9dfada0886e82312dd9a36194ecb639fe6e7"
+  },
+  {
+   "path": "samples/cbc_real_persistence_contract.json",
+   "basis": "replaced (audit: regenerate, approved plan)",
+   "reason": "Unlabelled contract of unknown date and model; replaced by the labelled samples/pathology/cbc_persistence_contract.json (MOCKED).",
+   "expected_digest": "22edf5d24fbeeeb110c4015d62c9a716fff07d7fc77d34abe3a547195942f3c9"
+  }
+ ],
+ "already_outside_project": [
+  {
+   "path": "tests/test_qwen_candidate_evidence.py",
+   "reason": "Backend agent test; moved outside the project by the owner before P0."
+  }
+ ],
+ "not_archived_without_approval": [
+  "pathology-api-err.log",
+  "pathology-api-out.log",
+  "pathology-response.json",
+  ".cache/lab_extraction/"
+ ],
+ "digest": "sha256 of the file with CRLF read as LF and any UTF-8 BOM removed (same rule as the installers)"
+}

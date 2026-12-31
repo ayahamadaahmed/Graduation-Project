@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "file": "exam_recognizer.npz",
+ "sha256": "29602da7fe13836173090100cc5bf474b705f3b953f2d9f4b9df33b1127f2c12",
+ "made": "2026-12-26",
+ "purpose": "which examination an image is; not a diagnosis",
+ "network": "EfficientNet-Lite0, ImageNet weights by Google (Apache-2.0; PyPI efficientnet_lite0_pytorch_model 0.1.0), unchanged, batch normalisation folded in, stored as float16",
+ "decision_layer": "multinomial logistic regression over 13 kinds of image, trained by MedMind on public labelled images and synthetic documents (see docs/recognition/RECOGNITION_CARD.md)",
+ "rules": {
+  "clip": 6.0,
+  "second": 0.15,
+  "paper": 0.4,
+  "paper_sure": 0.9,
+  "lab_share": 0.3,
+  "types": {
+   "brain_mri": {
+    "accept": 0.8,
+    "ask": 0.35,
+    "near": 1.49,
+    "far": 2.438
+   },
+   "chest_xray": {
+    "accept": 0.8,
+    "ask": 0.35,
+    "near": 1.507,
+    "far": 2.465
+   },
+   "kidney_ct": {
+    "accept": 0.8,
+    "ask": 0.35,
+    "near": 1.471,
+    "far": 2.407
+   },
+   "lab_report": {
+    "accept": 0.891,
+    "ask": 0.35,
+    "near": 1.719,
+    "far": 2.814
+   }
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+  "evidence": "REAL-MODEL",
+  "generator": "scripts/regenerate_sample_contracts.py (Folder 19 P3)",
+  "input": {
+    "image": "synthetic",
+    "image_sha256": "b47f67f7ff5d6246ed103fc5203f2b56ba2aa6cebaf028614de1538de2707972",
+    "description": "synthetic 256x256 gradient drawn by this script (no Brain MRI sample image in the project); the classification on it means nothing"
+  },
+  "model": {
+    "file": "medmind_brain_mri_model_v2.keras",
+    "registered_sha256": "5ae9022d3c6945fabab4c597848dfe96f135533c261c2e48fdda431be47c0f80"
+  },
+  "environment": {
+    "python": "3.11.17",
+    "tensorflow": "2.20.0"
+  },
+  "path": "RadiologyProcessor -> RadiologyAssessmentBuilder -> RadiologyPersistenceContractBuilder",
+  "note": "inference_latency_ms varies from run to run. Not clinical validation.",
+  "contract": {
+    "schema_version": "1.0",
+    "modality": "brain_mri",
+    "classification": "notumor",
+    "probabilities": {
+      "glioma": 0.010115507990121841,
+      "meningioma": 0.00016444921493530273,
+      "notumor": 0.9872934818267822,
+      "pituitary": 0.0024265616666525602
+    },
+    "confidence": 0.9872934818267822,
+    "inference_latency_ms": 1036.9809999829158,
+    "model_name": "medmind-brain-mri-efficientnetb0-v2",
+    "model_version": "medmind_brain_mri_model_v2.keras@sha256:5ae9022d3c6945fa",
+    "limitations": [
+      "AI model classification for educational and decision-support use only.",
+      "The result is not a clinical diagnosis.",
+      "Class performance is not uniform and results require qualified clinical review.",
+      "Model performance may vary across image sources and patient populations.",
+      "Developed and tested on public research images only; not clinically validated."
+    ]
+  }
+}

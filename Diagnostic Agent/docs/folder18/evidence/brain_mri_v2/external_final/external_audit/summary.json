@@ -1,0 +1,49 @@
+{
+ "tool": "evaluation.radiology.cross_audit",
+ "modality": "brain_mri",
+ "query": "D:\\Datasets\\BDNeuro-MRI_Evaluation",
+ "reference": [
+  "D:\\University\\Graduation Project\\Agents\\Backend\\Diagnostic Agent\\training\\brain_mri\\dataset\\Training",
+  "D:\\University\\Graduation Project\\Agents\\Backend\\Diagnostic Agent\\training\\brain_mri\\dataset\\Testing"
+ ],
+ "external_images": 5941,
+ "reference_images": 7201,
+ "dup_r": 0.99,
+ "related_r": 0.9,
+ "decisions": {
+  "transform_duplicate_of_reference": 1570,
+  "byte_identical_to_reference": 3315,
+  "related_to_reference": 524,
+  "kept": 525,
+  "pixel_identical_to_reference": 7
+ },
+ "external_by_class": {
+  "glioma": 2191,
+  "meningioma": 1478,
+  "notumor": 787,
+  "pituitary": 1485
+ },
+ "clean_by_class": {
+  "glioma": 223,
+  "meningioma": 109,
+  "notumor": 80,
+  "pituitary": 113
+ },
+ "clean_images": 525,
+ "r128_histogram": {
+  "-1..0.5": 28,
+  "0.5..0.7": 285,
+  "0.7..0.8": 141,
+  "0.8..0.85": 41,
+  "0.85..0.9": 30,
+  "0.9..0.93": 75,
+  "0.93..0.95": 116,
+  "0.95..0.97": 160,
+  "0.97..0.98": 67,
+  "0.98..0.99": 106,
+  "0.99..0.995": 13,
+  "0.995..1.01": 4879
+ },
+ "label_disagreements_with_reference": 6,
+ "limits": "no patient identifiers: patient independence from the reference data is approximated by excluding duplicate and related images; it is not proven"
+}

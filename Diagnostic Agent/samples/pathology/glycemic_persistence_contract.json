@@ -1,0 +1,31 @@
+{
+  "evidence": "MOCKED",
+  "generator": "scripts/regenerate_sample_contracts.py (Folder 19 P3)",
+  "source": {
+    "sample_image": "samples/glycemic_sample.png",
+    "sample_description": "LabCorp 'SAMPLE REPORT' (Hemoglobin A1c), fictitious patient",
+    "vision_output": "hand transcription in tests/fixtures/pathology/golden_panels.json, returned by a fake vision provider (no vision model was called)"
+  },
+  "path": "POST /v1/pathology/analyze -> pipeline -> PathologyPersistenceContractBuilder",
+  "note": "Fictitious patient (public vendor demo report). Not clinical validation.",
+  "contract": {
+    "schema_version": "1.0",
+    "document_type": "glycemic",
+    "unreadable_fields": [],
+    "results": [
+      {
+        "result_index": 0,
+        "panel": "glycemic",
+        "raw_name": "Hemoglobin A1c",
+        "canonical_name": "hba1c",
+        "value": 4.9,
+        "unit": "%",
+        "reference_min": 4.8,
+        "reference_max": 5.6,
+        "reference_text": "4.8 - 5.6",
+        "flag": "normal",
+        "mapping_status": "mapped"
+      }
+    ]
+  }
+}

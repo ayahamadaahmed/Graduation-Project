@@ -1,0 +1,69 @@
+{
+ "archive_dir": "D:\\MedMind_Archive\\folder19\\folder19_p3_20261222_192531",
+ "time": "2026-12-22 19:25:32",
+ "acceptance": "C:\\Users\\user\\Desktop\\f19_p3\\accept\\acceptance.json",
+ "plan": "docs/folder19/ARCHIVE_PLAN.json",
+ "files": [
+  {
+   "path": "src/diagnostics/cbc_pipeline.py",
+   "sha256": "e58ca0cc173ad0802086767bb4d9198e546c7083d1be72c1f6b340fb2e0d60ba"
+  },
+  {
+   "path": "src/diagnostics/glycemic_pipeline.py",
+   "sha256": "362c6fe480f8f28c3fc4cc1ff33b7b5b6b50af65bd5f8462965a81a1b5cd9493"
+  },
+  {
+   "path": "src/diagnostics/renal_pipeline.py",
+   "sha256": "b90fc50df795faa55fa02dcca5616745d80964a127a08f5418d4da1e249b3a50"
+  },
+  {
+   "path": "src/diagnostics/liver_pipeline.py",
+   "sha256": "269cb9b1256f09bd9a7e349c26bd861eb7740d4cdcf58bdf42735a46b2c64d81"
+  },
+  {
+   "path": "src/diagnostics/lipid_pipeline.py",
+   "sha256": "666edf059f9ace2dcdab1bf58bce8b80f74db7df5db165d6e63b908242b0da6d"
+  },
+  {
+   "path": "src/diagnostics/pathology_schema.py",
+   "sha256": "b9191dbb5a05f2580c74071a3ab5f0b7c66abe7564ed4689b34fb4314839e817"
+  },
+  {
+   "path": "tests/test_pathology_schema.py",
+   "sha256": "b46c9ef26ab21a486cf152df1a1aa555b7c2e931696d6f314d0ef2d5e31b8600"
+  },
+  {
+   "path": "scripts/test_real_cbc_pipeline.py",
+   "sha256": "2da9ed4c64a61d5a4eb359c4fa165f69b8fbf63025792e7d2ef2901fdb0316ea"
+  },
+  {
+   "path": "scripts/test_real_glycemic_pipeline.py",
+   "sha256": "121c32a91b829298ad2fd590eac7432bc447f2716c0bedfcc8829cb80bb534c4"
+  },
+  {
+   "path": "scripts/test_real_renal_pipeline.py",
+   "sha256": "a9a63cf25d94760a0bef4181d3fafe12bab4e27425135d603045f7590c8373d7"
+  },
+  {
+   "path": "scripts/test_real_liver_pipeline.py",
+   "sha256": "d9529343f1d20445b1290fd9c2427c6243ed3a4b1ac8e59ca32c9a6f2606acd9"
+  },
+  {
+   "path": "scripts/test_real_lipid_pipeline.py",
+   "sha256": "be4ddac0c4b5edefa0c02e9da3418ff373354eecf84727fcc844cff06549701c"
+  },
+  {
+   "path": "scripts/test_real_lab_image.py",
+   "sha256": "a879822212ffb78cc38a37f180fb97ac378de2468b7ffeda0a8e71200e29e504"
+  },
+  {
+   "path": "scripts/test_real_pathology_pipeline.py",
+   "sha256": "ea84282d8cce5687c69979387ac86157afe7b1468dfae480a21a6b9999ccbdcc"
+  },
+  {
+   "path": "samples/cbc_real_persistence_contract.json",
+   "sha256": "940b0ec8346bca425a26503f975d8b8ef46c444f1da91b7876a10bd757eab642"
+  }
+ ],
+ "note": "Copies verified by SHA-256 in the archive folder (ARCHIVE_MANIFEST.json) and in the installer backup before removal. Undo: python rollback.py \"<DA>\"."
+}
