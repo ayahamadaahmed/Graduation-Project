@@ -1,0 +1,156 @@
+{
+  "specialty": "orthopedics",
+  "name_en": "Orthopedics",
+  "name_ar": "جراحة العظام",
+  "version": 1,
+  "fields": [
+    {
+      "section": "subjective",
+      "field": "chief_complaint",
+      "label_en": "Chief complaint",
+      "label_ar": "الشكوى الرئيسية",
+      "expected": true,
+      "prompts": []
+    },
+    {
+      "section": "subjective",
+      "field": "history_of_present_illness",
+      "label_en": "History of present illness",
+      "label_ar": "تاريخ المرض الحالي",
+      "expected": true,
+      "prompts": [
+        {
+          "text_en": "Document how and when the problem began, if stated."
+        }
+      ]
+    },
+    {
+      "section": "subjective",
+      "field": "reported_symptoms",
+      "label_en": "Reported symptoms",
+      "label_ar": "الأعراض المبلغ عنها",
+      "expected": false,
+      "prompts": []
+    },
+    {
+      "section": "subjective",
+      "field": "relevant_history",
+      "label_en": "Relevant history",
+      "label_ar": "التاريخ المرضي ذو الصلة",
+      "expected": false,
+      "prompts": []
+    },
+    {
+      "section": "subjective",
+      "field": "current_medications",
+      "label_en": "Current medications",
+      "label_ar": "الأدوية الحالية",
+      "expected": false,
+      "prompts": []
+    },
+    {
+      "section": "subjective",
+      "field": "allergies",
+      "label_en": "Allergies",
+      "label_ar": "الحساسية",
+      "expected": false,
+      "prompts": []
+    },
+    {
+      "section": "objective",
+      "field": "vital_signs",
+      "label_en": "Vital signs",
+      "label_ar": "العلامات الحيوية",
+      "expected": false,
+      "prompts": []
+    },
+    {
+      "section": "objective",
+      "field": "examination_findings",
+      "label_en": "Examination findings",
+      "label_ar": "نتائج الفحص",
+      "expected": true,
+      "prompts": [
+        {
+          "text_en": "Document the affected joint or limb and the examination findings the doctor stated."
+        }
+      ]
+    },
+    {
+      "section": "objective",
+      "field": "other_observations",
+      "label_en": "Other observations",
+      "label_ar": "ملاحظات أخرى",
+      "expected": false,
+      "prompts": []
+    },
+    {
+      "section": "assessment",
+      "field": "clinician_assessment",
+      "label_en": "Clinician assessment",
+      "label_ar": "تقييم الطبيب",
+      "expected": false,
+      "prompts": []
+    },
+    {
+      "section": "assessment",
+      "field": "diagnoses",
+      "label_en": "Diagnoses",
+      "label_ar": "التشخيصات",
+      "expected": true,
+      "prompts": []
+    },
+    {
+      "section": "assessment",
+      "field": "clinical_impressions",
+      "label_en": "Clinical impressions",
+      "label_ar": "الانطباعات السريرية",
+      "expected": false,
+      "prompts": []
+    },
+    {
+      "section": "plan",
+      "field": "treatment_plan",
+      "label_en": "Treatment plan",
+      "label_ar": "خطة العلاج",
+      "expected": true,
+      "prompts": []
+    },
+    {
+      "section": "plan",
+      "field": "medications",
+      "label_en": "Medications",
+      "label_ar": "الأدوية",
+      "expected": false,
+      "prompts": []
+    },
+    {
+      "section": "plan",
+      "field": "investigations",
+      "label_en": "Investigations",
+      "label_ar": "الفحوصات",
+      "expected": true,
+      "prompts": [
+        {
+          "text_en": "Document any imaging, for example X-ray or MRI, that the doctor ordered."
+        }
+      ]
+    },
+    {
+      "section": "plan",
+      "field": "follow_up",
+      "label_en": "Follow-up",
+      "label_ar": "المتابعة",
+      "expected": false,
+      "prompts": [
+        {
+          "text_en": "Document the follow-up the doctor arranged, if stated."
+        }
+      ]
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "scope_note": "A starting layout written by the engineering team. A clinician of this specialty must review the expected fields and the reminders before it is relied on."
+  }
+}
